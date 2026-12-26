@@ -1,0 +1,38 @@
+Local caps and initial bound passed
+TeX table matches all 29 tests.
+Row 1 [0, 17/100] spectral slope 1/10 minimum gap 583/80000
+Row 1 [17/100, 29/100] spectral slope 23/50 minimum gap 13/9600
+Row 1 [29/100, 1/2] spectral slope 4/5 minimum gap 2501/240000
+Row 1 [1/2, 4/5] spectral slope 23/20 minimum gap 5659/240000
+Row 1 [4/5, 1] spectral slope 69/50 minimum gap 2757/200000
+Row 2 [0, 9/100] density slope 9/25 minimum gap 93/20000
+Row 2 [9/100, 269/1000] spectral slope 9/25 minimum gap 3/625
+Row 2 [269/1000, 1/2] spectral slope 7/8 minimum gap 16567/3000000
+Row 2 [1/2, 4/5] spectral slope 23/20 minimum gap 1603/60000
+Row 2 [4/5, 1] density slope 23/20 minimum gap 103/60000
+Row 3 [0, 1/10] density slope 9/25 minimum gap 19/5000
+Row 3 [1/10, 33/125] spectral slope 9/25 minimum gap 643/125000
+Row 3 [33/125, 1/2] spectral slope 17/20 minimum gap 1999/375000
+Row 3 [1/2, 4/5] spectral slope 23/20 minimum gap 401/18750
+Row 3 [4/5, 1] density slope 23/20 minimum gap 101/18750
+Row 4 [0, 23/200] density slope 37/100 minimum gap 1153/240000
+Row 4 [23/200, 263/1000] spectral slope 37/100 minimum gap 30271/6000000
+Row 4 [263/1000, 1/2] spectral slope 17/20 minimum gap 31021/6000000
+Row 4 [1/2, 4/5] spectral slope 23/20 minimum gap 4987/600000
+Row 4 [4/5, 1] density slope 23/20 minimum gap 6187/600000
+Row 5 [0, 7/50] density slope 21/50 minimum gap 97/20000
+Row 5 [7/50, 141/500] spectral slope 21/50 minimum gap 2633/500000
+Row 5 [141/500, 1/2] spectral slope 19/20 minimum gap 1123/187500
+Row 5 [1/2, 19/25] spectral slope 23/20 minimum gap 1369/150000
+Row 5 [19/25, 1] density slope 23/20 minimum gap 1729/150000
+Row 6 [0, 17/100] density slope 27/50 minimum gap 11/2000
+Row 6 [17/100, 9/25] spectral slope 27/50 minimum gap 31/5000
+Row 6 [9/25, 71/100] spectral slope 21/20 minimum gap 21/6250
+Row 6 [71/100, 1] density slope 21/20 minimum gap 133/50000
+Global table passed. Smallest gap 13/9600
+Crossing bound at 7/50 margin 593051827/81000000000
+Crossing bound at 3/500 margin 37019799103/81000000000000
+Repair margin at least 18928513689/156250000000
+Flow endpoints and merge constants passed
+Every-remainder partition constants passed.
+Resizing inequalities for exact-size blocks passed.

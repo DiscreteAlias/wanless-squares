@@ -1,0 +1,3 @@
+Resizing identities at and above the threshold passed.
+Diagonal, opposite crossings, prior-edge charge and all three local bounds passed.
+Partition sum, enlargement, centered products and flow cut endpoints passed.

@@ -1,0 +1,660 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[table]{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,microtype,amssymb,fancyhdr,hyperref}
+\usepackage[left=.93in,right=.93in,top=.92in,bottom=.91in,headheight=23pt,headsep=19pt,footskip=33pt]{geometry}
+\definecolor{ink}{HTML}{14293F}
+\definecolor{teal}{HTML}{05695F}
+\definecolor{mid}{HTML}{486078}
+\definecolor{wash}{HTML}{E9F4F1}
+\definecolor{line}{HTML}{BCD3D6}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Four-cycles in regular bipartite graphs: complete components up to a third of the degree},pdfauthor={Lunars Research, working note}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\small\sffamily\bfseries LUNARS RESEARCH\quad\textcolor{mid}{/}\quad FOUR-CYCLES IN REGULAR BIPARTITE GRAPHS}
+\fancyhead[R]{\sffamily\small\color{mid}26 December 2026}
+\fancyfoot[L]{\sffamily\small\color{mid}Working note\quad\textperiodcentered\quad For independent review}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries #1\par}\vspace{1pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\color{teal}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+
+\newcommand{\prooftitle}[2]{\newpage\head{#1}{#2}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\wan}{\href{https://users.monash.edu.au/~iwanless/papers/complementDM.pdf}{Wanless (1999)}}
+\newcommand{\Frob}[1]{\left\|#1\right\|_F^2}
+\newcommand{\ds}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\sm}{\begingroup\small\fontsize{10.45}{12.65}\selectfont\setlength{\parskip}{5pt}}
+\newcommand{\es}{\endgroup}
+\head{01 \quad THE RESULT}{Complete components up to a third of the degree}
+
+Let $A$ be an $n$ by $n$ binary matrix whose row and column sums are all $d\ge1$. A square is an all-ones two-by-two submatrix. Equivalently, we count four-cycles of a simple $d$-regular bipartite graph with $n$ vertices on each shore.
+
+\call{\textbf{Theorem.} Let $n=qd+r$, with $q\ge2$ and $0\le 3r\le d$. Every square maximizer has at least $q-1$ components isomorphic to $K_{d,d}$. If $r>0$, the remaining component has order $d+r$ on each shore and is the bipartite complement of a square maximizer of degree $r$ at that order.}
+
+At $r=d/3$ the last complement consists of four complete blocks. Within this range, whenever $r>0$ divides $d$, the maximizer is unique up to independent row and column permutations. For an arbitrary remainder the complementary problem can still be open.
+
+\subh{Relation to Wanless's question}
+Wanless asks whether every maximizer contains a complete block when $n\ge2d$. We give an argument for the entire interval $0\le r/d\le1/3$, uniformly in $d$ and $q$.
+
+\textbf{Find the groups, pages 2--7.} Remove one dense rectangle at a time. Its two sides can differ. The matrix left over can have deficient lines. A term in the local estimate counts edges to previously removed rectangles. Summing the estimates controls the cost of the entire partition independently of $q$.
+
+\textbf{Separate the groups, pages 8--11.} A walk count improves the upper bound on crossing mass from $.14$ to $.006$. Balancing and repairing then give exactly $q$ components. This part proves disconnection without assuming any classification at smaller degrees.
+
+\textbf{Merge the extra sizes, pages 12--15.} To compare the actual optima for two components above size $d$, clone one row and one column. In the main case the two choices are independent. A flow with capacities that depend on the two endpoints gives a profitable filling. This step forces all the extra size into one component.
+
+\subh{Scope and sources}
+This is a working proof for review. The finite table on page 7 uses rational arithmetic. No graph census enters the theorem. For every remainder with $q\ge3$, pages 16--18 give two partitions. In one there are $q-2$ disjoint $d$ by $d$ blocks with fewer than $.452d^2$ missing entries in total. This leaves the general case above $1/3$ unresolved.
+
+{\small\color{mid}Problem source. I. M. Wanless, \href{https://doi.org/10.1016/S0012-365X(99)00048-5}{Maximising the permanent and complementary permanent of $(0,1)$-matrices with constant line sum}, Discrete Math. 205 (1999), §3. The matching argument on page 12 adapts an idea of He and Cheng. Page 19 gives references and verification limits.}
+
+{\small\color{mid}OpenAI language models contributed to the mathematical argument, the exposition and the checks. The proof awaits independent review.}
+
+\prooftitle{02 \quad COMPARISON AND SELECTION}{Choosing a rectangle in a deficient matrix}
+\sm
+Give each vertex mass $1/d$. Matrix products, norms and integrals on pages 2--11 and 16--19 use these masses. A vertex may be split into identical copies of arbitrary positive masses summing to its mass. This leaves all walk counts unchanged. We use $a_+=\max(a,0)$ and treat finite decimals as exact rationals. Let $T(D)=\|DD^{\mathsf T}\|_F^2$ for any rectangle. If $A$ has $s$ squares, counting walks with a repeated row or column gives $d^4 T(A)=4s+n(2d^2-d)$.
+
+Put $x=r/d$. Row overlaps in $A$ are at most one and integrate to $q+x$, so $T(A)\le q+x$. Equality forces any two intersecting rows to coincide, giving complete components. This settles $x=0$. Assume $0<x\le1/3$, so $d\ge3$.
+
+\subh{Two lower bounds}
+The Euclidean construction removes a complete block when the order is at least twice the degree, complements strictly between one and two times the degree, and uses a complete block at equality with the degree. In ordinary counts, complementation changes only the contribution of the constant singular direction. Thus its normalized cost $q+x-T$ at residue $x$ satisfies
+\[
+ f(0)=0,\qquad f(x)=x-x^3+x^4 f(\{1/x\})\qquad (0<x<1).
+\]
+The recurrence terminates on rationals. We have $0\le f\le1/2$, which also implies $f(x)\le x$ by the recurrence. For $x\le1/2$ use induction. For $x>1/2$ two steps give $f(x)=x-x^4-x(1-x)^3+(1-x)^4 f(\{x/(1-x)\})\le x-x^4<1/2$ by induction. Also, when $x\le1/3$, a degree-$x$ complement of order $1+x$ can have three complete $x$-blocks and a regular remainder of order $1-2x\ge x$. Each contributes at least $x^4$ by its constants. For a maximizer we obtain
+\[
+ T(A)\ge q+g,\qquad g=\max\{x^3-x^4/2,\ 3x^4\}. \tag{1}
+\]
+
+\subh{The selection rule}
+Start with $D=A$. In $D$ select row and column sets with masses $1+u,1+v\ge1/2$ and internal block $B$. Write
+\[
+ p=(u+v)/2,\quad l=(u-v)/2,\quad t=1+p-\int B,\quad z=t+p_+/3.
+\]
+Minimize $z$ allowing vertex splits. A minimum exists by compactness. We will remove the selected rows and columns, repeating $q-1$ times. If both shores of $D$ have mass at least one, every entry of $DD^{\mathsf T}D$ is at most $1-z$. Indeed, pad the two neighborhoods to size one in $D$. Their rectangle contains at least that entry in edge mass. Consequently $z\le1-T(D)/\int D$ whenever the denominator is positive.
+
+When $z\le.13$, neither size constraint binds, since a side of mass $1/2$ gives $t\ge1/4$. There is a common threshold $1-c$ such that every selected line has degree at least $1-c$ into the opposite selection and every remaining line has degree at most $1-c$ into it. For $p\ne0$ the threshold follows by varying a single membership. The derivative of the size term $1+p+p_+/3$ is $1/2$ below zero and $2/3$ above. Thus $c=1/2$ for $p<0$ and $c=1/3$ for $p>0$. For $p=0$, removal gives the lower bound $1/2$ and addition the upper bound $2/3$. Exchanging equal small masses of any selected and remaining lines, even on different shores, shows that the lowest inside degree dominates the highest outside degree. The quadratic term of the exchange vanishes after division by the moved mass and passage to the limit. Thus $1/3\le c\le1/2$.
+\es
+
+\prooftitle{03 \quad ONE RECTANGLE}{Keeping the earlier edges in the count}
+\sm
+Transpose locally so $l\ge0$. Write $D=\left(\begin{smallmatrix}B&X\\Y&D'\end{smallmatrix}\right)$ and $H=J-B$. On selected rows and columns let $\alpha,\beta$ be one minus their degrees in $B$. These count all edges outside $B$ in the original matrix. Write
+\[
+ a=\int\alpha=t+l,\quad b=\int\beta=t-l,\quad h=\int H=p+p^2-l^2+t,
+ \quad P=\int\alpha^2,\quad R=\int\beta^2,\quad L=\int_H\alpha\beta .
+\]
+Here $\int_H$ integrates over the ones. In particular $0\le l\le t$. Let $w_x=a-\int X$, $w_y=b-\int Y$, $w=w_x+w_y$. These are edges to earlier selections. Put $M_x=\int\alpha(\alpha-\deg_{\rm row}X)$ and define $M_y$ by transposition. Then $0\le M_i\le c w_i$ for $i=x,y$.
+
+For $X$ let $j$ index the outside columns, let $g_j$ be their degrees in $X$ and write $Q_x=\int g_j^2$, $S_x=\int_X\alpha_i g_j$. Use $Q_y,S_y$ for the transpose at $Y$, and $S=S_x+S_y$. We have $g_j\le1-c$, $Q_x\le(1-c)a$, $S_x\le a^2$ and the transposed bounds.
+
+\subh{The diagonal term}
+Expansion of $B=J-H$ gives, with $s=1+u$, $m=1+v$,
+\begin{align*}
+ T(B)={}&s^2m^2-4smh+2s\int(v+\alpha)^2+2m\int(u+\beta)^2+2h^2\\
+ &-4\int_H(v+\alpha)(u+\beta)+T(H).
+\end{align*}
+The cubic integral here is $uvh+u(va+P)+v(ub+R)+L$. Dropping a closing edge gives $T(H)\le\int_H(v+\alpha)(u+\beta)$. Substitution yields
+\[
+ T(B)\le1+p^3-(2+p-t)l^2+2t^2-(2-p)^2 t
+             +(2-u)P+(2-v)R-3L. \tag{2}
+\]
+\subh{Crossings at the two ends}
+For the adjacent terms at $X$, put $C=B^{\mathsf T}X$ and $\sigma_x=\int C_{kj}(g_j-C_{kj})\ge0$. Then
+\[
+ \|C\|_F^2=Q_x-S_x-\sigma_x,\qquad
+ \|X(D')^{\mathsf T}\|_F^2\le P-M_x-S_x.
+\]
+For the second bound, cap each entry by $\alpha_i$ and sum using the column degrees of $D'$ at most $1-g_j$. Since $g_j-C_{kj}=(H^{\mathsf T}X)_{kj}\le u+\beta_k$, we also have
+\[
+ \sigma_x\ge vQ_x+S_x-u\{v(a-w_x)+P-M_x\}-L. \tag{3}
+\]
+Indeed integrate $g_j-u-\beta_k$ against $H^{\mathsf T}X$. The integral involving $\beta_k$ is bounded by $L$ since the row degrees of $X$ are at most $\alpha$. At $Y$ interchange $u,v$, $a,b$ and $P,R$.
+\es
+
+\prooftitle{04 \quad LOCAL ESTIMATE}{A bound that can be added over many steps}
+\sm
+Let $E=T(D)-T(D')-1$ and suppose $z\le .13$. We will prove
+\begin{align*}
+ E+.54w &\le -(1-6.25t)t-(1-2.25t)(-p) &&(p\le0),\\
+ E+.54w &\le p^3+(3p^2+14p/3-4/3+8.30t)t &&(p>0). \tag{4}
+\end{align*}
+By $h\ge0$ and $p\ge-1/2$ we have $p>-.16$ and $(-p)_+\le1.2t$. Also $p\le3z$ and $u=p+l\le3z$ for positive $p$.
+
+\subh{Combining the walk counts}
+Each adjacent norm on page 3 has coefficient two. The four positions with opposite crossings contribute at most $4(ab-L)$ in total, since we may drop the $D'$ test and extend the degrees in $X,Y$ to $\alpha,\beta$. The two pure crossing terms $T(X)+T(Y)$ are at most $S$ by omitting the closing edge. With
+\[
+ F=p^3-(6+p-t)l^2+6t^2-(2-p)^2t,
+\]
+we get
+\[
+ E\le F+(4-u)P+(4-v)R+2(Q_x+Q_y)-3S-7L
+       -2(M_x+M_y)-2(\sigma_x+\sigma_y).
+\]
+Here $F$ includes $4ab=4(t^2-l^2)$ exactly once.
+
+Choose a multiplier $1\le j\le2$ (distinct from the column subscript in $g_j$). Apply (3) to $j$ units of each slack. Integrating $(c-\alpha)(1-c-g_j)\ge0$ over $X$ gives
+\[
+ 2Q_x\le 2(1-c)(a-w_x)-2(1-c)(P-M_x)/c+2S_x/c .
+\]
+Use this bound on the original $2Q_x$, and its transpose. Put $K=6-2/c$. The result is
+\begin{align*}
+ E+.54w\le{}& F+4(1-c)t+2juvt+K(P+R)\\
+ &+(j-1)(uP+vR)-j(vQ_x+uQ_y)\\
+ &+(2/c-3-j)S-(7-2j)L. \tag{5}
+\end{align*}
+Before adding $.54w$, the saving on the $X$ side is exactly
+\[
+ [2(1-c)+juv]w_x-(2/c-4-ju)M_x .
+\]
+Hence the coefficient saved on $w_x$ is at least the smaller of $2(1-c)+juv$ and $2c+ju(c+v)$ by the two endpoints for $M_x$. Interchange $u,v$ for $w_y$. All are at least $.54$. For $p<0$, take $j=1,c=1/2$ and use $|u|,|v|\le.29$. For $p>0$, take $j=2,c=1/3$. Use $uv\ge-l^2$ and $u(c+v)\ge0$. If $v<0$, then $(-v)(c+u)=(l-p)(c+p+l)\le l(c+l)$. At $p=0$ use the same bound. Thus in both cases the saving is at least $2c-2l(c+l)\ge 2/3-2\cdot.13(1/3+.13)>.54$.
+\es
+
+\prooftitle{05 \quad LOCAL ESTIMATE}{The three possible average sizes}
+\sm
+Two further bounds follow by integrating $(c-\alpha)(c-\beta)\ge0$ on $H$, and by the crossing areas.
+\[
+ P+R\le c(p+p^2+t)-2pt+(2-c)l^2+L/c,\qquad S\le 2(t^2+l^2). \tag{6}
+\]
+
+\subh{When $p<0$}
+In (5) take $j=1,c=1/2$. In bounding $-vQ_x-uQ_y$ by $-(va+ub)/2$ add $(u)_+b/2\le l(t-l)/2\le t^2/8$ for the possible wrong sign. After (6) and dropping a nonpositive multiple of $L$,
+\[
+ E+.54w\le p+p^2+p^3+(p^2-p)t-t+6.125t^2-(2+p+t)l^2.
+\]
+For $n=-p$ we have $n-n^2\le t$, $n<.16$, so $1-n+n^2-(1+n)t\ge1-2.16t$. This proves the first line of (4) here.
+
+\subh{When $p>0$}
+Take $j=2,c=1/3$, so $K=0$. We have
+\[
+ uP+vR\le (2pt+2l^2+l(t-l))/3,\qquad
+ -2(vQ_x+uQ_y)\le4l(t+l)/3 .
+\]
+Indeed the extra $l(t-l)$ allows $v<0$. Using (6), the remaining terms involving $l$ are at most $5lt/3-7l^2/3\le25t^2/84$. This yields the second line of (4).
+
+\subh{At the change of slope}
+Let $p=0$ and take $j=\min(2,2/c-3)$. In (5) the two terms on the middle line together are at most $(j-c)l(t+l)$. We have $K\ge0$ and $K/c\le 7-2j$. For $c\le.4$ the latter follows from $6/c-2/c^2\le2.5$, and for $c\ge.4$ from $10/c-2/c^2\le12.5$. Use (6).
+
+For $1/3\le c\le.4$ the bound becomes
+\[
+ E+.54w\le -(2-2c)t+(4/c-4)t^2+(2-c)lt-7cl^2 .
+\]
+The last two terms are at most $.30t^2$. Also $(4/c-10+.05)\cdot.13\le1-2c$ by convexity and the endpoints. This suffices.
+
+For $.4\le c\le.5$ the $S$ term vanishes and $K(2-c)\le3$. Thus
+\[
+ E+.54w\le -(2-2c)t+6t^2+\beta lt-(3-\beta)l^2,\qquad \beta=j-c.
+\]
+For $c\ge.45$ we have $\beta\le1$, giving at most $t^2/8$ from the last two terms. Otherwise $\beta\le1.6$, giving at most $.46t^2$, and $.21t\le1-2c$. This finishes (4).
+\es
+
+\prooftitle{06 \quad ITERATION}{Why the number of groups drops out}
+\sm
+After any number of removals up to $q-1$ with scores at most $.13$, let $k$ be $q$ minus this number. Write $Z_*$ for the largest score $z$ used so far, zero for an empty sequence. Put
+\[
+ U=\sum p_+,\quad N=\sum(-p)_+,\quad V=\sum t,\quad W=\sum w,\quad E_* =\sum E .
+\]
+Each edge between two removed groups occurs once in $W$ and twice in $2V$. The crossing mass of the partition with the remaining matrix as one group is $\tau=2V-W$. The remaining matrix $D$ has
+\[
+ \int D=k+M,\quad M=x-U+N-V+W,\qquad
+ T(D)\ge k+g-E_* . \tag{7}
+\]
+In particular $W\le V$ and $Z_*\le\tau/2+U/3$. For the latter, the edges incident to any one group account for at most $\tau$ of the crossings.
+
+\subh{A linear estimate for any prefix}
+For any row of the table on page 7 with $Z_*\le Z$, let
+\[
+ A_0=1-6.25 Z,\qquad C_0=1-2.25 Z .
+\]
+The indicated number $B_0$ satisfies
+\[
+ E_*\le B_0 U-C_0 N-A_0 V-.54W,\qquad N\le1.2 V. \tag{8}
+\]
+To check positive $p$ in (4), add $A_0t$ to its upper bound and compare to $B_0p$. The expression is convex in $t$ on $[0,Z-p/3]$. At zero use $9Z^2\le B_0$. At $Z-p/3$ it is a quadratic in $p$ after cancellation of the cubic. Its difference from $B_0p$ is nonpositive by the endpoint and vertex tests in the accompanying checker. The negative and zero cases are immediate.
+
+\subh{Reaching the next step}
+Assume $Z_*\le.13$, as holds initially. From (8) with $Z=.13,B_0=.19$, $W\le V$ and $s=.87$ we have
+\[
+ E_*+s M\le sx-.53(U+V).
+\]
+For the three slopes $s\ge.54$ on this page, the coefficients saved on $U,V$ are at least $s-B_0$ and $A_0+.54-1.2(s-C_0)_+$, respectively. If $k\ge2$, then at $s=.87$ we have $T(D)-s\int D\ge .13 k+g-sx>0$ by (1) and monotonicity of $.87x-x^3+x^4/2$.
+
+For every earlier selection the two neighborhoods of an entry within the current $D$ could be padded in the matrix then present, provided its two shores had mass at least one. Thus inductively $T(D)\le(1-Z_*)(k+M)$. For the empty sequence use the degree bounds. We claim $U+V<.50$ for every prefix. If $Z_*\le.105$, use (8) with $Z=.105$ at slope one to obtain
+\[
+ g\le E_*+M\le x-.60(U+V),\qquad x-g\le x-3x^4\le 8/27<.30,
+\]
+since $x-3x^4$ increases up to $1/3$. If $Z_*>.105$, use $Z=.13$ to get $.105k+g\le E_*+.895M\le.895x-.50(U+V)$. This also suffices.
+
+Hence $-.5<M<1$. If $k\ge2$ the edge mass exceeds one, so both shores have mass greater than one. The positive difference at slope $.87$ and page 2 give $z<.13$ for the next selection. This proves the induction. At $k=1$ the final shores still have mass greater than $1/2$.
+\es
+
+\prooftitle{07 \quad ENDPOINT CERTIFICATE}{The first partition costs less than .14}
+\sm
+Now $k=1$. The squared singular values of $D$ are at most one by Cauchy and the degree bounds. Their sum is $1+M$ because the entries are binary. Concentrating the sum gives $T(D)\le 1+M_+^2$. For each row of the table with $z_0\le Z_*\le Z$ we thus have
+\[
+ g\le E_*+\min\{M_+^2,\ (1-z_0)M-z_0\}. \tag{9}
+\]
+Assume $\tau\ge.14$. Take a slope $s\ge B_0$ and set $k_s=A_0+s-1.2(s-C_0)_+$, $h_s=(s-.54)_+$, $j_s=\min(k_s/2,k_s-h_s)$. By (8),
+\[
+ E_*+sM\le sx-(s-B_0)U-k_sV+h_sW\le sx-(s-B_0)U-j_s\tau.
+\]
+The last step uses $V=(\tau+W)/2$ and $0\le W\le\tau$. In the first row take $J=.14j_s$. In other rows take $J=z_0\min(2j_s,3(s-B_0))$ using $Z_*\le\tau/2+U/3$. All used $j_s$ are nonnegative. Then $E_*+sM\le sx-J$.
+
+For $s\ge.36$ use $sx-g\le H_s=s/3-.036$ by the tangent to $3x^4$ at $.31$. At $s=.10$ take $H_s=.025$, using $x\le1/4$ or $g\ge (1/4)^3-(1/4)^4/2$.
+
+\subh{Reading the table}
+Each entry $b\,/\,s$ gives a right endpoint $b$ for $M$ and a slope $s$. Start at zero in each row and use the preceding endpoint as the next left endpoint. A star uses the density bound in (9). All other entries use the spectral bound. In each interval $[a,b]$ the following expression is positive at both endpoints, hence throughout by concavity.
+\[
+ J-H_s+sM-\begin{cases}
+ (1-z_0)M-z_0 & \text{starred},\\
+ M^2 & \text{otherwise}.
+ \end{cases} \tag{10}
+\]
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccc lllll}
+\toprule
+$z_0$&$Z$&$B_0$&\multicolumn{5}{l}{Successive endpoint and slope pairs}\\
+\midrule
+$0$&$.075$&$.06$&$.17/.10$&$.29/.46$&$.50/.80$&$.80/1.15$&$1/1.38$\\
+$.075$&$.08$&$.07$&$.09/.36^*$&$.269/.36$&$.50/.875$&$.80/1.15$&$1/1.15^*$\\
+$.08$&$.09$&$.09$&$.10/.36^*$&$.264/.36$&$.50/.85$&$.80/1.15$&$1/1.15^*$\\
+$.09$&$.105$&$.12$&$.115/.37^*$&$.263/.37$&$.50/.85$&$.80/1.15$&$1/1.15^*$\\
+$.105$&$.12$&$.16$&$.14/.42^*$&$.282/.42$&$.50/.95$&$.76/1.15$&$1/1.15^*$\\
+$.12$&$.13$&$.19$&$.17/.54^*$&$.36/.54$&$.71/1.05$&$1/1.05^*$&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The smallest endpoint value is $13/9600$. At negative $M$ take the first slope of each row and the density bound. Its gap only increases as $M$ decreases from zero. Thus (10) contradicts (9), proving $\tau<.14$.
+
+\subh{Returning to whole vertices}
+Every group now has two sides of mass at least $1/2$. We next round the fractional memberships, then minimize the crossing mass allowing the two sizes of each group to differ.
+\es
+
+\prooftitle{08 \quad THE RECTANGULAR PARTITION}{Accounting for every crossing walk}
+\sm
+For any group let $p_i,l_i,t_i$ be as on page 2, with signed $l_i$. Its outgoing and incoming masses are $a_i=t_i+l_i$ and $b_i=t_i-l_i$. Hence $\sum t_i=\tau$ and $t_i\le\tau/2$. The hole inequality $p_i+p_i^2+t_i\ge l_i^2$ gives $p_i>-.09$ for $\tau\le.14$. Both sides have mass greater than $.84$ since $|l_i|\le t_i$. These estimates apply to every partition with both sides at least $1/2$ and cost at most $.14$.
+
+The fractional partition therefore satisfies the lower bounds $\lceil d/2\rceil$ in vertex counts. Fix column memberships and minimize crossings over row assignments with these lower bounds. An integral optimum exists by integral network flow, assigning unit supply at each row to one of the groups. Repeat for columns. Now minimize $\tau$ among all such integral partitions. Its cost is below $.14$. Every single vertex may move, as $.84-1/d>1/2$ for $d\ge3$.
+
+\subh{The crossing graph}
+Write $A=B+X$ for the diagonal rectangles and the crossing edges. Let $t_{ij}$ be the mass from row group $i$ to column group $j\ne i$, with $t_{ii}=0$. Put
+\[
+ S=\sum t_i^2\le\tau^2/2,\quad L_2=\sum l_i^2\le S,\quad
+ R_2=\sum t_{ij}^2\le S+L_2,\quad D_2=\sum t_{ij}t_{ji}.
+\]
+The bound on $R_2$ averages the bounds by squared row and column sums. For a crossing edge let $a,b$ be the total external degrees of its endpoints and $v,w$ their degrees into each other's groups. By single moves $a+v\le1$, $b+w\le1$.
+
+\subh{Walks with external steps}
+Adjacent pairs of external steps contribute at most $2\int_X(v+w-aw-bv)$ by the two norm bounds, using the actual internal degrees. For example, a column of $X_{ij}$ of degree $w$ gives entries of $B_i^{\mathsf T}X_{ij}$ bounded by $w$, with their sum given by the internal row degrees on its neighbors. Opposite pairs give at most $2D_2$. Three external steps give at most $4(S-L_2-D_2)$. For a fixed position of the internal step in group $i$, choose an outgoing and an incoming edge. The other two group labels must differ, leaving at most $a_i b_i-\sum_j t_{ij}t_{ji}$ pairs. Four external steps cost at most $\int_X ab$.
+
+In (2) the terms $2\sum(P_i+R_i)$ give $2\int_X(a+b)$, where $P_i,R_i$ are the squared external degree integrals on the two sides. Use
+\[
+ (a+v)+(b+w)\le1+(a+v)(b+w).
+\]
+After cancellation with the adjacent terms, the integrals just described cost at most $2\tau+3\int_X ab+2\int_X vw$. Extending to each whole rectangle gives $\int_X ab\le\tau^2-S+L_2$ and $\int_X vw\le R_2$.
+\es
+
+\prooftitle{09 \quad REDUCING THE CUT}{The crossing mass falls below .006}
+\sm
+Summing (2) and the crossing estimates yields
+\begin{align*}
+ T(A)\le{}& q-2\tau+3\tau^2+3S-L_2+2R_2-2D_2\\
+ &+\sum_i\big[p_i^3+(4p_i-p_i^2)t_i-(2+p_i-t_i)l_i^2\\
+ &\hspace{78pt}-p_i(P_i+R_i)-l_i(P_i-R_i)\big].
+\end{align*}
+For clarity, the term $3S-L_2$ on the first line is the sum of $2S$ from (2), $-3S+3L_2$ from the integral of $ab$, and $4S-4L_2$ from the three-step count. The negative terms $-3\int_{H_i}\alpha\beta$ were dropped.
+
+Since $P_i\le a_i$ and $R_i\le b_i$, we have $|P_i-R_i|\le t_i+|l_i|$. Thus the absolute imbalance term costs at most $S+L_2$. Using $2+p_i-t_i\ge1.84$ and $R_2\le S+L_2$, the entire quadratic contribution is at most
+\[
+ 3\tau^2+6S+.16L_2\le6.08\tau^2.
+\]
+For $p_i<0$ the remaining terms in the sum are nonpositive because $P_i+R_i\le2t_i$. Write $U=\sum(p_i)_+$ and let $b$ be the largest $t_i$ on a group with positive $p_i$. Such a group exists since $\sum p_i=x>0$. We have
+\[
+ T(A)\le q-2\tau+6.1\tau^2+U^3+4bU,\qquad U\le x+1.1(\tau-b),
+\]
+because $-p_i\le t_i/.91$ on the negative groups. This last estimate reserves the flow of one positive group.
+
+\subh{Two scalar endpoints}
+Compare with $q+x^3-x^4/2$. An upper bound for $U^3-x^3+4bU+x^4/2$ results from using $U=x+1.1(\tau-b)$ and then $x=X_0=1/3$, by monotonicity. The expression is increasing in $b$ on $[0,\tau/2]$ at $x=X_0$. Its derivative is at least
+\[
+ 4X_0-1.1\big(3(X_0+1.1\cdot.14)^2+2\cdot.14\big)>0.
+\]
+Taking $b=\tau/2$ and putting $u=X_0+.55\tau$ therefore gives
+\[
+ 2\tau-6.1\tau^2-2u\tau-u^3+X_0^3\le X_0^4/2 .
+\]
+The left side is concave for $\tau\ge0$. It exceeds the right side at $.006$ and $.14$, with margins above $.00045$ and $.0073$ respectively. This proves $\tau<.006$.
+\es
+
+\prooftitle{10 \quad BALANCING}{A simultaneous move around a cycle}
+\sm
+Transfer rows from groups with more rows than columns to those with fewer until every group is balanced. The moved mass is $\sum |l_i|\le\tau$, so this costs at most $\tau$ extra crossings. Minimize the total crossing mass $t$ over balanced integral partitions into $q$ groups, keeping the half-unit lower bounds. We have $t<.012$. Write the common sizes as $1+u_i$ and the outgoing and incoming masses as $t_i$. The hole inequality gives
+\[
+ 1+u_i>.99,\quad t_i\le t/2,\quad
+ L=\sum(-u_i)_+\le1.02t,\quad U=\sum(u_i)_+=x+L<.346.
+\]
+If $b$ is the largest $t_i$ on a group with $u_i>0$, then $L\le1.02(t-b)$.
+
+\subh{A bound at both ends of an edge}
+Use the notation $a,b'$ for the two total external degrees on a crossing edge, and $v,w$ for the degrees into the opposite groups. We claim
+\[
+ \int_X(a+b'+v+w)\le t+\sqrt{2t^3}. \tag{11}
+\]
+View each individual crossing as an arc from its row group to its column group. In-degree equals out-degree, so the arcs partition into simple directed cycles. For each arc of one cycle move either its row to the target group or its column to the source group, choosing the greater individual gain in internal edges. In integer counts the gain is $d(\max(a+v,b'+w)-1)$.
+
+The selected vertices are distinct. In each group the row count changes by the indicator of a row move on the incoming arc minus that on the outgoing arc. The column count changes by exactly the same amount. The new sizes remain feasible. The sum of gains cannot overcount a simultaneous move. For overcounting, an endpoint would have to move to the other endpoint's original group while that other endpoint moves too. A column could only leave the target of a row move on the same incoming arc on which the row was already chosen. The transpose gives the other case. Minimality now bounds the integral of the maximum by $t$.
+
+Put $S=\sum t_i^2\le t^2/2$. Extending products to the entire rectangles gives
+\[
+ \int_X ab'\le t^2-S,\quad \int_X aw,\ \int_X b'v\le S,\quad
+ \int_X vw\le S .
+\]
+For instance the second bound sums $t_i t_{ij}$ over the ordered pairs of groups. Hence $\int_X(a+v)(b'+w)\le2t^2$. Cauchy bounds the integral of the minimum by $\sqrt{2t^3}$, proving (11).
+
+\subh{Walks crossing the partition}
+The count on page 8 gives
+\[
+ T(A)-T(B)\le 2\int_X(v+w)+2S+5(t^2-S).
+\]
+Here one may bound three exterior steps by $4\int_X ab'$ by choosing the middle edge and four by $\int_X ab'$. This simpler form will suffice after balancing.
+\es
+
+\prooftitle{11 \quad SEPARATION}{Repairing the diagonal blocks}
+\sm
+Suppose $t>0$. First take $u=u_i\ge0$. The holes $H_i$ have degrees $u+\alpha,u+\beta$ with external degrees $\alpha,\beta$. Write $P_i=\int\alpha^2+\int\beta^2$, $V_i=\int_{H_i}\alpha\beta$. The exact formula from page 3 before omitting a closing edge reads
+\[
+ T(B_i)=1-u^4-4(1-u+u^2)t_i+2(1-u)P_i+2t_i^2-4V_i+T(H_i).
+\]
+
+Reduce the holes to degree $u$. Delete an edge between vertices above target whenever possible. Otherwise choose an excessive row $j$ and column $k$. Every neighbor of either is at target. A row $l$ meeting $k$ misses some neighbor $m$ of $j$ since its degree is smaller. Delete $jm,lk$ and insert $lm$. This decreases one unit of integer excess on each shore.
+
+Interpolate the changed entries linearly during each step. The derivative of $T(H)$ in direction $D$ is $4\langle HH^{\mathsf T}H,D\rangle$. For entries in $[0,1]$ the three-walk kernel is bounded by the product of the endpoint degrees. Thus the loss divided by four per unit decrease in mass is at most
+\[
+ 2u^2+u(\alpha'+\beta')+\alpha'\beta'\mathbf1_{\rm direct},
+\]
+where the primes are current excesses. The neutral vertices keep degree $u$ during an indirect step. The linear terms integrate to $uP_i/2$. Inserted edges join neutral endpoints which stay neutral, so a direct deletion always uses an original edge. The last term integrates to at most $V_i$. On complementing the result to obtain $B_i'$ we have
+\[
+ T(B_i)-T(B_i')\le(-4+4u+4u^2)t_i+2P_i+2t_i^2.
+\]
+For $u_i<0$ replace the block by a complete unit block. Equation (2) with $l=0$ gives the same bound with $u=0$ on the right, since $P_i\le2t_i$.
+
+\subh{Returning to the original order}
+Trim mass $L$ on each shore from the positive groups, taking equal numbers of rows and columns and mass at most $u_i$ in each. All the trimming amounts can be multiples of $1/d$. For amount $l$ in a group, trimming the regular holes costs at most $8u^3l$ in their moment. The remaining degrees lie in $[u-l,u]$. If mass $c$ was in the deleted corner, the excess above degree $u-l$ is $l+c-l^2\le l$. Reduce again by the preceding procedure, losing at most $8u^2l$ since no degree exceeds $u$. Complementation saves $u^4-(u-l)^4$. Thus the total trimming cost is at most $CL$ with $C=8U^2+4U^3+6U^2L$.
+
+Since $\sum_{u_i>0}u_i(1+u_i)t_i\le U(1+U)b$, (11) and page 10 bound the gain in the repaired union from below by
+\[
+ 2t-2\sqrt{2t^3}-5t^2-4U(1+U)b-1.02C(t-b)>.12t.
+\]
+Use $b\in[0,t/2]$, $U\le.346$, $L\le1.02\cdot.012$ and $\sqrt{2t}<.155$. This contradicts optimality. Thus $t=0$. All $q$ groups are connected since each has size below two and each component needs size at least one.
+\es
+
+\prooftitle{12 \quad MERGING TWO COMPONENTS}{A matching problem on the missing entries}
+\sm
+Use ordinary integer counts on pages 12--15. Write $\Phi(D)=\Tr((DD^{\mathsf T})^2)$ and define $G_d(a)$ to be the maximum of $\Phi(D)-a^4$ at degree $a$ and order $m=d+a$. Set $G_d(0)=0$. By complementation the optimal moment at degree $d$ on that order is $d^4+G_d(a)$. The construction and the degree bound give
+\[
+ da^3-a^4/2\le G_d(a)\le da^3.
+\]
+We will show that for $1\le b\le a$ and $3(a+b)\le d$,
+\[
+ G_d(a+b)>G_d(a)+G_d(b). \tag{12}
+\]
+If $3dab>(a+b)^3/2$ the two bounds suffice. Otherwise
+\[
+ b/a<.1,\qquad db\le(1.1)^3 a^2/6 . \tag{13}
+\]
+Indeed $9y/(1+y)^3>1/2$ on $[.1,1]$ by the endpoints and the derivative. Here $y=b/a$ and $d/a\ge3$.
+
+Choose $D$ attaining $G_d(a)$ and put $P=DD^{\mathsf T}D$, $\Delta=ma^3-\Phi(D)\le a^4/2$. The zeros of $D$ form the $d$-regular graph $B=J-D$. For a row $u$ and column $v$ put
+\[
+ I=\{i:D_{iv}=0\},\qquad J'=\{j:D_{uj}=0\}.
+\]
+Both sets have size $d$. We need a binary filling $Z$ supported on $B[I,J']$, of degree $b$ on those sets. Outside them its margins vanish.
+
+\subh{How to get the required weight}
+We use a matching idea from He and Cheng, \href{https://arxiv.org/abs/2609.31758}{arXiv:2609.31758}, §§2--3. Here the comparison uses a maximum-weight $b$-factor and the two choices of $u,v$ on pages 13--14. Take a maximum-$P$-weight $b$-factor $F$ of $B$. It exists by decomposing $B$ into perfect matchings. There are row and column potentials $s_i,t_j$ such that
+\[
+ P_{ij}-s_i-t_j\ge0 \text{ on }F,\qquad P_{ij}-s_i-t_j\le0\text{ on }B\setminus F .
+\]
+Indeed optimize with unit capacities and margins $b$. The bipartite flow polytope is integral, and these signs are the complementary slackness conditions for the upper and lower bounds.
+
+Both sampling rules give uniform marginals for $u,v$. Suppose for each outcome we construct a fractional filling $Y$ with entries in $[0,1]$ and the required margins, such that $\mathbb E Y_{ij}$ is at least $b/m$ on $F$ and at most $b/m$ on $B\setminus F$. Its expected margins agree with $(b/m)B$. Subtracting the potentials gives
+\[
+ \mathbb E\langle P,Y\rangle\ge (b/m)\langle P,B\rangle=b\Delta/m .
+\]
+Choose a maximum-weight integral filling for each outcome, again by integral flow. Then $\Lambda=\mathbb E\langle P,Z\rangle\ge b\Delta/m$.
+\es
+
+\prooftitle{13 \quad THE FLOW}{Independent choices of the two clones}
+\sm
+Choose $u,v$ independently and uniformly. Decompose $F$ into $b$ perfect matchings. For each matching identify the two vertex sets by its pairs, which we call loops. In this indexing let $R=I\setminus J'$, $S=J'\setminus I$, $C=I\cap J'$. Put $k=|R|=|S|\le a$. We need a fractional perfect matching from $I$ to $J'$.
+
+\call{On each loop in $C$ allow the interval $[1/12,1]$. On $B\setminus F$ allow capacity
+\[
+ \frac{1+(\mathbf1_{i\in R}+\mathbf1_{j\in S})/2}{d}
+\]
+for $i\in I$, $j\in J'$. All other entries vanish.}
+
+\subh{Verifying every cut}
+Reserve $\eps=1/12$ on each common loop. Take row and column subsets of sizes $x d,y d$ with $x\le y$ by transposition. Write $r,s$ for their counts in $R,S$ respectively divided by $d$, $h$ for the common count in $C$ divided by $d$, and $K=k/d$. Put $w=x+y-1-h$. Then $r,s\le K$ and $r,s\ge w$ by counting distinct labels in $C$.
+
+Join a source to each row and each column to a sink, using the residual margins as capacities. The max-flow min-cut criterion requires the capacity in this rectangle to cover the sum of its residual demands minus the total residual demand. After crediting the common loops at $1-\eps$ and dividing by $d$, the amount required from $B\setminus F$ is
+\[
+ w+\eps(r+s-K-w)\le (1-\eps)w+\eps r.
+\]
+Every line has at most $a+b\le d/3$ entries outside $B\setminus F$. Thus the available capacity after division by $d$ is at least
+\[
+ x(y-1/3)_+ +\tfrac12 r(y-1/3)_+ +\tfrac12 s(x-1/3)_+. \tag{14}
+\]
+If $w\le0$, the first term suffices. For $y\ge1/2$ it covers $\eps r$. For $y<1/2$ use $w\le2y-1$, $r\le x$, $x\le1/2$ and $x(1/2-y)\le(1-\eps)(1-2y)$.
+
+If $w>0$ then $0<w\le1/3$, $y>1/2$ and $x\ge w$. The coefficient of $r$ in (14) is at least $\eps$, so it suffices to substitute $r=s=w$ and cover $w$. By monotonicity decrease $x,y$ to sum $1+w$, keeping $w\le x\le y$. The difference between (14) and $w$ is concave in $x$ on each side of $1/3$. At $x=w,1/3,(1+w)/2$ its values are
+\[
+ 0,\qquad (1/3-w)(2/3-w)/2,\qquad (1-3w)^2/12 .
+\]
+All are nonnegative. The max-flow min-cut theorem proves feasibility.
+\es
+
+\prooftitle{14 \quad EXPECTED WEIGHTS}{The two sampling rules}
+\sm
+\subh{Finishing the independent construction}
+For an off-factor entry, independence gives probability $(d/m)^2$ of being active. The event that it is active and its row label belongs to $R$ has probability at most $(d/m)(a/m)$, since row activity depends on $v$ and absence of the corresponding column on $u$. Similarly for $S$. Thus the expected weight on this entry per matching is at most
+\[
+ \frac1d\left(\frac{d^2}{m^2}+\frac{da}{m^2}\right)=\frac1m .
+\]
+Summing the matchings costs at most $2b/d\le1$ on any off-factor entry in every outcome. Each edge of $F$ can occur only on its own matching. It receives expected weight at least $(d/m)^2/12\ge (3/4)^2/12>b/m$ by (13). This proves the hypotheses of page 12.
+
+\subh{When $d\ge7a$}
+Here choose $(u,v)$ uniformly among the ones of $D$, so each coordinate is still uniform. Use the same matching labels $R,S,C$. For every ordered pair in $R\times S$ send mass $1/k$ along a two-edge path through a common label in $C$, distributing it uniformly over all possible intermediates. Each edge of the path must belong to $B\setminus F$. There are at least
+\[
+ d-k-2(a+b)\ge 2a
+\]
+choices. For $k=0$ no paths are needed. An arc from $R$ to $C$ or from $C$ to $S$ gets at most $1/(2a)$ by summing over the other end. At each intermediate label the inflow equals the outflow and is at most $k/(2a)$. Complete that label to one with its loop. The resulting matrix has unit margins on $I,J'$.
+
+Each off-factor arc can carry weight only if its row label is in $R$ or its column label is in $S$, an event of probability at most $2a/m$ by the uniform marginals. Its expected weight is therefore at most $1/m$. The sum over matchings is pointwise at most $b/(2a)$ on these arcs. Each designated loop receives expected weight at least $(1-2a/m)/2>b/m$. Page 12 again applies.
+
+\subh{The enlargement}
+Append $b$ copies of row $u$ and $b$ copies of column $v$ to $D$, putting ones in the new corner even if $D_{uv}=0$. The new lines have degree $a+b$. The old lines are short by $b$ exactly on $I$ and $J'$. Filling $Z$ now gives a binary matrix of degree $a+b$ on $m+b$ vertices per shore.
+
+For the moment before filling, the expected increase over $\Phi(D)$ is
+\[
+ 4b\Phi(D)/m +2a^2b^2+4b^2\mu+4ab^3+b^4,
+ \qquad \mu=\mathbb E P_{uv}.
+\]
+Count the new slots in a walk. A single new slot averages $\Phi(D)/m$ before the factor $b$. Opposite pairs give $a^2$, adjacent pairs give $P_{uv}$ and triples give $a$. Thus $\mu=a^3/m$ for independent choices and $\mu=\Phi(D)/(ma)$ for an edge.
+\es
+
+\prooftitle{15 \quad STRICT GAIN}{Why independent clones are enough}
+\sm
+The filling gains at least the increase within the old block. Retain the four linear terms and the adjacent quadratic terms, dropping only nonnegative terms. Subtract the change $(a+b)^4-a^4$ in the constant direction and take a realization at least as good as the mean. We obtain
+\begin{align*}
+ G_d(a+b)-G_d(a)\ \ge{}&4(\Lambda-b\Delta/m)+4b^2(\mu-a^2)\\
+ &+2\mathbb E\big(\|D^{\mathsf T}Z\|_F^2+\|DZ^{\mathsf T}\|_F^2\big). \tag{15}
+\end{align*}
+
+\subh{When $d\ge7a$}
+Both products have entry sum $adb$, so each squared norm is at least $(adb/m)^2$. Take the edge sampling rule. Since $\Lambda\ge b\Delta/m$, the right side of (15) is at least
+\[
+ 4b^2(a^2d^2/m^2-\Delta/(ma))
+ \ge4a^2b^2\big[(7/8)^2-1/16\big]> db^3
+\]
+by (13).
+
+\subh{When $d<7a$}
+Take independent choices. Let $Q=D^{\mathsf T} Z$ and restrict it to the $d$ columns in $J'$, outside which it vanishes. Its mean there is $ab/m$. Restrict $H=D^{\mathsf T}D$ to those same columns. Its entry sum is $da^2$ and its squared norm is at most $da^3$ since each entry is at most $a$. Therefore the squared norm after centering is at most $da^3-da^4/m=a^3d^2/m$. Taking the inner product of the two centered arrays and using Cauchy and then Jensen gives
+\[
+ \mathbb E\|Q\|_F^2\ge a^2db^2/m+
+       \frac{(\Lambda-a^3db/m)^2}{a^3d^2/m}.
+\]
+Indeed $\langle H,Q\rangle=\langle P,Z\rangle$. The other product has the same bound with $DD^{\mathsf T}$ and $I$.
+
+The first terms cancel $4b^2(\mu-a^2)$ in (15). The remaining lower bound
+\[
+ 4(\Lambda-b\Delta/m)+4(\Lambda-a^3db/m)^2/(a^3d^2/m)
+\]
+increases for $\Lambda\ge0$ because its derivative is at least $4(1-2b/d)>0$. Substituting $\Lambda=b\Delta/m$ leaves at least
+\[
+ 4a^2b^2\frac{a}{m}\left(1-\frac{a}{2d}\right)^2
+ >4a^2b^2\,\frac18\left(\frac56\right)^2>db^3
+\]
+by $d<7a$, $d\ge3a$ and (13). This proves (12) since $G_d(b)\le db^3$.
+
+Two positive excess sizes could now be replaced by a complete block and one block carrying their sum, with strict gain. Page 11 gives exactly $q$ components, so at least $q-1$ are complete. Complementation proves the remaining assertion. \hfill$\square$
+\es
+
+\prooftitle{16 \quad EVERY REMAINDER}{A partition with a uniform crossing bound}
+\sm
+We return to the normalization on page 2 and drop $3r\le d$. Let $A$ be any binary degree-$d$ matrix of order $n=qd+r$, $q\ge3$, $0\le r<d$. Suppose its normalized cost $F=q+x-T(A)$ satisfies $F\le f(x)$, as every maximizer does.
+
+\call{\textbf{Proposition.} There is a partition of both shores into $q-1$ corresponding groups. In each of the first $q-2$ groups both sizes are between $\lfloor .71d\rfloor$ and $\lceil1.39d\rceil$. The last group has at least $2d$ vertices on each shore. The total number of edges between different labels is at most $Fd^2<.452d^2$. Sizes of a corresponding row and column group can differ.}
+
+\subh{The same selection with one fewer step}
+First $f(x)<.452$. Up to $1/2$ use $x-x^3+x^4/2$. Above $1/2$ the bound on page 2 gives
+\[
+ f(x)\le P(x)=x-x^4-x(1-x)^3+(1-x)^4/2 .
+\]
+Here $P''(x)=6(x^2-5x+2)<0$. Its tangent at $.652$ is increasing and has value below $.452$ at one. Also $f(x)-.13x<.39$ throughout, using the increasing polynomial $.87x-x^3+x^4/2$ below $1/2$ and $.452-.065$ above.
+
+Apply pages 2--6 through $q-2$ removals, replacing $g$ in (7) by $x-F$. The local bounds require only $z\le.13$. For a prefix with maximum score $Z\le.13$ use (8) with $A_0=1-6.25Z,C_0=1-2.25Z,B_0=1.9Z$. Indeed for $p>0$, add $A_0t$ to (4) and use $t\le Z-p/3$. The result is bounded above by
+\[
+ 3Zp^2+1.9pt+(-1/3+2.05Z)t\le1.9Zp .
+\]
+At slope $s=1-Z$ the calculation on page 7 gives $k_s=2-8.75Z$, $j_s=1-4.375Z$ and $s-B_0\ge j_s$. The bound $T(D)\le(1-Z)(k+M)$ from earlier selections now implies
+\[
+ (1-4.375Z)(\tau+U)\le F-(k+x)Z .
+\]
+Since $k\ge2>4.375F$, this gives $\tau+U\le F$. In particular $M\ge x-U-V\ge x-F\ge0$ using $f(x)\le x$. Thus both shores still have mass at least $k$. Whenever $k\ge3$, the slope $.87$ estimate on page 6 shows $T(D)-.87\int D\ge.13(k+x)-F>0$, justifying the next step. The initial prefix is empty, so induction applies.
+
+Every removed side has mass in $[.71,1.39]$ by page 4 and $|l|\le t$. Round as on page 8, keeping each count between the floor and ceiling of its own original fractional count on that shore. This preserves the stated size bounds and does not increase crossings. \hfill$\square$
+\es
+
+\prooftitle{17 \quad EVERY REMAINDER}{Disjoint blocks of exactly the right size}
+\sm
+The next estimate gives a different partition under the same assumptions as page 16. It controls missing entries in square blocks of side $d$. We will charge for resizing each rectangle as we select it.
+
+\call{\textbf{Proposition.} Suppose $q\ge3$ and $F=q+x-T(A)\le f(x)$. There are $q-2$ disjoint sets of $d$ rows and corresponding disjoint sets of $d$ columns. The \textbf{total} number of zeros in the resulting $q-2$ diagonal blocks is at most $Fd^2<.452d^2$. If $F>0$, the first inequality is strict.}
+
+\subh{A different selection rule}
+At each of $q-2$ steps minimize
+\[
+ z=\max\{t,(3t+p)/4\},\qquad b=t+\max\{t,|p|\}.
+\]
+Here $b$ is the budget for this step, not part of the minimization. Retain the side constraints of page 2. Padding neighborhoods still gives $z\le1-T(D)/\int D$ when both shores have mass at least one. For $p<t$ we have $c=1/2$, and for $p>t$ we have $c=1/3$. At equality the same exchange as on page 2 gives $1/3\le c\le1/2$. Indeed, at fixed $p$ both functions decrease strictly as the internal edge mass increases.
+
+Let $Z$ be the largest score so far, initially zero. For each step of this prefix we prove on page 18 that whenever $Z\le.13$,
+\[
+ (1-Z)(p+t-w)-E\ \ge\ (1-5.5Z)b. \tag{16}
+\]
+Use $k$ as on page 6 and write $B_*=\sum b$. As on page 16, summing at slope $1-Z$ and bounding the remaining moment by $(1-Z)\int D$ gives
+\[
+ (1-5.5Z)B_*\le F-(k+x)Z.
+\]
+For $k\ge2$ we have $5.5F<k+x$. Above $1/2$ use $5.5\cdot.452<2.5$. Below it use the increasing function $4.5x-5.5x^3+2.75x^4$ whose value at $1/2$ is below two. Thus $B_*\le F$, strictly for $Z>0$. If $Z=0$ then all $t=0$ and $p=0$ by the score and the hole inequality, so $B_*=0$.
+
+Both residual shores have mass at least $k+x-B_*\ge k$, since $|l|\le t$. At slope $.87$ the left side of (16) drops by at most $.13b$, so it stays nonnegative. If $k\ge3$, summing at this slope gives $T(D)-.87\int D\ge .13(k+x)-F>0$ by page 16. This justifies the next choice with $z<.13$, closing the induction.
+
+\subh{Resizing and rounding}
+Trim any excess over one separately on each side of a selected rectangle. This loses at most $u_++v_+$ in edge mass by the degree bounds. Pad all short sides from unused vertices. The missing mass is now at most
+\[
+ t-p+u_++v_+=t+\max\{|p|,|l|\}\le b .
+\]
+For fixed column assignments maximize the total retained edge mass over row assignments with the prescribed sizes, including the unused group of size $2d+r$. Integral flow gives whole rows. Repeat for columns. The missing mass does not increase. \hfill$\square$
+\es
+
+\prooftitle{18 \quad THE RESIZING ESTIMATE}{Paying for both sides of a rectangle}
+\sm
+Put $s=1-Z$ and $l\ge0$ as on page 3. Use the algebra of (5), replacing $.54w$ on the left by the actual saving from the two sides. In particular, on the $X$ side the saving per unit of $w_x$ is at least
+\[
+ \min\{2(1-c)+juv,\ 2c+ju(c+v)\}
+\]
+and on the other side interchange $u,v$. We have $w\le2t$.
+
+\subh{Below the threshold, $p<t$}
+Take $c=1/2$, $j=1$. For $p=-n<0$ we have $n\le1.2t$, $n\le t+n^2$. Both savings are at least $1-1.1Z$. Indeed $uv\ge-l^2$ and the greater possible loss from the other term is
+\[
+ (n+l)(1/2+l-n)\le 1.1Z.
+\]
+For $n\ge l$ expand the product. For $n\le l$ it increases with $n$ up to $l$. Consequently page 5 gives
+\[
+ E+sw\le -n-t+6.25t^2+2.25tn+.2Zt.
+\]
+Thus $s(p+t-w)-E\ge(2-8.95Z)t$. This implies (16) since $b\le(2+1.44Z)t$.
+
+For $0\le p<t$ the savings exceed or equal $s$ since $(l-p)_+(1/2+p+l)\le l(1/2+l)$. Repeat the first calculation on page 5. The correction to $-(va+ub')/2$ is now at most $(v_+a+u_+b')/2\le pt+t^2/8$, with $a=t+l$, $b'=t-l$. Hence
+\[
+ E+sw\le p-t+p^2+p^3+p^2t+6.125t^2\le p-t+7.4t^2 .
+\]
+This proves (16) since $b=2t$.
+
+\subh{At the threshold, $p=t$}
+Both $u,v$ are nonnegative. Take $j=1$ so the savings are at least $2c$. Set $e=1/2-c$. Use (6) in (5), dropping the nonpositive $Q$ terms and using $K/c\le4$. We obtain
+\[
+ E+2cw\le-8et+(6c+8/c-12+2t)t^2-(6c+2t)l^2 .
+\]
+By convexity $6c+8/c-12\le7+42e$. Replacing $2c$ by $s$ now gives $E+sw\le(7+2t)t^2$, since $(42t-8)e+2(2e-Z)_+\le0$. For $2e>Z$ use $42t-4\le12t$ and $e\le1/6$. Again $b=2t$.
+
+\subh{Above the threshold, $p>t$}
+Take $j=2,c=1/3$. Both savings are at least $2/3$ since $u,v\ge0$. The positive-$p$ calculation on page 5 only needs these signs here, so it bounds $E+(2/3)w$ by the right side of (4). Subtracting $(1-5.5Z)(p+t)$ from the left side of (16) leaves at least
+\begin{align*}
+ &(4.5p+6.5t)Z+2t/3-p^2(p+3t)-14pt/3-8.30t^2\\
+ &\qquad\ge(1.125-.52)p^2+pt/3+t(2/3-3.425t)\ge0 ,
+\end{align*}
+using $p+3t\le4Z\le.52$. This finishes (16). \hfill$\square$
+\es
+
+\prooftitle{19 \quad REVIEW RECORD}{Consequences and limits}
+\sm
+\call{\textbf{The interval.} For $q\ge2$ and $0<3r\le d$, the remaining problem has degree $r$ and order $d+r$. Its order divided by its degree is $1+d/r\ge4$. The argument needs no classification of that smaller problem.}
+
+\subh{Consequences}
+At $r=d/3$ the complementary optimum has zero cost, so it consists of four copies of $J_{d/3}$. The normalized fourth moment of the original optimum is $q+1/27$. Thus its square count is
+\[
+ \frac{d^4(q+1/27)-n(2d^2-d)}4 .
+\]
+For $d=9$ and $n=30$ the result fixes two $J_9$ blocks and a block of order twelve complementary to four $J_3$ blocks. The value is $3{,}834$ squares. At the smallest positive endpoint, $d=3$ and $n=7$, the maximum is 15. The separate enumeration in \texttt{checks/seven.py} counts $29{,}400$ labelled maximizers, each containing a complete component.
+
+For a general remainder, the last complement can itself fall in the interval of the theorem. Repeated use is justified at each step where the hypotheses hold. This does not settle uniqueness for every remainder.
+
+\subh{Where the next estimate is needed}
+Pages 16--18 still allow positive crossings. In particular, a bound on the sum of missing entries need not force even one empty cut. The first partition for the theorem depends on the slope and score bounds on pages 4--7. Merely changing the right endpoint in the calculation would also require a new lower bound in place of $3x^4$. The four-block construction in the complement needs $1+x\ge4x$. Separately, the flow on page 13 uses $a+b\le d/3$ to guarantee its capacities. The cut at $w=1/3$ is tight in the relaxed calculation. The two issues can be studied independently because disconnection is proved before the merge.
+
+\subh{Checks and dependencies}
+The 29 interval tests on page 7 and the six local polynomial bounds on page 6 use exact rational arithmetic. The symbolic expansions and finite matrix checks are supplementary. No earlier disconnection result, solution of a smaller square problem, or fractional triangle decomposition theorem is needed. The proof uses standard finite bipartite flow integrality, linear programming duality, and elementary singular-value bounds. It has not been independently refereed or formalized.
+
+\subh{References and relation to preceding work}
+I. M. Wanless, \href{https://doi.org/10.1016/S0012-365X(99)00048-5}{Maximising the permanent and complementary permanent of $(0,1)$-matrices with constant line sum}, Discrete Mathematics 205 (1999), 191--205, §3.
+
+H. He and G. Cheng, \href{https://arxiv.org/abs/2609.31758}{Fractional Triangle Decompositions at Partite Minimum Degree $4n/5$}, 2026, §§2--3. The inspiration is their matching normalization and control of weights away from a distinguished matching. The flow, the two laws for the clone pair and the moment comparisons are proved here.
+
+An earlier draft treated $r/d\le1/6$. Pages 10--15 develop its cycle move, repair and cloning arguments. The proofs here are self-contained.
+\es
+\end{document}

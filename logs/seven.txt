@@ -1,0 +1,5 @@
+Row multisets after fixing row one 3152
+Labelled matrices 68938800
+Squares -> labelled matrices {0: 151200, 2: 3175200, 3: 8467200, 4: 19051200, 5: 12700800, 6: 17992800, 7: 3402000, 9: 3175200, 10: 793800, 15: 29400}
+Maximum squares 15
+Maximizers with a complete block 29400

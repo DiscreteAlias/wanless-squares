@@ -1,0 +1,10 @@
+Walk counts {'all': 600, 'deficient': 509, 'local': 191, 'partition': 360, 'unequal': 460}
+Endpoint construction at degree 9 and order 30 has 3834 squares.
+Local inequality (4) {'different_sizes': 810, 'negative': 368, 'positive': 502, 'prior_edges': 464, 'total': 978, 'zero': 108}
+Resizing inequality (16) {'above': 240, 'below': 430, 'different_sizes': 906, 'negative': 368, 'prior_edges': 518, 'threshold': 48, 'total': 1086}
+Independent clone flows {'loop_tests': 2, 'marginal_tests': 7, 'networks': 4493}
+Clone degrees 2 9 weight comparisons 121 full corner checks 121
+Clone degrees 3 12 weight comparisons 225 full corner checks 200
+Clone degrees 3 21 weight comparisons 72 full corner checks 72
+Clone degrees 4 18 weight comparisons 484 full corner checks 201
+Clone degrees 20 63 weight comparisons 6889 full corner checks 238

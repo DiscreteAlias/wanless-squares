@@ -1,0 +1,59 @@
+# Verification and reproduction
+
+[Overview](../README.md) · [Manuscript](Wanless-Third.pdf) · [Source](Wanless-Third.tex) · [Manifest](../SHA256SUMS)
+
+The manuscript contains the general mathematical argument. This guide identifies the calculations a reader can reproduce and the steps that still need mathematical review.
+
+## Run from the repository root
+
+The first command needs only Python 3.11 or later. Use a normal interpreter with assertions enabled.
+
+```sh
+python3 -B verify.py
+```
+
+The complete replay was tested on Linux with CPython 3.12.16. It needs the packages in [requirements.txt](../requirements.txt). With those packages installed all four scripts run offline.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -B verify.py --full
+```
+
+Equivalent Make targets are `make check`, `make replay PYTHON=.venv/bin/python` and `make coverage`. The [manual GitHub Actions workflow](../.github/workflows/verify.yml) runs both replays on Linux.
+
+The runner checks file coverage and SHA-256 digests before and after a replay, and compares the regenerated text to the saved transcripts. In a Git checkout, coverage uses the paths in the Git index and reads their working-tree bytes. In an unpacked source archive, it checks the regular files outside `.git/`, `.venv/`, `build/` and Python caches, ignoring `.DS_Store`. The manifest omits itself. A changed file or transcript stops the run. Matching checksums establish agreement with the supplied manifest.
+
+## What each run covers
+
+| Script and output | Scope |
+|---|---|
+| [exact.py](../checks/exact.py) · [transcript](../logs/exact.txt) | Compares the six rows of the source table to the checker, tests six polynomial minima for (8) and verifies both endpoints of all 29 intervals for (10) with rational arithmetic. Also checks constants for the partition, repair, merging and resizing. |
+| [seven.py](../checks/seven.py) · [transcript](../logs/seven.txt) | Exhaustive count for $n=7$, $d=3$. Uses row intersections to count squares directly. No other result or input file is needed. |
+| [algebra.py](../checks/algebra.py) · [transcript](../logs/algebra.txt) | SymPy identities for the walk expansion, the charge for earlier edges, three local cases, the resizing threshold, clone enlargement, centered products and flow endpoints. |
+| [direct.py](../checks/direct.py) · [transcript](../logs/direct.txt) | Seeded finite examples with integer matrices. Includes 600 rectangle checks, 360 crossing counts, 978 cases of (4), 1,086 cases of (16), 4,493 networks and five families of clone comparisons. Also counts 3,834 squares in the example with $n=30$, $d=9$. |
+
+The minimum endpoint gap in (10) is $13/9600$ on the first table row, in the interval $[17/100,29/100]$. Extending the endpoint checks to the interiors uses concavity. The six tests for (8) include a vertex evaluation when the quadratic has an interior minimum.
+
+## How the census accounts for labels
+
+Fix the first row to have its ones in columns one through three. There are $\binom{7}{3}$ choices before fixing it, all equivalent by permuting columns. Keep the columns labelled throughout the search. Sort only the other six rows by their bit masks. A column with zero residual degree cannot be used again. A column with as many unfilled positions as rows left is compulsory in each of those rows.
+
+A completed multiset with multiplicities $m_j$ among the last six rows has weight $\binom{7}{3}6!/\prod_j m_j!$. The first row remains distinguished even if its mask appears again. Each pair of rows with $c$ common columns contributes $\binom{c}{2}$ squares. Three identical rows saturate their three columns, giving a complete component. The code tests that property after counting the squares.
+
+## Points for independent review
+
+- **Pages 2–7.** Check the common threshold under fractional row and column moves. The external degrees in (2) include edges to groups already removed. The adjacent rectangles omit them. The coefficient calculation in (5) reconciles these two counts.
+- **Pages 8–11.** Check the multiplicities of walks with two, three and four crossing steps, the simultaneous move along a simple directed cycle, and the changes to the fourth moment during repair and trimming.
+- **Pages 12–15.** Check the cut bound (14) for all subsets, the expected weights under each sampling rule, and the centered products in (15). The finite networks test examples of the construction. They do not establish the full comparison of optima.
+- **Pages 16–18.** The second score changes slope at $p=t$. In (16), $Z$ is the maximum over the entire prefix. The individual score can be smaller. Rounding follows resizing in the square-block argument.
+
+## Development record
+
+Two issues found while developing the argument were corrected before this version. The diagonal coefficient in (2) is $-(2+p-t)$ on $l^2$. The opposite crossing term enters separately. For earlier edges on the $X$ side, the two endpoint coefficients on page 4 are $2(1-c)+juv$ and $2c+ju(c+v)$. The proof retains $0.54w$. All dependent bounds and transcripts use these coefficients.
+
+These computations cover specific arithmetic, identities, a small exhaustive case and seeded tests. They do not supply a machine-checked proof of the general theorem or independent peer review.
+
+## Build the PDF
+
+Use pdfLaTeX with Latin Modern, AMS fonts, Booktabs, Microtype, Fancyhdr, Hyperref, Xcolor and Geometry. Run `make pdf` from the root. Two passes write `build/Wanless-Third.pdf` without replacing the supplied PDF. Font versions, TeX versions and compilation dates can affect the binary output.
