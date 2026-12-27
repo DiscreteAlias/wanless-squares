@@ -1,0 +1,6 @@
+name = "Wanless"
+version = "0.1.0"
+defaultTargets = ["Wanless"]
+
+[[lean_lib]]
+name = "Wanless"

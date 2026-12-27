@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf
+.PHONY: check replay coverage pdf six six-python standalone
 
 check:
 	$(PYTHON) -B verify.py
@@ -18,3 +18,15 @@ pdf:
 	mkdir -p build
 	$(PDFLATEX) $(TEXFLAGS) $(TEX)
 	$(PDFLATEX) $(TEXFLAGS) $(TEX)
+
+six: coverage
+	$(PYTHON) -I -B degree-six/verify.py
+	$(PYTHON) -B verify.py --coverage
+
+six-python: coverage
+	$(PYTHON) -I -B degree-six/verify.py --python-only
+
+standalone:
+	mkdir -p build
+	$(PYTHON) -I -B degree-six/standalone.py > build/WanlessSix.lean
+	cd degree-six && lean -j 2 -t 0 -DwarningAsError=true ../build/WanlessSix.lean

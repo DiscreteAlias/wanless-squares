@@ -1,0 +1,10 @@
+import Wanless
+open Wanless
+example : squares 6 (runE 18 6 6) = 224 := by decide +kernel
+example : 584 ≤ bound 16 1 corner := by decide +kernel
+example : 585 ≤ bound 16 2 [5,5,5,5,2,2] := by decide +kernel
+example : H (46%6) < bound 46 5 [5,1] := by decide +kernel
+example : 160 + 4*(rate 2 4 5 + 1) ≤ 6*40 := by decide +kernel
+example : 160 + 5*(rate 1 5 4 + 1 + rate 1 5 2) ≤ 6*80 := by decide +kernel
+example : 160 ≤ 6*(fee 5 + fee 5 + fee 2) + 2*(rate 1 4 5 - 2) := by decide +kernel
+example : 791 ≤ 567 + 223 := by decide +kernel

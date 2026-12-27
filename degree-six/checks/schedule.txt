@@ -1,0 +1,10 @@
+Recipient size 3, local profiles 1675, minimum per row 180
+Recipient size 4, local profiles 160, minimum per row 160
+Recipient size 5, local profiles 9, minimum per row 160
+Donor size 1, selections 408, minimum retained 160
+Donor size 2, selections 137, minimum retained 160
+before, order 25, squares 791, cost 586
+after, order 19, squares 567, cost 582
+four, order 12, squares 370, cost 320
+five, order 12, squares 370, cost 320
+All rows balanced exactly on 14 sharp cycle examples.

@@ -22,6 +22,8 @@ def file_set():
     for directory, subs, files in os.walk(ROOT):
         if Path(directory) == ROOT:
             subs[:] = [x for x in subs if x not in {".venv", "build", ".git"}]
+        if Path(directory) == ROOT / "degree-six":
+            subs[:] = [x for x in subs if x != ".lake"]
         subs[:] = [x for x in subs if x != "__pycache__"]
         for name in files:
             if name != ".DS_Store":

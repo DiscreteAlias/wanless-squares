@@ -1,0 +1,15 @@
+Candidate tail cost [0, 210, 384, 486, 576, 450] square counts [225, 210, 204, 216, 231, 300]
+First transfer margins at n=12..17 [960, 410, -32, -258, -448, 10]
+Transfer (minimum, states) [(160, 462), (160, 210), (180, 84), (160, 28), (160, 7)]
+Corner lower bound 696
+(n,d,target) (10, 4, 96) (profiles, lower bound) (2, 128)
+(n,d,target) (11, 5, 120) (profiles, lower bound) (1, 206)
+(n,d,target) (13, 6, 210) (profiles, lower bound) (2, 348)
+(n,d,target) (14, 6, 384) (profiles, lower bound) (15, 514)
+(n,d,target) (15, 6, 486) (profiles, lower bound) (28, 498)
+(n,d,target) (16, 6, 576) (profiles, lower bound) (43, 600)
+(n,d,target) (17, 6, 450) (profiles, lower bound) (15, 488)
+Local table minima excluding 16 corner [340, 472, 498, 584, 456]
+Residual and potential nonchain orders [20, 21, 22, 23, 26, 27, 28, 29, 33, 34, 35, 39, 40, 46] [21, 22, 28]
+Surgery (n, occupied) -> [normalized inputs, patches, min gain] {(12, False): [1, 1, 50], (13, False): [4320, 4320, 45], (13, True): [5400, 21600, 44]}
+Tight n=18 patch [576, 576, 576, 552, 552, 552, 577]
