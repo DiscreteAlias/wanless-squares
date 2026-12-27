@@ -1,0 +1,15 @@
+M, H and candidates through order 60: (225, 210, 204, 216, 231, 300) (0, 210, 384, 486, 576, 450)
+Degree 3 caps by number of twins: [3, 4, 6]
+Degree 4 caps by number of twins: [12, 13, 15, 18]
+Degree 5 caps by number of twins: [30, 31, 33, 36, 40]
+Sharp cycles at h=2..8, switched pair at n=12 and 619 block-free repairs checked.
+Worst loss 224 is attained at n=25 by the following choice:
+  zero-based (u,v) = (8, 8) N before/after (791, 567) F before/after (586, 582)
+Residue 1 cutoff 63/8 first automatically strict order 13
+Residue 2 cutoff 72/5 first automatically strict order 20
+Residue 3 cutoff 729/40 first automatically strict order 21
+Residue 4 cutoff 108/5 first automatically strict order 22
+Residue 5 cutoff 135/8 first automatically strict order 17
+n 14 profiles 15 minimum after special case 472 excluded m starts 28 F >= 392 N <= 427
+n 15 profiles 28 minimum after special case 498 excluded m starts 34 F >= 498 N <= 438
+n 16 profiles 43 minimum after special case 584 excluded m starts 38 F >= 584 N <= 454

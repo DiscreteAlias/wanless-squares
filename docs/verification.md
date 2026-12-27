@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [Manuscript](Wanless-Third.pdf) · [Source](Wanless-Third.tex) · [Manifest](../SHA256SUMS)
 
+The [degree-six guide](../degree-six/README.md) covers the machine-checked result for all orders at degree six. Use `make six` for the full Lean audit. The remaining sections of this page describe the separate uniform manuscript.
+
 The manuscript contains the general mathematical argument. This guide identifies the calculations a reader can reproduce and the steps that still need mathematical review.
 
 ## Run from the repository root
@@ -20,9 +22,9 @@ python3 -m venv .venv
 .venv/bin/python -B verify.py --full
 ```
 
-Equivalent Make targets are `make check`, `make replay PYTHON=.venv/bin/python` and `make coverage`. The [manual GitHub Actions workflow](../.github/workflows/verify.yml) runs both replays on Linux.
+Equivalent Make targets are `make check`, `make replay PYTHON=.venv/bin/python` and `make coverage`. The [GitHub Actions workflow](../.github/workflows/verify.yml) runs both replays on Linux and checks degree six in a second job. It supports manual runs and pull requests into `main`.
 
-The runner checks file coverage and SHA-256 digests before and after a replay, and compares the regenerated text to the saved transcripts. In a Git checkout, coverage uses the paths in the Git index and reads their working-tree bytes. In an unpacked source archive, it checks the regular files outside `.git/`, `.venv/`, `build/` and Python caches, ignoring `.DS_Store`. The manifest omits itself. A changed file or transcript stops the run. Matching checksums establish agreement with the supplied manifest.
+The runner checks file coverage and SHA-256 digests before and after a replay, and compares the regenerated text to the saved transcripts. In a Git checkout, coverage uses the paths in the Git index and reads their working-tree bytes. In an unpacked source archive, it checks the regular files outside `.git/`, `.venv/`, `build/` and Python caches, additionally skipping `degree-six/.lake/` and ignoring `.DS_Store`. The manifest omits itself. A changed file or transcript stops the run. Matching checksums establish agreement with the supplied manifest.
 
 ## What each run covers
 
