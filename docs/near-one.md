@@ -4,7 +4,7 @@
 
 **Theorem for review.** Let $n=qd+r$ with $q\ge2$ and
 
-$$\frac{499}{500}\le r/d<1.$$
+$$\frac{99}{100}\le r/d<1.$$
 
 Every simple $d$-regular bipartite graph on $n$ vertices per shore maximizing four-cycles consists of $q-1$ copies of $K_{d,d}$ and the bipartite complement of a degree-$r$ maximizer on side $d+r$. Conversely, every such choice maximizes. With $\mathcal M$ the maximum ordinary fourth trace,
 
