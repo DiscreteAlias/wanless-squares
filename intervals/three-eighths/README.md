@@ -49,3 +49,7 @@ For every binary square with normalized degrees at most one put $T=\operatorname
 All weights are integers divided by $10^8$. Each corner has a 2,701-entry degree and transpose block, with $e$ varying fastest. The wide cases have two 536-entry cap blocks indexed by $e$, two 88-entry edge blocks indexed by $Z$ and one 13-entry rectangle block. Other cases have a single cap block if applicable, a rectangle block and an edge block, in that order. The near case appends two square weights indexed by $e$.
 
 Interpolate the weights linearly along each indicated coordinate. The cap weights are independent of $Z$ and the fresh-edge weights of $e$. The rectangle weights are constant. Thus the corrected orbit expressions are affine in each variable separately and positivity extends from the corners. The expectation argument is the same as at the point. An initial single box over the large deficits did not yield a certificate in the search. Subdivision at $.085$ succeeded.
+
+## Smaller degree and equality
+
+The [terminal comparison at side 8/3](../../docs/thirds-terminal.md) uses four further certificates. The bound includes zero deficit and a verified rank calculation identifying the equality distribution. The same command checks both implementations.
