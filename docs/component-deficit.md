@@ -56,6 +56,8 @@ For $n=qd+r$, $0\le r<d$, put $a=r/d$. Every maximizer satisfies
 
 $$\boxed{b<B_d=\frac{9d^5}{80(d-1)^2}.} \tag{3}$$
 
+A [later argument](uniform-components.md) gives the separate bound $b<.97d^2$. The smaller of these two estimates applies.
+
 In particular **every** maximizer contains a complete component if $n\ge B_d$. For example $B_7<53$, so any example violating the complete-component claim for degree seven must have fewer than 53 vertices per side. This is a sufficient bound. It can greatly exceed $2d$.
 
 To prove (3), construct a graph of trace greater than $nd^3-(9/20)d^4$. Give vertices mass $1/d$ and normalize the trace by $d^4$. For a pair of grid masses $x,y$ the largest trace at degree $x$ and side $x+y$, less $x^4$, is symmetric in the pair. Indeed bipartite complementation changes the constant singular value from $x$ to $y$ and preserves all the others. If $x\ge y$, taking a complete $y$-block in the complement gains $y^4$ in this excess before continuing with $(x-y,y)$. The remaining excess is always nonnegative.
