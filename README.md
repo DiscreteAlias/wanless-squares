@@ -8,6 +8,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 
 | Question | Where to start | Reproduction |
 |---|---|---|
+| How much of a maximizer can lie outside complete components? | [Quadratic bound at every remainder](docs/uniform-components.md) · [Local edits](checks/uniform_components.py) | `make uniform-components` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
 | Connected maximum and fixed component counts at large orders | [Recurrence and equality](docs/connected-period.md) · [Block tests](checks/connected_period.py) | `make connected-period` |
 | Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
@@ -94,6 +95,8 @@ python3 -m venv .venv
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
 
 ## A bound for every remainder
+
+For every degree and remainder the [two-block argument](docs/uniform-components.md) bounds the number $b$ of vertices per shore outside complete components by $b<.97d^2$. This forces a complete component at all orders $n\ge .97d^2$. The linear targets $b<3d$ (reduction to quotient two) and $b<2d$ (full complete-component assertion) remain open in general.
 
 The [common-neighbor argument](docs/component-deficit.md) shows that every maximizing graph of degree $d\ge2$ has fewer than $9d^5/[80(d-1)^2]$ vertices per shore outside complete components. It forces a complete component at sufficiently large side, with an explicit threshold for every degree. It leaves smaller orders to be resolved.
 
