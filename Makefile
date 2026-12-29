@@ -40,6 +40,8 @@ three-eighths: coverage
 	$(PYTHON) -I -B intervals/three-eighths/reconstruct.py
 	$(PYTHON) -I -B intervals/three-eighths/point.py
 	$(PYTHON) -I -B intervals/three-eighths/pointrow.py
+	$(PYTHON) -I -B intervals/three-eighths/bounds.py
+	$(PYTHON) -I -B intervals/three-eighths/checkrows.py
 
 interval-law: coverage
 	$(PYTHON) -I -B intervals/replay.py --law

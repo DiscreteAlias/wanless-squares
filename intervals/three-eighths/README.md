@@ -30,3 +30,22 @@ Let $F=N^4 D_{11}D_{12}D_{21}D_{22}$ and $R$ be the weighted tests from [page 5]
 $$B-F-R-10^{-9}(1+w/N^4).$$
 
 The corrected minimum multiplied by $10^{12}$ has floor 9908111. Taking expectations gives $(B-T)(1+m/N^4)>10^{-9}(1+w/N^4)$, proving the claim. The extra test uses the event at each of $(x,x)$ and $(y,y)$ once and the mixed event twice with negative sign. Its multiplier is nonnegative. The original obstruction still applies to the original tests.
+
+## Uniform comparisons at the fixed ratio
+
+For every binary square with normalized degrees at most one put $T=\operatorname{tr}((AA^\top)^2)$ using vertex masses in all sums, $e=N-|A|$ and $K=AA^\top A$. The following certificates give $T<B-10^{-9}$ under the indicated hypotheses. All decimal endpoints are exact. Put $H=2093/1024$ and $R=1069/1024$.
+
+| Witness | Side $N$ | Deficit $e$ | Additional hypothesis | $B$ |
+|---|---|---|---|---|
+| [first](first.json) | $19/8$ | $[.03,.085]$ | $K\le1-Z$, $0\le Z\le .1$ | $H-2.25Ze$ |
+| [second](second.json) | $19/8$ | $[.085,.332]$ | same | $H-2.25Ze$ |
+| [low](low.json) | $19/8$ | $[0,.03]$ | $K\le.97$ | $H-.063e$ |
+| [near](near.json) | $11/8$ | $[.00585,.007]$ | none | $R-.015e$ |
+| [middle](middle.json) | $11/8$ | $[.007,.012]$ | none | $R-.025e$ |
+| [far](far.json) | $11/8$ | $[.012,.06]$ | none | $R-.13e$ |
+
+[Column counts](bounds.py) and [row counts](checkrows.py) independently verify 16,848 orbit inequalities each. They give the same minima at all 16 corners. The smallest corrected mean times $10^{12}$ has floor 202230. Only the near case adds the conditional column square. It uses the same three orbit coefficients as the point certificate.
+
+All weights are integers divided by $10^8$. Each corner has a 2,701-entry degree and transpose block, with $e$ varying fastest. The wide cases have two 536-entry cap blocks indexed by $e$, two 88-entry edge blocks indexed by $Z$ and one 13-entry rectangle block. Other cases have a single cap block if applicable, a rectangle block and an edge block, in that order. The near case appends two square weights indexed by $e$.
+
+Interpolate the weights linearly along each indicated coordinate. The cap weights are independent of $Z$ and the fresh-edge weights of $e$. The rectangle weights are constant. Thus the corrected orbit expressions are affine in each variable separately and positivity extends from the corners. The expectation argument is the same as at the point. An initial single box over the large deficits did not yield a certificate in the search. Subdivision at $.085$ succeeded.
