@@ -4,6 +4,7 @@
 #include <iostream>
 #include <map>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 using I = long long;
@@ -141,13 +142,17 @@ struct Degree {
     }
 };
 
-int main() {
+int main(int argc, char** argv) {
+    const bool rows = argc==2 && std::string(argv[1])=="--scores";
+    require(argc==1 || rows);
     I total=0, early=0, worst=empty, wd=0, wq=0, tests=0;
     for (I d=4; d<=199; ++d) {
         const Degree check(d);
         if (d==5) require(check.first.at(2)==-48 && check.first.at(3)==-21);
         for (I q=2; q<=5; ++q) {
             const I excess=check.compare(q,tests);
+            if (rows) std::cout << d << ' ' << q << ' '
+                                << (excess==empty ? "early" : std::to_string(excess)) << '\n';
             ++total;
             if (excess==empty) ++early;
             if (excess>worst) { worst=excess; wd=d; wq=q; }
@@ -157,7 +162,7 @@ int main() {
             }
         }
     }
-    std::cout << "Degree and quotient pairs " << total << ", eliminated early " << early
+    std::cerr << "Degree and quotient pairs " << total << ", eliminated early " << early
               << "\nTerminal comparisons " << tests << "\nLargest retained excess " << worst
               << " at d=" << wd << " q=" << wq << '\n';
     require(total==784 && early==9 && worst==-24 && wd==5 && wq==2 && tests==18448685);

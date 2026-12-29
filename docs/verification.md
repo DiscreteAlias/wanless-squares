@@ -10,6 +10,8 @@ Run `make remainder-budgets` for the [component comparisons](remainder-budgets.m
 
 Run `make outer` for the [near-one proof](near-one.md). Expect the constants to pass, 4,608 regularizations with 1,536 indirect moves, and 84 walk profiles. Four profiles at degree 300 test the interval and the trace of the two-group competitor. The others test counting formulas on small examples outside the interval. They cannot verify the argument for all matrices. The proof uses analytic inequalities on the full range.
 
+Run `make shortfall-two` with C++17 and `cmp` for the [full shortfall-two proof](shortfall-two.md). This target is part of `make replay`. It compiles two calculations and compares their 784 rows byte for byte. Both must pass 18,448,685 terminal comparisons. The largest retained excess is $-24$ at $(d,Q)=(5,2)$. Nine pairs finish before the final estimate. The output files are `build/shortfall-scores.txt` and `build/shortfall-replay.txt`. The code checks the finite inequalities, leaving the graph reductions and all-degree input theorems for mathematical review.
+
 Run `make two-below` for the [two-below reduction](two-below.md). Expect the rational comparisons to pass and the graph checks to report 38 direct and 152 indirect one-hole repairs. The continuous proof applies at all degrees.
 
 Run `make one-below` for the [one-below family](one-below.md). Its integer comparison for degrees 4 through 99 is a premise of the proof. Separate finite tests check the scalar formula on a grid and count squares directly in the construction. Arithmetic controls also cover the complementary equality calculation and the crossing and endpoint comparisons for the [fixed-shortfall bound](near-multiples.md). This target also runs in `make replay`.

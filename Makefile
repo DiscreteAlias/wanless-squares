@@ -23,7 +23,10 @@ replay:
 shortfall-two: coverage
 	mkdir -p build
 	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/shortfall_two.cpp -o build/shortfall-two
-	build/shortfall-two
+	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/shortfall_replay.cpp -o build/shortfall-replay
+	build/shortfall-two --scores > build/shortfall-scores.txt
+	build/shortfall-replay > build/shortfall-replay.txt
+	cmp build/shortfall-scores.txt build/shortfall-replay.txt
 
 outer: coverage
 	$(PYTHON) -I -B checks/outer.py

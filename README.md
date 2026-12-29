@@ -11,7 +11,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | How much of a maximizer can lie outside complete components? | [Quadratic bound at every remainder](docs/uniform-components.md) · [Local edits](checks/uniform_components.py) | `make uniform-components` |
 | All orders one below a multiple of $d$ | [Exact maximum and all equality cases](docs/one-below.md) · [Removal lemma](docs/quarter-removal.md) · [Fixed shortfalls](docs/near-multiples.md) | `make one-below` |
 | Every quotient near the next multiple | [Uniform argument for $99/100\le r/d<1$](docs/near-one.md) | `make outer` |
-| Two below a multiple of $d$ | [Quotient six and the one-hole repair](docs/two-below.md) | `make two-below` |
+| Two below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-two.md) · [Quotient six](docs/two-below.md) | `make shortfall-two` · `make two-below` |
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
 | Connected maximum and fixed component counts at large orders | [Recurrence and equality](docs/connected-period.md) · [Block tests](checks/connected_period.py) | `make connected-period` |
@@ -110,11 +110,19 @@ $$\max C_4=\frac{qd^4+(d-1)^4+(d-1)-nd(2d-1)}4.$$
 
 An optimizer consists of $q-1$ complete components and a unique remaining component of side $2d-1$, up to relabeling. The extra argument for this family uses [removal with up to one quarter missing](docs/quarter-removal.md) and a finite integer comparison.
 
+## Two below a multiple
+
+For every $d\ge3$ at $n=(q+1)d-2$, $q\ge1$, the [shortfall-two proof](docs/shortfall-two.md) gives
+
+$$\max C_4=\frac{qd^4+(d-2)^4+8d-16-6[d\text{ odd}]-nd(2d-1)}4.$$
+
+Every maximizer consists of $q-1$ complete components and one component on $2d-2$ vertices per shore, unique up to relabeling. The proof combines the near-one theorem for $d\ge200$, a signed deletion argument and an exact finite comparison. Run `make shortfall-two` with a C++17 compiler for both implementations and a comparison of every score. This target also runs in `make replay`.
+
 ## A bound for every remainder
 
 For every degree and remainder the [two-block argument](docs/uniform-components.md) bounds the number $b$ of vertices per shore outside complete components by $b<.97d^2$. This forces a complete component at all orders $n\ge .97d^2$. The linear targets $b<3d$ (reduction to quotient two) and $b<2d$ (full complete-component assertion) remain open in general.
 
-For an integer shortfall $s=d-r$ with $0<r<d$, the [fixed-shortfall bound](docs/near-multiples.md) gives $b\le(4s-1)d-s$. For example, at $r=d-2$ this reduces the problem to residual quotients at most six in every degree. The argument uses the signed removal lemma together with the two-block argument. At $r=d-2$ a [two-deletion comparison](docs/two-below.md) further lowers the maximum residual quotient to five.
+For an integer shortfall $s=d-r$ with $0<r<d$, the [fixed-shortfall bound](docs/near-multiples.md) gives $b\le(4s-1)d-s$. For example, at $r=d-2$ this reduces the problem to residual quotients at most six in every degree. The argument uses the signed removal lemma together with the two-block argument. At $r=d-2$ a [two-deletion comparison](docs/two-below.md) excludes quotient six. The [terminal estimate](docs/shortfall-two.md) completes this family.
 
 In a maximizer [at most four components](docs/remainder-budgets.md#4-a-bound-independent-of-degree-on-how-many-components-remain) lie outside copies of $K_{d,d}$. The components of sizes strictly between $d$ and $2d$ [together have size below $3d$](docs/remainder-budgets.md). Hence any violation of $b<3d$ requires a connected component larger than $7d/3$ which is optimal at its own order.
 

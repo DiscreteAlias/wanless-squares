@@ -6,7 +6,7 @@
 
 $$\boxed{b\le6d-2.}$$
 
-The previous bound was $7d-2$. In particular the remainder $d-2$ now requires only quotients two through five to force a complete component at all sides at least $2d$. The argument uses two deletions. Applying the previous proof with three deletions would allow up to 34 holes at the third step for $d=32$ and quotient six, whereas the pooling argument against a one-hole block needs at most 30.
+The previous bound was $7d-2$. This reduces the proof to quotients two through five. The [full argument](shortfall-two.md) settles those quotients and classifies the optimizers. The argument uses two deletions. Applying the previous proof with three deletions would allow up to 34 holes at the third step for $d=32$ and quotient six, whereas the pooling argument against a one-hole block needs at most 30.
 
 ## 1. A one-hole block cannot occur
 
@@ -59,4 +59,4 @@ For each comparison with $\rho$ on the right, substitute $53/16$ and check both 
 
 ## 4. Reproduction
 
-Run `make two-below`. The checks include the exact rational endpoints and direct tests of both exterior repairs. Section 3 uses continuous inequalities, without any assumption about a finite sampling grid. The question for smaller quotients is how to pay for the repair when several holes share an endpoint.
+Run `make two-below`. The checks include the exact rational endpoints and direct tests of both exterior repairs. Section 3 uses continuous inequalities, without any assumption about a finite sampling grid. For smaller quotients the [last deletion](shortfall-two.md#4-the-last-deletion) uses the available exterior line degrees.
