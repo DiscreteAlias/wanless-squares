@@ -13,7 +13,7 @@ make interval-law
 make intervals
 ```
 
-The first target uses only Make and Python and checks the two records at $3/8$. The second includes both of them plus the [three-eighths proof checks](three-eighths/), which can also be run with `make three-eighths`. Both targets check the repository manifest before and after replay. The driver compares stdout byte for byte with each recorded transcript and checks that its list covers every transcript.
+The first target uses only Make and Python and checks the two records at $3/8$. The second includes both of them plus the [three-eighths proof checks](three-eighths/), which can also be run with `make three-eighths`. It also runs the [eight-elevenths checks](eight-elevenths/) via `make eight-elevenths`. The extra proof checks are separate from the 58 historical transcripts. Both targets check the repository manifest before and after replay. The driver compares stdout byte for byte with each recorded transcript and checks that its list covers every transcript.
 
 | Directory | Transcripts | What to inspect |
 |---|---:|---|

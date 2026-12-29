@@ -1,6 +1,6 @@
 # Eight elevenths
 
-Run `python3 -I -B intervals/eight-elevenths/certify.py` and `python3 -I -B intervals/eight-elevenths/rowcheck.py` from the repository root. These are exact comparisons for the parent of the [three-eighths problem](../../docs/three-eighths.md). A separate graph argument is required to deduce disconnection.
+Run `make eight-elevenths` from the repository root with Python 3.11 or later. This includes the [rational scalar checks](scalars.py) for the graph argument. These are exact comparisons for the parent of the [three-eighths problem](../../docs/three-eighths.md). The [graph argument](../../docs/eight-elevenths.md) proves the comparison for this exact ratio assuming the [three-eighths result](../../docs/three-eighths.md). Run `make three-eighths` for those earlier checks.
 
 Use a square binary matrix with all weighted degrees at most one. Write $N$ for its side mass, $e=N-|A|$, $K=AA^\top A$, and $T=\operatorname{tr}((AA^\top)^2)$, with the vertex mass included in all sums. Set $H=33558/14641$. Each comparison gives $T<B-10^{-9}$ under the listed hypotheses. Endpoints are included. The last column is the floor of the least corrected margin times $10^{12}$, using the scaling below.
 
