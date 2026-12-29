@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Numerical checks](../intervals/README.md) · [One-third paper](Wanless-Third.pdf) · [Formal degree-six theorem](degree-six.md)
 
-**Status on 28 December 2026.** These are computer-assisted arguments for review. The present programs reproduce 58 transcripts. Earlier numerical certificates are missing, and the analytic steps require mathematical review. Only the degree-six theorem has been formalized in Lean.
+**Status on 29 December 2026.** These are computer-assisted arguments for review. The present programs reproduce 58 transcripts. Earlier numerical certificates are missing, and the analytic steps require mathematical review. Only the degree-six theorem has been formalized in Lean.
 
 ## What is being maximized?
 
@@ -28,6 +28,10 @@ The [common-neighbor proof](component-deficit.md) bounds the entire part outside
 The [two-block proof](uniform-components.md) lowers the general order bound to $.97d^2$. The [component comparisons](remainder-budgets.md) show that components strictly between $d$ and $2d$ together occupy less than $3d$ on each shore.
 
 The [eventual recurrence](connected-period.md) is also independent of the interval arguments. It describes the best connected score, or the best score at any prescribed number of components, relative to the score one step smaller. It includes an [open question about connected loss](connected-period.md#4-a-sharper-question-for-small-orders).
+
+## An interval adjacent to one
+
+For $499/500\le r/d<1$ the [rectangular partition proof](near-one.md) establishes the proposed disconnection and reduction for all $q\ge2$. Its initial estimate uses the walk count on pp. 8–9 of the one-third paper. The comparison uses the actual mass of holes and the offsets of groups outside two main rectangles. No earlier numerical certificate is needed. This also gives $b=2d-s$ for each integer shortfall $s=d-r$ once $d\ge500s$.
 
 ## A family approaching one
 
