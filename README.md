@@ -12,6 +12,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | All orders one below a multiple of $d$ | [Exact maximum and all equality cases](docs/one-below.md) · [Removal lemma](docs/quarter-removal.md) · [Fixed shortfalls](docs/near-multiples.md) | `make one-below` |
 | Every quotient near the next multiple | [Uniform proof for $21/22\le r/d<1$](docs/twenty-two.md) | `make variable-shortfall` · `make outer` |
 | Two below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-two.md) · [Quotient six](docs/two-below.md) | `make shortfall-two` · `make two-below` |
+| Three below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-three.md) · [Limit at shortfall four](docs/shortfall-three.md#8-what-still-fails-for-varying-shortfall) | `make shortfall-three` |
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
 | Connected maximum and fixed component counts at large orders | [Recurrence and equality](docs/connected-period.md) · [Block tests](checks/connected_period.py) | `make connected-period` |
@@ -97,6 +98,14 @@ python3 -m venv .venv
 ```
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
+
+## Three below a multiple
+
+At $n=(q+1)d-3$, $d\ge4$, $q\ge1$, the [shortfall-three proof](docs/shortfall-three.md) gives a unique maximizer up to permutations on either shore. It has $q-1$ complete components and one component of side $2d-3$. Its maximum square count is
+
+$$\frac{qd^4+(d-3)^4+27(d-3)-\delta-nd(2d-1)}4,$$
+
+where $\delta$ is $0,24,36$ at residues $0,1,2$ of $d$ modulo three. The proof uses the uniform theorem for $d\ge66$ and two implementations of a finite comparison below that threshold. Run `make shortfall-three` to reproduce the calculation.
 
 ## Uniformly near one
 

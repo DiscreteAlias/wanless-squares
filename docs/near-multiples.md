@@ -6,7 +6,7 @@
 
 $$\boxed{b\le (4s-1)d-s.}$$
 
-Thus only quotients up to $4s-2$ can remain, independently of $d$. For $s=1$ the [exact result](one-below.md) is $b=2d-1$. For $s=2$ this argument leaves quotients up to six. The [subsequent proof](shortfall-two.md) gives the exact value $b=2d-2$. For varying $s$ take the smaller of the bound here and $b<.97d^2$. Neither gives $b<3d$ uniformly.
+Thus only quotients up to $4s-2$ can remain, independently of $d$. For $s=1$ the [exact result](one-below.md) is $b=2d-1$. For $s=2$ this argument leaves quotients up to six. The [subsequent proof](shortfall-two.md) gives the exact value $b=2d-2$. For $s=3$ the [three-below theorem](shortfall-three.md) gives $b=2d-3$. For varying $s$ take the smaller of the bound here and $b<.97d^2$. Neither gives $b<3d$ uniformly.
 
 ## 1. Trace budget and the first blocks
 
