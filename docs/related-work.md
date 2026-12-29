@@ -10,7 +10,7 @@ The paper writes $k$ for the common line sum, called $d$ here. Conjecture 1 conc
 
 ### The size of the part outside complete components
 
-Wanless already notes in section 3 that the complete-component assertion holds at large order for each fixed degree. The argument around (11) on p. 197 compares the four-cycle incidence of vertices in complete and other components. Our [common-neighbor calculation](component-deficit.md) gives a sharp aggregate inequality with equality cases and an explicit sufficient threshold $9d^5/[80(d-1)^2]$ for a complete component. At divisible side it also addresses the distinct question of prescribing the number of components. This description makes no claim of priority.
+Wanless already notes in section 3 that the complete-component assertion holds at large order for each fixed degree. The argument around (11) on p. 197 compares the four-cycle incidence of vertices in complete and other components. Our [common-neighbor calculation](component-deficit.md) gives a sharp aggregate inequality with equality cases and an explicit sufficient threshold $9d^5/[80(d-1)^2]$ for a complete component. At divisible side it also addresses the distinct question of prescribing the number of components. The [two-block argument](uniform-components.md) improves our sufficient order threshold to $.97d^2$. The [component comparisons](remainder-budgets.md) give further constraints at smaller orders. This description makes no claim of priority.
 
 ### Degree six
 

@@ -25,6 +25,8 @@ The equality statement matters. Finding a construction with that score does not 
 
 The [common-neighbor proof](component-deficit.md) bounds the entire part outside complete components at every remainder. It forces at least one complete component when $n\ge9d^5/[80(d-1)^2]$ for $d\ge2$. On its own this does not force $q-1$ complete components. It also gives the exact cost of prescribing the number of components at divisible side. The counting argument is independent of the interval estimates. Its last corollary combines with the paired proof to bound the cost throughout both intervals.
 
+The [two-block proof](uniform-components.md) lowers the general order bound to $.97d^2$. The [component comparisons](remainder-budgets.md) show that components strictly between $d$ and $2d$ together occupy less than $3d$ on each shore.
+
 The [eventual recurrence](connected-period.md) is also independent of the interval arguments. It describes the best connected score, or the best score at any prescribed number of components, relative to the score one step smaller. It includes an [open question about connected loss](connected-period.md#4-a-sharper-question-for-small-orders).
 
 ## Three exact ratios with fresh certificates

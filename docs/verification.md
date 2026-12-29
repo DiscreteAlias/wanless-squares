@@ -6,6 +6,8 @@ The [degree-six guide](../degree-six/README.md) covers the machine-checked resul
 
 Run `make uniform-components` for the [quadratic bound](uniform-components.md). This checks the two-block edits, neighborhood counts and scalar constants. It is part of `make replay`.
 
+Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.
+
 The [eventual recurrence](connected-period.md) is tested by `make connected-period` on small matrices and larger explicit constructions. It also runs in `make replay`. In addition to the results proved in the note, the program tests an explicitly conjectural connected lower bound only on the indicated finite inputs.
 
 A separate [connected search](../checks/connected_small.cpp) runs under `make connected-small` or `make intervals` with g++ supporting C++17. It checks the connected maxima at degrees three and four through side eleven in the domain $n\ge2d$.
