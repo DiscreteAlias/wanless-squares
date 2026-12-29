@@ -178,6 +178,7 @@ def near_constants():
     # A triple near zero, then the mixed case of four components.
     r = Q(3, 8)
     assert (r+r*r)/10 < Q(13, 250)
+    assert (1+r*(1+Q(31, 100)))/10 < Q(3, 20)
     assert Q(3, 2)*(1-2/Q(385, 100)) > Q(72, 100)
     x, y = Q(8, 31), Q(2, 25)
     assert (1+x*x+y*y)/(1+x+y)**2 == Q(644469, 1075369) < Q(3, 5)

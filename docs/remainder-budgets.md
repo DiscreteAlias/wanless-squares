@@ -171,7 +171,7 @@ Here the cost of each repair was relaxed to $d^2$ squares, and $4d(d-1)^2+d(2d-1
 
 ### 4.4. At most three remainders above one third
 
-Suppose three shortfalls $a\ge b'\ge c$ are all at most $.10$. Write $X=a+b'$ and $S=X+c$. By (4), $b'<3a/8$ and $c<3b'/8$, so $b'+c<.052$ and $S<.15$. In turn $c<.31b'$ by (4). The first two together have side $K-X$ with $K\ge5$, since by Section 2 they cannot both be small.
+Suppose three shortfalls $a\ge b'\ge c$ are all at most $.10$. Write $X=a+b'$ and $S=X+c$. By (4), $b'<3a/8$ and $c<3b'/8$, so $b'+c<.052$. In turn $c<.31b'$ by (4), giving $S<.10[1+(3/8)(1+.31)]=.149125<.15$. The first two together have side $K-X$ with $K\ge5$, since by Section 2 they cannot both be small.
 
 Trim that union by $cd$ steps, using the optimum at each order. The successive shortfalls $u$ lie between $X$ and $S$. Thus $\min(u,.10)\ge a$, and the coefficient subtracted from four in (6) exceeds $\tfrac32(1-2/3.85)a>.72a$. Rounding the third component up to complete units gains $c+D_c\ge4c-9c^2$ by (3). Optimality requires $9c>.72a$. Hence $y=c/a>.08$ and $x=b'/a>8/31$.
 
