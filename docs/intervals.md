@@ -27,6 +27,10 @@ At [three eighths](three-eighths.md), a conditional column inequality gives a wa
 
 At [eight elevenths](eight-elevenths.md), the exact three-eighths optimum anchors a comparison for the repaired graph. Both [enumerations](../intervals/eight-elevenths/) check the outer and inner bounds needed here. The result uses the analytic filling argument in Sharp and the marked repair method in Five Sevenths, with its own estimates. It adds one exact ratio above $5/7$. It leaves open the ratios in between.
 
+## A uniform comparison through three eighths
+
+For $7499/20000\le r/d\le7501/20000$ the [interval proof](around-three-eighths.md) gives disconnection at every quotient $q\ge2$ and identifies equality in terms of **any** maximizing choice for the smaller problem. The [polynomial checks](../intervals/around-three-eighths/) cover the whole interval. This leaves a gap to the proposed interval starting at $2/5$.
+
 ## Papers in reading order
 
 | Review draft | What to look for | Source and verification |

@@ -13,6 +13,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
 | Exact families at three eighths and two thirds | [Trace and every equality case](docs/three-eighths.md) · [Sharp terminal bound](docs/thirds-terminal.md) | `make three-eighths` |
 | Eight elevenths from three eighths | [All quotients and scales](docs/eight-elevenths.md) · [Repair and certificate checks](intervals/eight-elevenths/) | `make eight-elevenths` |
+| A neighborhood of three eighths | [Disconnection and recursive equality](docs/around-three-eighths.md) · [Interval witnesses](intervals/around-three-eighths/) | `make around-three-eighths` |
 | What fails at three eighths | [Separating distribution](intervals/README.md#a-limitation-at-three-eighths) | `make interval-law` |
 
 ## Every order at degree six
@@ -94,6 +95,8 @@ The [verification guide](docs/verification.md) explains the four transcripts, th
 For $q\ge2$ and $t\ge1$, the [three-eighths argument](docs/three-eighths.md) gives a unique maximizing class up to independent row and column permutations at $n=(8q+3)t$, $d=8t$. Its fourth trace is $(4096q+180)t^4$. The extremizer has $q-1$ complete components. The smaller [two-thirds argument](docs/thirds-terminal.md) identifies the residual, using new certificates for the sharp comparison at side $8/3$.
 
 One additional inequality for independent columns overcomes the obstruction in the earlier papers. [The checks](intervals/three-eighths/) cover the required deficit intervals and the equality calculation. Run `make three-eighths` with Python 3.11+ and Make. These are computer-assisted proofs for review. Both use analytic estimates from the earlier papers. They do not require the missing Bridge or Path numerical archives.
+
+The [uniform extension](docs/around-three-eighths.md) covers $.37495\le r/d\le.37505$. Every maximizer has $q-1$ complete components and the complement of a smaller maximizer. The residual classification away from the center is recursive. Run `make around-three-eighths` for the additional interval checks.
 
 ## Eight elevenths
 

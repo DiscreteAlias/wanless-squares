@@ -160,4 +160,4 @@ If the graph is connected, contracting the $m$ labels and the residual to $m+1$ 
 
 $$C_4^{\max}-C_4(A)\ge\min\{2.5\cdot10^{-10}d^4,\ .0015(q-1)d^2\}.$$
 
-These results concern the exact ratio $3/8$. They leave open the uniform assertion on either side of that ratio and the unrestricted conjecture.
+These results concern the exact ratio $3/8$. A [subsequent interval argument](around-three-eighths.md) handles a neighborhood of this ratio. The unrestricted conjecture remains open.

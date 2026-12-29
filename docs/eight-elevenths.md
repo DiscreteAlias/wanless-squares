@@ -232,4 +232,4 @@ For a connected graph there must be at least $m$ edges between the $m+1$ groups,
 
 $$C_4^{\max}-C_4(A)\ge\min\{2.5\cdot10^{-10}d^4,\ .0025(q-1)d^2\}.$$
 
-This proves the comparison at the exact ratio $8/11$. The deep test on $[3/8,.38]$ only finds a dense unit under a score hypothesis. It does not establish disconnection on that interval. A uniform argument still needs estimates that track the attainable score as the ratio changes.
+This proves the comparison at the exact ratio $8/11$. The deep test on $[3/8,.38]$ only finds a dense unit under a score hypothesis. A [separate argument](around-three-eighths.md) establishes disconnection on the smaller interval $[.37495,.37505]$. The deep test alone gives no such classification on $[3/8,.38]$.

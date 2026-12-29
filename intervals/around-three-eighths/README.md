@@ -1,5 +1,7 @@
 # An interval around three eighths
 
+Run `make around-three-eighths` in the repository root to check these certificates and the [scalar inequalities](scalars.py) of the [uniform proof](../../docs/around-three-eighths.md). The target also [constructs the matrices](examples.py) for 135 examples across the exact ratios $2/3$, $3/8$ and $8/11$, and tests degrees, components, trace and square counts. The first examples should have 15, 1,523 and 6,657 squares. This last check tests attainability only.
+
 These comparisons hold for every $a\in[.37495,.37505]$. Use the [same sampling model, labels and signs](../three-eighths/) as at three eighths. Write $T$ for the fourth trace in weighted units of vertex mass, $K=AA^\top A$ and $e=N-|A|$ for the deficit of a binary square of side mass $N$ with all degrees at most one.
 
 Put
