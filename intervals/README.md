@@ -2,6 +2,8 @@
 
 These files reproduce finite calculations used in the study of four-cycles in regular bipartite graphs. Each checkpoint has its own scripts, integer input data and expected output. The [seven-tenths terminal example](seven/terminal/README.md) explains how a sampled array leads to inequalities that an exact computation can test.
 
+[Papers, page references and verification limits](../docs/intervals.md)
+
 ## Running the checks
 
 From the root of the repository use Python 3.11 or later, GNU Make and g++ with C++17 and 128-bit integers. No optimizer, external Python package, network connection or Lean installation is needed for these two targets. The full run takes several minutes and builds four C++ programs in a temporary directory.

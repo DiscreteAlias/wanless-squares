@@ -1,0 +1,536 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[table]{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,lmodern,amsmath,booktabs,microtype,amssymb,fancyhdr,hyperref}
+\usepackage[left=.93in,right=.93in,top=.92in,bottom=.91in,headheight=23pt,headsep=19pt,footskip=33pt]{geometry}
+\definecolor{ink}{HTML}{14293F}
+\definecolor{teal}{HTML}{05695F}
+\definecolor{mid}{HTML}{486078}
+\definecolor{wash}{HTML}{E9F4F1}
+\definecolor{line}{HTML}{BCD3D6}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Exact disconnection from 3/7 to 7/10},pdfauthor={Lunars Research}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\small\sffamily\bfseries REVIEW DRAFT\quad\textcolor{mid}{/}\quad FOUR-CYCLES IN REGULAR BIPARTITE GRAPHS}
+\fancyhead[R]{\sffamily\small\color{mid}28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{mid}Finite repairs and transfer\quad\textperiodcentered\quad External review pending}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries #1\par}\vspace{1pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\color{teal}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+
+\newcommand{\prooftitle}[2]{\newpage\head{#1}{#2}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\Frob}[1]{\left\|#1\right\|_F^2}
+\newcommand{\ds}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\sm}{\begingroup\small\fontsize{11.95}{15.55}\selectfont\setlength{\parskip}{5pt}}
+\newcommand{\es}{\endgroup}
+\newcommand{\ph}{\Phi}
+\newcommand{\Cfour}{C_4}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\sy}{\operatorname{Sym}}
+\newcommand{\wt}{\widetilde}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EX}{\mathbb E_*}
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+
+\newcommand{\opt}{\mathcal M}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\ord}{\mathcal E}
+\head{01 \quad RESULT}{Exact disconnection from 3/7 to 7/10}
+\sm
+Let $A$ be an $n$ by $n$ binary matrix with all line sums $d\ge1$. A square is an unoriented four-cycle in its bipartite graph. Write $\opt(n,d)$ for the maximum of
+\[
+ \Phi(A)=\Tr((AA\tpose)^2)=4\Cfour(A)+nd(2d-1).
+\]
+Here $n$ counts vertices on each shore. The Euclidean construction removes complete blocks while $n\ge 2d$ and otherwise complements at degree $n-d$. Degree zero terminates the construction.
+
+\call{\textbf{Proposed theorem.} Write $n=qd+r$, $q\ge2$. Suppose
+\[
+  r/d\in Y\cup Y_1\cup X,\quad Y=[3/7,4/9],\quad Y_1=[4/9,197/400],\quad X=[9/13,7/10].
+\]
+Every maximizer has exactly $q-1$ complete components $K_{d,d}$ and one connected component. The last is the bipartite complement of any maximizer at side $d+r$ and degree $r$. Every such choice works. Thus
+\[
+ \opt(n,d)=qd^4-r^4+\opt(d+r,r).
+\]
+Every connected competitor loses at least
+$\min\{2.5\cdot10^{-10}d^4,\,c(q-1)d^2\}$ squares, with $c=.013$ on $Y\cup Y_1$ and $c=.001$ on $X$.}
+
+\subh{Why the finite statement matters}
+A comparison over all integer scales can leave open the behavior at a prescribed order. Here we pay for an alternating repair in two ways. An inserted edge inside a block earns trace through its neighbors. An inserted edge between blocks survives in the repaired graph and is paid for by its deficit from optimality. A bound on the number of insertions at each line lets us choose the blocks \emph{after} the repair.
+
+\subh{One continuous interval}
+The theorem applies at the original order, with no rank hypothesis. Page 18 extends the smaller proof to $197/400$, with the same connected gap. Together with the earlier Bridge and Path theorems this gives exact disconnection on the entire interval $[3/7,7/10]$. The recursion on $X$ passes all maximizing choices to a problem of degree at most $d/10$. Page 19 gives a separate exact result at $2/5$.
+
+\textbf{Status.} Computer-assisted argument for review. The numerical checks have two implementations. Earlier certificates are missing. The graph argument has no Lean formalization or external review. The general conjecture remains open.
+\es
+\prooftitle{02 \quad CONSEQUENCES}{Three exact steps on the original grid}
+\sm
+A regular block and its complement have the same singular values off the constant direction. In particular the trace changes only by the difference of the fourth powers of the two degrees. This observation explains both the formula on p.\,1 and the transfer of every optimizing choice.
+
+For $x=r/d\in X$ put
+\[
+ s=d-r,\qquad t=3r-2d,\qquad u=7d-10r .
+\]
+Then $d+r=2r+s$, $d=3s+t$ and $s+t=4t+u$. The remainders are
+\[
+ y=s/r\in Y,\quad z=t/s\in[1/4,1/3],\quad w=u/t\in[0,1].
+\]
+Apply the proposed theorem at $x,y$, followed by the one-third theorem (\emph{Wanless-Third}, p.\,1) at $z$. The terminal ratio is $4+w$, including $5$ at the left endpoint.
+\call{\[
+ \begin{aligned}
+ \opt(n,d)&=qd^4+r^4-s^4+\opt(d,s)\\
+           &=qd^4+r^4+2s^4-t^4+\opt(2r-d,t).
+ \end{aligned}
+\]
+The last problem has degree $d/13\le t\le d/10$. Its optimizing isomorphism classes correspond bijectively to the original ones.}
+At each step the residual is connected since its side is smaller than twice its degree. Hence it is identified by the decomposition, even up to independent permutations of the shores. Complementation is reversible.
+
+\subh{What contracts and what can remain}
+Let $\ord(n,d)$ be the Euclidean trace and $D(n,d)=(\opt-\ord)(n,d)/d^4$. The same identities hold for $\ord$, so
+\[
+ D(n,d)=(3x-2)^4 D(2r-d,t),\qquad (3x-2)^4\le10^{-4}.
+\]
+The map $(r,d)\mapsto(2r-d,3r-2d)$ has determinant $-1$. Reduced denominators shrink by this same degree ratio. The map also preserves the integer scale, so the identity passes to suprema over scales. An extra tie at zero excess also descends.
+
+As $x$ varies, $w$ runs through the whole unit interval. A fourth use of the one-third theorem is available for $x\ge23/33$. For the family $x=(7k+2)/(10k+3)$, $k\ge1$, we get $w=1/k$. At $k=1$ the last ratio is integral, at $k=2$ use the earlier half split, and for $k\ge3$ use the one-third theorem. Each ends at an integral ratio, so the Euclidean answer is unique up to relabeling for this entire family.
+
+\subh{Example inside the interval}
+At $(n,d)=(62,23)$ we have $r=16$, $s=7$, $t=2$. The terminal problem is $(9,2)$ with trace $66$. Hence $\opt(62,23)=630070$, or $141475$ squares. The half split and the integral final ratio force uniqueness up to relabeling.
+\es
+\prooftitle{03 \quad NUMERICAL INPUTS}{Strict inequalities on closed intervals}
+\sm
+Give each vertex mass $1/d$. Integrate over repeated indices in matrix products. Write $K=AA\tpose A$, $T=\langle K,A\rangle=\Phi/d^4$. The side mass is $N$ and $e=N-|A|$ is edge deficit. On the current grid write $1+G(a)$ for the best degree-one score on side $1+a$. The best degree-$a$ score there is $a^4+G(a)$. Set
+\[
+ Y^+=[3/7,.4472],\quad g(y)=2y^4+3(1-2y)^4,\quad b(x)=x^4+2(1-x)^4+3(3x-2)^4 .
+\]
+We have $G(y)\ge g(y)$ on $Y^+$. Complement, rescale to side $3+z$ with $z=1/y-2\in(0,1/3]$, take two units, then complement again. The resulting degree $z$ admits three full blocks and a residual with trace at least $z^4$ by the constant direction. Undoing gives the bound. Likewise $G(x)\ge x^4[1+g(1/x-1)]=b(x)$ on $X$ by taking one unit after rescaling. All operations preserve integer counts.
+
+\subh{Tests for the two cuts}
+For $a$ in $Y$ or $X$ put $b_a=g(a)$ or $b(a)$, respectively. Each row asserts $T<\text{target}-10^{-9}$ for binary matrices with degrees at most one. The kernel caps are entrywise, and $0\le Z\le1/8$.
+\[
+\begin{array}{llccll}
+ \text{test}&\text{range}&N&e& K\le &\text{target}\\ \hline
+ \text{high}&Y,X&2+a&[.02,.33]&1-Z&2+b_a-2.25Ze\\
+ \text{low}&Y,X&2+a&[0,.02]&.976&2+b_a-.042e\\
+ \text{coarse}&Y&1+a&[.005,.046]&1&1+b_a-.1e\\
+ \text{fine}&Y&1+a&[.001,.005]&1&1+b_a-.011e\\
+ \text{res}&X&1+a&[.0007,.046]&1&1+b_a-.1e\\
+ \text{sub}&X&1+a&[.00055,.0007]&1&1+b_a-.00145e\\
+ \text{tiny}&X&1+a&[0,.00055]&1&1.258\\ \hline
+ \text{reg}&Y^+&2+y&0&.978&2+g(y)\\
+ \text{dense}&Y^+&2+y&0&.978&2+g(y)-.0011\\
+ \text{crop}&Y^+&1+y&[.0045,.022]&1&1+g(y)-.0011-.05e\\
+ \text{narrow}&Y^+&1+y&[.0025,.022]&1&1+g(y)-.00042-.05e
+\end{array}
+\]
+The main proof uses dense and crop. The regular test is redundant. The tiny test supports the signed-price proof and narrow supports a second finite proof. The smaller growth argument also uses the separate bridge comparison from \emph{Wanless-Seven} (D25), p.\,15.
+\es
+\prooftitle{04 \quad CERTIFICATION}{Why the finite checks cover a continuum}
+\sm
+Choose the matrix or its transpose with equal probability, then draw four rows and five columns independently with replacement. Denote the resulting bits by $D_{ij}$, put $p=1/N$ and let $B$ be a target on p.\,3. The mean of $F=N^4 D_{11}D_{12}D_{21}D_{22}$ is $T$. Within an orbit under permutations of rows and columns each labeled array is equally likely. This includes all coincidences of sampled vertices.
+
+\subh{The five kinds of tests}
+Use the events in \texttt{intervals/seven/terminal/README.md} (D25). Let $R$ be the weighted sum of the following quantities. A fresh draw is independent of the draws specifying an old event.
+
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item The 2,576 degree tests put one or two independent fresh factors $p-D_{ij}$ at old endpoints. Their conditional means are nonnegative.
+\item The 125 differences between exact $4$ by $4$ events and their transposes have mean zero by the choice of orientation.
+\item The 536 kernel tests use an old $3$ by $4$ event and $cp^2-D_{15}D_{45}D_{41}$ for kernel cap $c$. The conditional mean is nonnegative.
+\item The 88 edge identities use $p-ep^2-D_{45}$ independently of old data. Their means vanish.
+\item For 13 disjoint exact $2$ by $3$ events $J$, use $\mathbf1_J(D_{34}D_{35}D_{44}D_{45}-Bp^4)$. Each has mean $\Pr(J)(T-B)p^4$ in the orientation mixture.
+\end{itemize}
+Only transpose and edge weights may be signed. Put $m=\sum w_J\Pr(J)$ for the rectangle weights. Then $\EE[N^4(B-F-R)]\le (B-T)(N^4+m)$.
+
+\subh{Exact positivity}
+On each piece use degree-six Bernstein interpolation of the integer weight vectors divided by a common positive divisor $L$. Interpolate the maximum integer rectangle weight of each control in the same way to get $R_0$. Thus $m\le R_0/L$. Both checkers prove, on each of 1,053 orbits, strict positivity of the conditional mean of
+\[
+ N^4(B-F-R)-10^{-9}(N^4+R_0/L).
+\]
+Expectation gives p.\,3. The corrected expression is separately affine in $e,Z$. In the high test the cap weights depend only on $e$, edge weights only on $Z$ and rectangle weights on neither, with the analogous restrictions elsewhere. At each corner clear denominators and test all degree-14 Bernstein coefficients in the side parameter. The basis is nonnegative and sums to one, including endpoints. The two implementations agree on 979,290 tests over 27 pieces.
+\es
+
+\prooftitle{05 \quad LOCALIZATION}{A cut with very few crossings}
+\sm
+Take a regular matrix of side $q+a$, $a\in Y$ or $X$, and set $\Delta=q+G(a)-T(A)$. Appending $q-1$ complete units is feasible. Thus any maximizer has $\Delta\le0$. We allow $\Delta\le10^{-9}$ for the quantitative claim. For lower bounds use $G(a)\ge b_a$.
+
+Delete $q-2$ heaviest whole unit squares in succession, removing their lines. We use the removal bounds of \emph{Wanless-Variable} (V19), pp.\,2--3, and the prefix argument of \emph{Wanless-Path} (P23), pp.\,2--3. If $u$ is the hole mass, $h$ the change in deficit and $E_0$ the trace lost beyond one, then for $u\le1/8$
+\[
+ E_0\le f(u)h,\qquad E_0\le2(1-u)h-u^2,\qquad f(u)=2u(1+u).
+\]
+Let $Z$ be the largest hole mass removed, initially zero. Put $C=.366$ on $Y$, $.445$ on $X$. Then $a-b_a+10^{-9}<C$ by monotonicity of $y-g(y)$ and $x-b(x)$ in opposite directions. Inductively $Z\le1/8$ and
+$\sum E_0\le f(Z)e-1.45\sum(-h)_+$.
+Indeed the next side $N\ge3+a$ satisfies
+$N-C-f(Z)e\le T\le(1-u)(N-e)$ by padding neighborhoods. This implies $u\le C/N<1/8$. Use the two removal estimates according to the sign of $h$.
+
+At $N=2+a$ the inherited kernel cap is $1-Z$. Hence $(1-3.25Z)e\le C-NZ$, so $e\le C$. For $e\ge.33$ we have $Z<.08$ and
+\[
+ b_a-10^{-9}-.1728e>(a-e)^2 .
+\]
+On $Y$ the difference increases in $a$, so check $.33,C$ at $3/7$ by concavity in $e$. On $X$ use $b(9/13)$ and $.7$ on the two sides. This contradicts the spectral upper bound $2+(a-e)^2$ since squared singular values are at most one and sum to $2+a-e$. The high test now forces $e<.02$.
+
+For prefixes ending with $e\le.046$ we use $\sum E_0\le P(e)=2e^2+8e^3/3$ from P23 p.\,3. The low test forces the next unit to have $u<.024$. Delete it, leaving $e<.044$. The same prefix bound applies. The next two tests in the appropriate branch give
+\[
+ e<\eta,\qquad \eta=.001\text{ on }Y,\qquad \eta=.00055\text{ on }X .
+\]
+Indeed $P(e)/e$ is below $.042,.1,.011,.00145$ up to $.02,.046,.005,.0007$ respectively. At zero use $P(0)=0$. The union of deleted units has mass $q-1$, and regularity identifies $e$ with each crossing mass. For $q=2$ the first prefix is empty.
+\es
+\prooftitle{06 \quad FINITE VARIATIONS}{Moving a cut and increasing the degree}
+\sm
+Put $m=q-1$. Minimize $e+\tau p$ over whole matched cuts of sizes $m+p,1+v$ with $p+v=a$, $p,v\ge0$, within mean shorewise symmetric difference $h\le1/4$ of the first cut. Use $\tau=.68$ on $Y$ and $.18$ on $X$. Thus $e+\tau p<\eta$. The mass of edges with just one changed endpoint lies between $2h(1-h)$ and $2(e+\eta)$. Hence $p\le h$, and
+\[
+\begin{array}{c|cccc}
+ &h<&p<&v>&(G(a)-G(v))/4\ \ge\\\hline
+ Y&.0021&.0012&.427&.0034p\\
+ X&.0012&.001&.691&.18p
+\end{array}
+\]
+For the second bound use $(1-h+\tau)p\le2\eta$. We prove the last column below.
+
+Write the four blocks as $B,X_0,Y_0,D$ in reading order. Write $(\alpha,g_j)$ for row and column degrees in $X_0$, $(f,\beta)$ in $Y_0$. Let $A',B',F,H$ be the maxima of $\alpha,\beta,f,g_j$ respectively. A swap within one shore or a matched move changes $h$ by at most $1/d\le1/7$. Their optimality gives
+\[
+ A'+F,\ B'+H\le1,\quad F+H\le1+\tau,\quad A'+B'\le1-\tau\quad(p>0)
+\]
+where only the last bound needs $p>0$. For instance growing the first block changes $e$ by $(1-f_i-g_j)/d$ less the mutual edge mass.
+
+\subh{Growth on the current grid}
+For $p>0$ select a heaviest $v$-square with hole mass $E$ in a degree-$v$ optimizer of side $1+v$. In case $X$, normalizing to degree one puts $1/v-1$ in $Y^+$, so dense gives $E<.022v^2$. In case $Y$, the one-third theorem gives $E=0$ if $v\ge3/7$. Otherwise $z=1/v-2\in(1/3,.34]$. The normalized score is at least $3+2z^4+(1-2z)^4\ge3+1/27$ by the Euclidean construction and convexity. A heaviest unit has hole mass $u<.1$ by the kernel bound. Deleting it leaves score at least $2+1/27-.22u$ by V19 and cap $1-u$. D25's bridge test on $[.018,.1]$ excludes $u\ge.018$, giving $E<.018v^2$.
+
+Enlarge the selected square by $p$ on each side, joining all new pairs there. By counting lost rectangles with a new vertex the increase is at least $a^4-v^4-4(2vp+p^2)E$. On the outside unit square $D_0$ only increments $p$ on each line are needed. Its degrees are $v-f_i^0,v-g_j^0$ with both shortages of integral $E$.
+\es
+
+\prooftitle{07 \quad GROWTH}{An integral filling for both intervals}
+\sm
+Put $K_0=D_0D_0\tpose D_0$. Give each zero weight $p/(1-v)$ and trim rows then columns to load at most $p$. The mass starts at $p+pE/(1-v)$ and each trimming loses at most $pE/(1-v)$. Integral bipartite flow, with line capacity $pd$, attains at least the fractional value of a single linear objective. For the entire edit use the convex tangent of $T/4$ at the enlarged matrix. Its kernel on the outside unit square lies between $K_0$ and $a^2$. This also covers the deletion of a packed edge.
+
+\subh{Weighted packing on $Y$}
+Integrating endpoint degree products on the edges gives $\int K_0\ge v^3-3v^2E$. The squared singular values are at most $v^2$ with total at most $v\in[2v^2,3v^2]$. Hence $T(D_0)\le 2v^4+(v-2v^2)^2$ and
+\[
+ \int_{J-D_0} K_0\ge v^2[(1-2v)(3v-1)-3E].
+\]
+Maximize weight $K_0+a^2$ on the packing. For an unmet row and column, fill directly if empty. Otherwise the two opposite nonneighbor sets each have mass at least $1-a$. Some edge joins them since $v(1-a)-E>a^2$. Without it one set would send at least the left side into mass at most $a$ with degrees at most $a$. Delete that edge and insert two. The cost is at most $a^2$ per unit of unpacked demand. Using $K_0\le v^2$ for both trims, the gain beyond $a^4-v^4$ yields
+\[
+ \frac{G(a)-G(v)}{4p}\ge
+ \frac{v^2(1-2v)(3v-1)-(5v^2+a^2)E}{1-v}-(2v+p)E>.0034.
+\]
+Use $v\in[.427,3/7]$ with $E\le.018(3/7)^2$ or $v\ge3/7$ with $E=0$ separately.
+
+\subh{Maximum packing on $X$}
+Maximize mass. Unmet demand is at most $pE/(1-v)$. The filling lemma of \emph{Wanless-Sharp} (S17), pp.\,9--10, needs at most two deletions per missing edge since $v(1-a)-E>p+E/(1-a)$. The overlap bound $K_{0,ij}\ge v(2v-1)-E-v(f_i^0+g_j^0)$ and the packing caps give
+\[
+ \frac{G(a)-G(v)}{4p}\ge
+ [v(2v-1)-E](1-E/(1-v))-(4v+p)E-2a^2E/(1-v)>.18 .
+\]
+Split $[.691,.7]$ at $.694$. On each piece $[l,h]$ use $l(2l-1)$ for the first positive term, $v\le h$ elsewhere, $E\le.022h^2$, $a\le.7$. Both lower bounds exceed $.1812$.
+\es
+\prooftitle{08 \quad ACCOUNTING}{A diagonal block and its crossings}
+\sm
+Let $C$ be a diagonal block of side $1+s$, and $Q=J-C$ its bipartite complement. Suppose the degrees of $Q$ are $s+\xi_i,s+\zeta_j$ with nonnegative excesses of total $t$ on each shore. Put $P_s=\int\xi^2+\int\zeta^2$, $U_Q=\int_Q\xi_i\zeta_j$. Expanding $CC\tpose=(1-s)J-\xi\mathbf1\tpose-\mathbf1\xi\tpose+QQ\tpose$ gives
+\[
+ T(C)=1-s^4+T(Q)-4(1-s+s^2)t+2(1-s)P_s+2t^2-4U_Q. \tag{1}
+\]
+Repair $Q$ to degree $s$. First delete edges between excessive endpoints until none remain. For an excessive row $i$ and column $j$, take a neighbor $k$ of $j$ and a neighbor $\ell$ of $i$ missed by $k$, possible since $k$ is neutral. Delete $i\ell,kj$ and insert $k\ell$. Both intermediates stay neutral. This decreases the total excess by one edge. Degree zero requires only the direct stage.
+
+On the linear interpolation through each edit with remaining excess $b$, the kernel at endpoints of excess $x,z$ is at most $s^2+b+s\min(x,z)$ by summing degrees on either neighborhood. The derivative of $T/4$ per inserted mass is the kernel. A direct deletion costs at most $2s^2+2b+xz$, and its products integrate to at most $U_Q$ on distinct original edges. The two indirect deletions have neutral endpoints throughout, so their total cost per unit is at most $2s^2+2b$. Integrating $2b$ gives $t^2$. Denote the repaired complement and block by $Q_*,C_*$. Thus
+\[
+ [T(C_*)-T(C)]/4\ge(1-s-s^2)t-(1-s)P_s/2-1.5t^2. \tag{2}
+\]
+
+\subh{The crossing estimate}
+In the notation of p.\,6 set $A_0(z)=[z-v(z-v)_+]/2$. We use
+\[
+ \frac{T(A)-T(B)-T(D)}4\le e^2+
+ \int_{X_0}[A_0(\alpha)+g_j/2]+\int_{Y_0}[A_0(\beta)+f_i/2]. \tag{3}
+\]
+Indeed $\Frob{B\tpose X_0}\le\int g_j^2-\int_{X_0}\alpha g_j$ by row overlap. Write $u=(X_0D\tpose)_{ik}$. Then $\alpha_i-v-f_k\le u\le\alpha_i$, so $u^2\le\alpha_i u-(\alpha_i-v)_+(\alpha_i-u)+f_k(\alpha_i-u)$. Integrate using $\int u\ds k=\alpha_i-\int_{(X_0)_i}g_j$. This gives the $\alpha$ correction and $e^2-\int f_k u$, with a favorable product discarded. Each norm has coefficient two. The deduction in the first norm pays for $T(X_0)\le\int_{X_0}\alpha g_j$. Apply also to the transpose. The $f_k u$ deduction and its transpose together pay for the mixed trace since $(BY_0\tpose)_{ik}\le f_k$.
+\es
+\prooftitle{09 \quad STABILITY}{A deficit that pays for edges between blocks}
+\sm
+\call{\textbf{Lemma.} Suppose $.691\le v\le.7$, $0\le e\le.00055$. For any regular matrix $Q_*$ of degree $v$ and side $1+v$ on the current grid, put
+\[
+ \delta=[v^4+G(v)-T(Q_*)]/4.
+\]
+Either $\delta\ge.101e$, or the two shores admit a matched partition into two blocks of sizes at most one such that $\delta\ge.101B_{\rm off}$, where $B_{\rm off}$ is the total edge mass in both off-diagonal blocks.}
+
+Assume $\delta<.101e$. Divide vertex masses by $v$ to give degree one and side $2+y$, $y=1/v-1\in Y^+$. The trace shortfall on this grid is $4\delta/v^4<.0011$. The dense test on p.\,3 forces a whole unit with hole mass $u<.022$. Remove the heaviest one. By V19 the trace loss beyond one is at most $2u^2(1+u)\le.05u$. The remaining deficit equals $u$, so crop forces $u<.0045$.
+
+Minimize $t+.11p$ as on p.\,6 at sizes $1+p,1+r$ with $p+r=y$ and crossings $t$ each way. The same distance restriction gives $h(1-h)<.009$, so $p\le h<.0091$ and $r>.419$. The new degree in vertex counts is at least seven by the denominators in $Y^+$. The move bounds hold with $\tau=.11$.
+
+Apply (2) to both diagonals with $s=p,r$ and delete the crossings using (3) with $v=r$. The resulting union is an admissible competitor. With $A_r(z)=z-r(z-r)_+/2$, $W=.791$, its quarter gain is at least
+\[
+ (2-y-p^2-r^2)t-4t^2-\R,\quad
+ \R=\int_{X_0}[A_r(\alpha)+Wg_j]+\int_{Y_0}[A_r(\beta)+Wf_i].
+\]
+Here $1-p/2\le1$ and $1-r/2\le W$. Put $\gamma=.90$. The mixed bound $A_r(z)+W(1-z)\le.89$ follows by checking $0,r,1$. If $p>0$, the caps $\max(A_r(\max\alpha),WH)$ and $\max(A_r(\max\beta),WF)$ are both at most $.8$ and sum to at most $\gamma$ by the move bounds and $A_r(.89)<.8$. Raise them to sum $\gamma$ within $[.1,.8]$. For two charges bounded by $M$, use $x+z\le M+xz/M$. Since $\int_{X_0}\alpha g_j\le t^2$ and likewise on $Y_0$, this gives $\R\le\gamma t+2Wt^2/.1$.
+\es
+
+\prooftitle{10 \quad REPAIR}{Controlling how many times a line is used}
+\sm
+For $p=0$ in the lemma put $u=WF$, $u'=WH$, $c=\gamma-u-u'\ge0$. Set $s_i=\min(1,\alpha_i/(\gamma-u))$, $s'_j=\min(1,\beta_j/(\gamma-u'))$ and $J_1=\int s_i$, $J_2=\int s'_j$. Then $A_r(\alpha_i)\le(\gamma-u)s_i$ by the mixed cap, and $Wg_j\le u'(1-s_i)+Wg_j s_i$. The first diagonal has hole degrees $\alpha,\beta$, hence $\int\alpha s_i+\int\beta s'_j\le t+J_1J_2$ by $s_i+s'_j\le1+s_i s'_j$. Applying both orientations gives
+\[
+ \R\le\gamma t+cJ_1J_2+Wt(J_1+J_2).
+\]
+The two denominators are at least $.109$ with sum at least $.9$. Thus $J_1+J_2\le10.45t$ by convexity, and $cJ_1J_2\le t^2/.109$. In both cases the gain is at least $(.452-25t)t$. For $.001\le t<.0045$ this exceeds $.101(.00055)/.691^4$, impossible. Otherwise $\delta\ge.427v^4t\ge.101(2v^2t)$. Each matched size after rescaling is at most $v(1+y)=1$ and $B_{\rm off}=2v^2t$. This proves the lemma.
+
+\subh{A stronger repair on the large interval}
+For $Q=J-D$ with degrees $v+f_i,v+g_j$ we now prove
+\[
+ \frac{T(Q)-v^4-G(v)}4\le(2v^2-.101)e+2e^2+U_Q. \tag{4}
+\]
+When $e=0$ this is immediate. Otherwise each vertex has mass $\lambda=1/d\le\sqrt e<.024$. Use the edits of p.\,8 with the tangent at the start of each whole step. Convexity of the fourth trace bounds the actual loss by this tangent. For direct deletions at excesses $x,z$ and remaining total $b$,
+\[
+ v^2+b+v\min(x,z)\le2v^2-.101+2b+xz
+\]
+since $3v^2/4>.101$. Products are paid by $U_Q$ as before.
+
+At the start of the alternating steps the sets of excessive rows and columns span an empty rectangle. All later excessive endpoints belong to those sets. A first use of one of their lines as an intermediate would require an edge in the rectangle. Thus it never occurs. All insertions persist and excessive neighborhoods only shrink. A step costs at most $2v^2+2b-K_{k\ell}$ per unit with $K=QQ\tpose Q$ evaluated just before the edit.
+\es
+\prooftitle{11 \quad REPAIR}{Paying for the inserted edges}
+\sm
+First perform alternating steps as long as \emph{any} excessive pair admits a choice with both intermediates having received less than $.015$ added mass each so far. Call these the restricted steps. Each line gets total restricted load below $.015+\lambda<.039$. On exhaustion freeze the lines of load at least $.015$ as heavy. Their mass on each shore is at most $e/.015<.037$.
+
+For a remaining excessive pair let $V=N(j)$, $I_0=N(i)$. The light part of $V\times I_0$ is full by exhaustion over all pairs. This persists by monotonicity. Choose a light $k$ in $V$ and any $\ell$ in $I_0$ missed by $k$, possible since $|I_0|>v$. Thus $|I_0\cup N(k)|\le v+.037$. The cost of this unrestricted step per unit is at most the edge mass in
+\[
+ (N(\ell)\cup V)\times(I_0\cup N(k)).
+\]
+Indeed the positive rectangles for the two deletions have intersection contained in the rectangle subtracted for the insertion. Summing column degrees gives cost at most $v(v+.037)+b$, saving more than $.45$ against $2v^2+2b$. Let $h$ be the total mass processed this way. The sum of all $2b\lambda^2$ charges, including direct steps, is $e^2+e\lambda^2\le2e^2$.
+
+\subh{Read the partition from the repaired matrix}
+Use p.\,9 on $Q_*$. If $\delta\ge.101e$ we are done. Otherwise $B_{\rm off}<e$. Let $D_1$ be the mass of restricted insertions between blocks, $U$ the set of restricted insertions within blocks and $R=B_{\rm off}-D_1\ge0$. For an insertion in $U$, using current off-block degrees $c_k,c'_\ell$, we have
+\[
+ K_{k\ell}\ge v(2v-1)-v(c_k+c'_\ell)-(B_{\rm off}+2e).
+\]
+Intersect row $k$ with the $v-c'_\ell$ own-block neighbors of $\ell$ inside a column set of mass at most one. Each such row has degree at least $v$ less its off-block degree there. Current off-block mass is at most $B_{\rm off}+2e$ since at most $2e$ more deletions are possible.
+
+On that line $c_k\le.039+R_k+h_k$, where $R_k$ counts final off-block edges other than restricted insertions and $h_k$ counts unrestricted uses. The load $.039$ covers both earlier restricted additions and future restricted deletions on the line. Integrate on $U$ and transpose, using its line cap $.039$. The savings are at least
+\[
+ [v(2v-1)-2v(.039)-3e]|U|-2v(.039)(R+h)\ \ge\ .20|U|-.055(R+h).
+\]
+Add $\delta\ge.101(D_1+R)$ and $.45h$. This pays $.101(D_1+|U|+h)$, proving (4) together with the direct savings.
+\es
+
+\prooftitle{12 \quad ASSEMBLY}{Reducing the problem to line charges}
+\sm
+Use (1)--(3) on $Y$ and (1), (3), (4) on $X$. In each case $U_Q$ cancels. Put $w(z)=(1-v/2)z\le Wz$. Write $L=1-a-a^2$ on $Y$ and $L=-.089$ on $X$, since $1-v-v^2+.101\ge-.089$. We obtain
+\[
+ \frac{T(A)-T(B)-1-G(v)}4\le
+ -Le+C_0 e^2+\int_{X_0}[A_0(\alpha)+w(g_j)]+\int_{Y_0}[A_0(\beta)+w(f_i)]
+ \tag{5}
+\]
+with $(W,C_0)=(.787,2.5)$ on $Y$ and $(.655,3.5)$ on $X$.
+
+For $C_B=m+p-T(B)$, pair charges at cap $W$ on $Y$. Their product cost after division is at most $e^2/2$ in each orientation. On $X$ take caps $\max(.4,w(H)),\max(.4,w(F))$, whose sum is at most $1.055$ since $F+H\le1.18$. Here $A_0(z)\le\min(.4,z/2)$ and the total product cost is at most $We^2/.4$. Thus
+\[
+ C_B\le p+K_1 e+\Delta,\qquad K_1=4.88\ (Y),\quad K_1=4.6\ (X).
+\]
+Indeed the two multipliers are bounded by $4[2W-L+3.5e]$ and $4[1.055+.089+(3.5+W/.4)e]$. Use $e+\tau p\le\eta$ and p.\,6 to get $C_B\le.004881$ or $.00271$ respectively.
+
+\subh{Internal crossings}
+Use the grouping lemma of \emph{Wanless-Bands}, pp.\,7--9, as in P23 p.\,11. Its conditions $5.5(C_B-e)+e<1$ and $.13(k+p)-C_B+.87e>0$ for $k\ge2$ hold. Group $B$ into $m$ labels with internal crossing mass $I$ between unequal labels. Then $S=e+I\le C_B$. Each label has both sizes at least $1-2S$ and each line weakly prefers its own label. Take $I=0$ if $m=1$.
+
+Write $l_{ij}$ for crossing degree from large row $i$ into another label $j$, $l_i=\sum_j l_{ij}$, $d_i=\alpha_i+l_i$, $H_{ij}=\alpha_i+(l_i+l_{ij})/2$. Use primes for columns, replacing $\alpha$ by $\beta$. Put
+\[
+ A_1(z)=A_0(z)+z/2,\quad R_i=\alpha_i A_1(\alpha_i)+\sum_j l_{ij}H_{ij},\quad
+ \R=\int R_i+\int R'_j+\int_{X_0}w(g_j)+\int_{Y_0}w(f_i).
+\]
+\es
+\prooftitle{13 \quad ASSEMBLY}{The two possible cut sizes}
+\sm
+Use the diagonal count P23 (9) with (5), dropping the favorable product on holes. Its diagonal error bound $1.09pS+.65S^2$ applies since $p<.0021$ and $S<.006$. Set $\kappa=.0034$ on $Y$ and $.18$ on $X$. By p.\,6,
+\[
+ \Delta/4\ge (\kappa-p^2/4-1.09S)p+(1+L)e+I-\R-.65S^2-.5I^2-C_0e^2. \tag{6}
+\]
+Own-label preference gives $H_{ij}\le(1+\alpha_i)/2$. Cap each such charge at $\rho$ and increase $A_1$ to
+\[
+ A_*(z)=A_1(z)+(z/2+.5-\rho)_+(1-z)/z,\qquad A_*(0)=0.
+\]
+This pays for the excess since $l_i\le1-\alpha_i$. Use the following parameters.
+\[
+ \begin{array}{c|ccccc}
+ &\rho&\gamma&\text{floor }\xi&\text{upper cap }M&\text{quadratic bound }J_0\\ \hline
+ Y&.90&1.324&.23&.787&14\\
+ X&.933&.899&.002&.78&19
+ \end{array}
+\]
+Put $u=\max(\xi,w(F))$, $u'=\max(\xi,w(H))$. Page 14 checks $u+u'\le\gamma$, $A_*(z)\le z$, and $A_*(z)+\max(\xi,W(1-z))\le\gamma$.
+
+\subh{If $p>0$}
+Take the greater charge in each orientation as cap. The two caps sum to at most $\gamma$ by the move inequalities, the mixed bounds and $u+u'\le\gamma$. Each is at most $M$. Raise to sum $\gamma$ within $[\gamma-M,M]$. Pair at these caps and internally at $\rho$. The shifted charges are bounded by $\alpha,\beta$, and the internal ones by the line deficits $d_i,d'_j$. Extending product integrals to all pairs gives
+\[
+ \R\le\gamma e+\rho I+W[1/(\gamma-M)+1/M]e^2+S^2/\rho .
+\]
+
+\subh{If $p=0$}
+Set $c=\gamma-u-u'\in[0,\rho]$, $A_r=\gamma-u$, $A_c=\gamma-u'$, $s_i=\min(1,\alpha_i/A_r+l_i/\rho)$, and transpose for columns using $A_c$. The shifted and capped row total is bounded by $d_i^2$ and by $A_r\alpha_i+\rho l_i$, hence by $(A_r\alpha_i+\rho l_i)s_i$ using Cauchy--Schwarz. On $X_0$ use $w(g_j)\le u'(1-s_i)+Wg_j s_i$ and transpose on $Y_0$.
+\es
+
+\prooftitle{14 \quad ASSEMBLY}{Controlling the quadratic terms}
+\sm
+For $J_1=\int s_i$, $J_2=\int s'_j$, and $\mathcal I$ the internal crossing set, summation gives
+\[
+ \R\le We(J_1+J_2)+(\gamma-c)e+
+ c\left(\int d_i s_i+\int d'_j s'_j\right)+(\rho-c)\int_{\mathcal I}(s_i+s'_j).
+\]
+Write $1+a_h,1+b_h$ for the label sizes. The offsets sum to zero on each shore. Their negative parts total at most $S/(1-2S)\le1.01S$ on each shore since negative offsets force opposite deficits. In the parentheses use own-label hole degrees $d_i+b_h,d'_j+a_h$. The hole mass is $S+\sum a_hb_h\le S+2.1S^2$. Applying $s_i+s'_j\le1+s_i s'_j$ to holes and internal edges gives
+\[
+ \R\le\gamma e+\rho I+We(J_1+J_2)+
+ c[2.1S^2+1.01S(J_1+J_2)]+\rho J_1J_2 .
+\]
+For $r_1=\min(\rho,A_r)$ and $r_2=\min(\rho,A_c)$, $J_i\le S/r_i$ and $c\le r_i$. On $Y$, $r_i\ge.537$ and $c\le.864$. On $X$, $r_i\ge.244$ and $r_1+r_2\ge.899$, hence $1/r_1+1/r_2\le5.7$ and $1/(r_1r_2)\le6.3$ by the extreme split. For both intervals and both cut cases, the total quadratic cost including (6) is at most $J_0 S^2$.
+
+\subh{Checking the caps}
+On both intervals $u+u'\le\max\{W(1+\tau),W+\xi,2\xi\}\le\gamma$. On $Y$ the shift is at most $.025$ where active ($z\ge.8$), below $v(z-v)/2$. The mixed cap follows from $1+\xi<\gamma$, and for $p>0$ use $\alpha,\beta\le.32$.
+
+On $X$ take $v=.7$ in $A_1$ as an upper bound. For $z\ge.866$ the shift is at most $.067\cdot .134/.866$, below $.7(.866-.7)/2$. Below $.866$ the mixed bound is piecewise linear, checked at $0,.7,.866$. Above $.866$ with the linear charge the sum is
+\[
+ 1.833-.505z-.433/z\le 1.833-2\sqrt{.505\cdot.433}<.899 .
+\]
+With the floor the envelope increases to $.897$. For $p>0$ the individual cap follows from $\alpha,\beta\le.82$ and $A_*(.82)\le.778$.
+\es
+
+\prooftitle{15 \quad CONCLUSION}{The cost of any crossing}
+\sm
+The preceding estimates yield
+\[
+ \Delta/4\ge(\kappa-p^2/4-1.09S)p+(1+L-\gamma)e+(1-\rho)I-J_0 S^2.
+\]
+Use $S^2=e^2+(S+e)I$.
+
+\subh{On the smaller interval}
+Here $S\le p+4.88e+10^{-9}\le.004881$, $p\le.0012$, $e\le.001$. In the $pS$ term use the first bound for $S$, leaving
+\[
+ \begin{aligned}
+ \Delta/4\ \ge{}&
+ [.0034-.0012^2/4-1.09(.0012+10^{-9})]p\\
+ &+[2-4/9-(4/9)^2-1.324-1.09(4.88)(.0012)-.014]e\\
+ &+[.10-14(.004881+.001)]I\\
+ \ge{}&.002p+.013e+.017I .
+ \end{aligned}
+\]
+
+\subh{On the larger interval}
+Now $S\le.00271$, $e\le.00055$ and $p\le.001$. Thus
+\[
+ \begin{aligned}
+ \Delta/4&\ge .175p+.012e+.067I-19S^2\\
+         &\ge .175p+.00155e+.00506I .
+ \end{aligned}
+\]
+
+\call{\textbf{Equality.} In either case any maximizer has $\Delta\le0$, forcing $p=e=I=0$. Each label has mass at least one on each shore by regularity and exactly one by the total mass. Its edges are complete. The residual of side $1+a<2$ is connected by regularity. It must be optimal on its own grid. Complementing gives exactly the choices on p.\,1 and adjoining complete units proves the converse.}
+
+\subh{Connected competitors}
+We now know that the shortfall in squares is $d^4\Delta/4$. If $\Delta>10^{-9}$ the first term on p.\,1 suffices. Otherwise each large label of a connected input has an incident crossing. It has at least two because the outgoing and incoming counts differ by a multiple of $d>1$. Summing incidences on the large labels gives $2(e+I)d^2\ge2(q-1)$. The two inequalities above give the claimed second terms. This finishes the proof.
+\es
+\prooftitle{16 \quad SECOND APPROACH}{The signed-price proof on the full interval}
+\sm
+Fix $q\ge2$ and rational $x\in X$. Let $U(N)$ be the supremum over finite regular graphs normalized to degree one and side $N$. On any sequence approaching $U(q+x)$ take $\Delta=q+G(x)-T$ on each grid. It is bounded above by $U(q+x)-T$. The prices of D25 pp.\,3--4 apply with errors vanishing in absolute integral. This page records the changes to D25 pp.\,5--13. The detailed audit and rational checks are in \texttt{price26/}.
+
+\subh{What remains uniform}
+Use pp.\,5--7 here, including the growth lower bound $.18p$. For D25 (5)--(7) keep the ordered and batch repair weights $.70,.30$ from P23, $\rho=.86$ and $\gamma=.916,.871$. Put $W=.715$, $U_*=.683$. For $R(z)=\int_0^z\min((2v-1)(1-v),.37s)\ds s$, set
+\[
+ w(z)=(1-v/2)z+.70R(z)/z-.15v^2z/(v+z),\qquad w(0)=0.
+\]
+Use $v=.691$ in the linear and negative terms and $.12$ for the constant in the minimum. Use $v=.7$ in $A_*$, now with $\rho=.86$. Both upper envelopes increase. On 16,000 equal intervals, using opposite endpoints for the mixed bound, the rational tests give
+\[
+ w(z)\le W z,\quad w(1)\le U_*,\quad
+ A_*(z)+\max(.01,w(1-z))\le
+ \begin{cases}.871&z\le.54,\\ .916&\text{always}.\end{cases}
+\]
+For $w(z)/z$, bound $R(z)/z^2$ at the left endpoint and subtract $.15v^2/(v+z)$ at the right, using the limit at zero. The first pairing gives $C_B<.0034$. The $.916$ bound gives $.104 S\le.126e+21S^2+10^{-9}$, hence $S\le.00084$ in four iterations. The tiny test yields $T\le m+1.258001$.
+
+\subh{Two changes to D25 (14)}
+Use $.691$ for lower bounds on $v$ throughout. In the residual row overlap bound use $1.3-.3(1+.691)=.7927$. The price floor is still $-.20-2g_j$ since $.1927+3e+2.3e/.691<.20$. Use the floor up to $\alpha=.31$. For $.31\le\alpha\le.5$ put $k=1-\alpha$. All four cubic Bernstein controls of
+\[
+ k[(\alpha-.27/.691)(.7+k)+k\alpha]-.14\alpha(.7+k)
+\]
+are positive. At $.30$ this particular lower bound fails. The new split proves both branches of (14).
+\es
+
+\prooftitle{17 \quad SCOPE}{What the signed sum adds}
+\sm
+Let $R$ now denote large-side rows with $d_i>.12$ as in D25. When $F\le.46$, the unchanged signed sum of D25 pp.\,8--11 gives
+\[
+ .25\int_R\alpha_i\ds i\le .30 I+.30p+14S^2+o(1).
+\]
+The important cancellation is columnwise. In a single column subtract the light internal edges and the small incoming edges from the light own-label holes. The uncanceled amount equals the label offset minus the heavy holes plus the heavy internal edges and the large incoming edges. Every incidence uses the same column price. Thus the error proportional to $2d'_j$ is charged only on the absolute difference. Fractional retention costs at most the integrated absolute errors of the original inequalities. The residual mass bounds used here persist since $14.4S+1.28p<.015$ and $2S/.12<.047$.
+
+A positive contribution to the excess at $.871$ needs $\alpha_i>.54$ and hence $F<.46$, or its transpose. The excess per edge is at most $.045$. Applying the signed bound in the necessary orientations costs at most $.36(.30 I+.30p+14S^2)+o(1)$. D25 (6)--(7) now give
+\[
+ \Delta/4\ge.07108415p+.0011264S-o(1).
+\]
+In particular $p,S\to0$. Taking limits and using the reverse construction gives
+\[
+ U(q+x)=q-x^4+x^4 U(1+1/x).
+\]
+For $x=a/b$ reduced, the compatible degrees are $bk$ and $ak$, so the same integer scales are available in both directions. The price argument alone forces the split for a finite matrix attaining the all-scale supremum. Pages 5--15 treat every finite maximizer.
+
+\subh{Review map}
+Run \texttt{make intervals} at the repository root. The directory \texttt{intervals/uniform/} contains the two polynomial checkers, integer witnesses and scalar checks. A separate comparison in \texttt{finite26/proof.md} uses a second cut inside $D$ and the narrow test. The proof on pp.\,5--15 is independent of that approach and of the price estimates.
+
+The earlier removal, grouping and diagonal inequalities are shared dependencies that deserve separate review. See \texttt{docs/intervals.md} for references and limitations. The numerical replay checks explicit finite claims. It cannot certify the analytic inferences, establish priority or resolve the unrestricted conjecture.
+\es
+\prooftitle{18 \quad EXTENSION}{Joining the intervals}
+\sm
+Write $Y_1=[4/9,197/400]$. We prove the same classification and the connected gap with $c=.013$ here. The four tests high, low, coarse and fine on p.\,3 continue across $Y_1$ with $b_a=g(a)$. The extra eight polynomial pieces are included in the count on p.\,4. The lower construction is valid since $0<1/a-2\le1/3$.
+
+Use $C=.375$ on p.\,5. We have $a-g(a)+10^{-9}<C$ by testing $197/400$, and $C< a$. The same spectral check works from $3/7$ to $197/400$ with endpoints $.33,.375$ in $e$. Indeed $8(3/7)^3-24(1/7)^3>2(197/400-.33)$. Hence $e<.001$ after the last deletion.
+
+Use $\tau=.32$. Then $h<.0021$, $p<.0016$ and $v>.442>3/7$. The one-third theorem supplies a full $v$-square in a degree-$v$ optimizer of side $1+v$. Thus $E=0$ on p.\,7. The outside square has regular degree $v$, so the fractional packing fills all margins exactly. Maximize kernel weight under those equalities by integral flow. No path condition is needed. The quarter gain per unit of $p$ is at least
+\[
+ v^2(1-2v)(3v-1)/(1-v)\ge
+ .442^2(1-2\cdot .4925)(3\cdot .442-1)/(1-.442)>.0016 .
+\]
+In (5) take $L=1-a-a^2\ge.25$, $C_0=2.5$, $W=.78$. Then $K_1=5.26$ suffices. We have $S\le p+5.26e+10^{-9}\le.005261$. Use $1.02S$ for negative offsets throughout. P23 (9) already allows this value.
+
+In the pairing take $\rho=.875$, $\gamma=1.205$, $\xi=.18$ and $M=.78$. The shift is at most $.125(.25)/.75$ where active, below $v(.75-v)/2$. Thus $A_*(z)\le z$, $1+\xi<\gamma$ and $W(1+\tau)<\gamma$. For $p>0$ both exterior degrees are at most $.68$. For $p=0$ we have $c\le.845$, $r_i\ge.425$ and $2(1.02)^2<2.1$. The quadratic multiplier is below $17$ since
+\[
+ 3.65+2(.78)/.425+2.1(.845)+2.04+.875/.425^2<17 .
+\]
+In (6) charge $1.09pS$ to $e+I$ at rate $1.09(.0016)$ and use $S^2=e^2+(S+e)I$. Thus $\Delta/4\ge.0015p+.013(e+I)$. The proof on p.\,15 applies unchanged.
+
+\call{This reaches $197/400$. Theorem 1 of \emph{Wanless-Bridge} reaches $.67$ from there, and Theorem 1 of P23 reaches $9/13$ from $.67$. The result on $X$ therefore completes $[3/7,7/10]$.}
+\es
+
+\prooftitle{19 \quad ADDITIONAL RESULT}{A separate exact case at two fifths}
+\sm
+\call{\textbf{Proposed corollary.} Let $d=5t$ and $n=(5q+2)t$ with $t\ge1$, $q\ge2$. The Euclidean graph is the unique maximizer up to independent permutations of the two shores. We have
+\[
+ \opt(n,d)=(625q+34)t^4 .
+\]
+The connected gap on p.\,1 holds here with $c=.025$.}
+
+At $a=2/5$ the polynomial $g(a)=35/625$ is too large. The correct benchmark is $G(a)=34/625$. Indeed the child at side $7t$ and degree $2t$ has trace $50t^4$ at optimum. By Bridge at $1/2$ it has two complete blocks and the complement of three $t$-blocks on the remaining $3t$. This also proves its uniqueness. Complementation subtracts $(2t)^4$ in computing $G$ in units of $(5t)^4$.
+
+\subh{Four new comparisons}
+Use high, low, coarse and fine on p.\,3 with $b_a=34/625$. Change the lower endpoint for fine to $.00155$. Two exact calculations in \texttt{fifth26/} check 10,530 orbit and corner inequalities each with the same $10^{-9}$ margin. In the prefix take $C=.346$. For $e\ge.33$ use
+\[
+ Z\le(.346-e)/(2.4-3.25e)<.013,\quad
+ 34/625-10^{-9}-2(.013)(1.013)e>(.4-e)^2
+\]
+by checking $.33,.346$. Thus the spectral step and the four comparisons give $e<.00155$.
+
+Use $\tau=.56$. As on p.\,6, $h<.0032$, $p<.002$, $v>.398$ and $h+1/5<1/4$. The normalized child remainder $1/v-2\in[.5,.513]$ lies in Bridge, so $E=0$. The filling on p.\,18 gives growth at least $.398^2(.2)(.194)/.602>.010$ per unit of $p$ in quarter units.
+
+\subh{Pairing at the corrected threshold}
+In (5) use $W=.802$, $L=.44$, $C_0=2.5$. Since $A_0\le.4$, pair as on $X$. The caps sum to at most $\max\{.8,.4+W,1.56W\}<1.252$. Thus $K_1=3.30$ suffices and $S<.005116$. Use $1.02S$ for negative offsets. On pp.\,13--14 take $\gamma=1.30$, $\rho=.87$, $\xi=.22$, $M=.802$. The shift above $.74$ is at most $.13(.26)/.74<.398(.74-.4)/2$. Both cap conditions follow as on p.\,18. Here $c\le.86$, $r_i\ge.498$ and the quadratic multiplier is below $15$. Charging $1.09pS$ at rate $.00218$ to $e+I$ gives
+\[
+ \Delta/4\ge .009p+.10e+.025I.
+\]
+Page 15 finishes the proof. This point supplies the child at $x=5/7$. The later five-sevenths note treats the parent.
+\es
+\end{document}

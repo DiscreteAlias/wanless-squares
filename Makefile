@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs
 
 check:
 	$(PYTHON) -B verify.py
@@ -38,3 +38,12 @@ intervals: coverage
 interval-law: coverage
 	$(PYTHON) -I -B intervals/replay.py --law
 	$(PYTHON) -B verify.py --coverage
+
+INTERVAL_PAPERS := Wanless-Seven Wanless-Uniform Wanless-Five-Sevenths
+
+interval-pdfs:
+	mkdir -p build
+	set -e; for paper in $(INTERVAL_PAPERS); do \
+		$(PDFLATEX) $(TEXFLAGS) "docs/$$paper.tex"; \
+		$(PDFLATEX) $(TEXFLAGS) "docs/$$paper.tex"; \
+	done

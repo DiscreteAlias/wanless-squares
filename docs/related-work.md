@@ -12,9 +12,13 @@ The paper writes $k$ for the common line sum, called $d$ here. Conjecture 1 conc
 
 The [degree-six formalization](../degree-six/README.md) treats the square count $s(A)$ and its maximizing set. In the notation on p. 192, the graph has $n$ vertices per side. The [finite grid formulation](../degree-six/Wanless/Finite.lean) counts each four-cycle once. The main equality criterion uses independent row and column permutations. The [graph equivalence](../degree-six/Wanless/Cycles.lean) also permits graph isomorphisms that interchange sides. The [component and block theorems](../degree-six/Wanless/Paper.lean) give the complete-component assertion and the explicit recursive form for $k=6$. The [proof note](degree-six.md) spells out the case of a zero remainder separately to avoid any convention for an empty sequence of remainders. The permanent and complementary permanent do not enter this theorem.
 
-### Uniform bound
+### One-third bound
 
 The uniform statement here concerns $q\ge2$ and $0\le3r\le d$ in $n=qd+r$. Applying it recursively requires checking the hypotheses again with the new degree and order. For instance, $d=11$, $r=3$ satisfies the hypothesis, but the degree-three complement has order 14 and remainder 2. The uniform theorem alone does not handle that next step.
+
+### Further intervals
+
+The [interval manuscripts](intervals.md) study additional remainders for Conjecture 1 and the induced recursion on the maximizers. The analytic arguments and earlier inputs need separate review. The exact computations at $3/8$ concern a relaxation of the sampling conditions and give no graph counterexample.
 
 ## Matching argument
 
