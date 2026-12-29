@@ -14,3 +14,19 @@ At side $11/8$ and deficit $117/20000$, the separator on [page 24](../../docs/Wa
    This is a linear inequality on three exact labeled arrays. For $(a,b,c,x,y)=(7,11,15,13,6)$ their zero-based orbit indices in the witness are 1045, 929 and 1022. The per-label weights satisfy $z_{1045}+z_{929}-2z_{1022}<0$. This test needs neither a degree cap nor a fixed global square mean.
 
 Both arguments allow repeated sampled vertices. Excluding a single distribution does not prove the trace bound. A sufficient test must exclude every putative violating graph.
+
+## The previously obstructed point
+
+Adding just the second test at the displayed words suffices. At $N=11/8$ and $e=117/20000$ the new bound is
+
+$$T < B-10^{-9},\qquad B=1069/1024-2e^2-8e^3/3=1.043876333629.$$
+
+This holds for binary matrices with all row and column degrees at most one, in units of the vertex mass, without a kernel cap. It is a single point in the deficit parameter.
+
+The [integer certificate](point.json) appends one weight to 2,701 degree and transpose weights, 13 rectangle weights and 88 fresh-edge weights in [the existing order](../five-sevenths/law.py). We found the extra term by minimizing the signed sum of three per-label weights over all choices of the old three words and the fresh pair. A linear feasibility search then included it with positive coefficient $25744534329/10^8$. Only the integer vector is needed for verification.
+
+Let $F=N^4 D_{11}D_{12}D_{21}D_{22}$ and $R$ be the weighted tests from [page 5](../../docs/Wanless-Five-Sevenths.pdf#page=5) plus the new test. Write $w$ for the maximum rectangle weight and $m$ for the sum of those weights times the respective old-event probabilities. The old representative events are disjoint, so $0\le m\le w$. Both [column](point.py) and [row](pointrow.py) enumeration give strictly positive orbit averages for
+
+$$B-F-R-10^{-9}(1+w/N^4).$$
+
+The corrected minimum multiplied by $10^{12}$ has floor 9908111. Taking expectations gives $(B-T)(1+m/N^4)>10^{-9}(1+w/N^4)$, proving the claim. The extra test uses the event at each of $(x,x)$ and $(y,y)$ once and the mixed event twice with negative sign. Its multiplier is nonnegative. The original obstruction still applies to the original tests.
