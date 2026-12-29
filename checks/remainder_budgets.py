@@ -112,6 +112,79 @@ def scalars():
     print("Remainder comparisons passed")
 
 
+def shrink(A, n, d, i, j, R, C):
+    # Keep the degree d while removing two nonadjacent vertices.
+    B = {(x, y) for x, y in A if x != i and y != j}
+    I, J = set(C[j]), set(R[i])
+    P = sum((x, y) in B for x, y in product(I, J))
+    F = matching(I, J, set(product(I, J))-B)
+    assert d*(d-len(F)) <= P
+    B |= F
+    for x, y in F:
+        I.remove(x)
+        J.remove(y)
+    for x, y in zip(sorted(I), sorted(J), strict=True):
+        k, l = next((k, l) for k, l in sorted(B)
+                    if (k, y) not in B and (x, l) not in B)
+        B.remove((k, l))
+        B.update(((k, y), (x, l)))
+    after = {(a-(a>i), b-(b>j)) for a, b in B}
+    return score(after, n-1, d)[0], P, bool(I)
+
+
+def fixed_tests():
+    tested = indirect = 0
+    for A, n, d in samples():
+        trace, R, C = score(A, n, d)
+        for i in range(n):
+            loss = total = 0
+            h = sum(len(R[i] & r) * (d-len(R[i] & r)) for r in R)
+            for j in set(range(n)) - R[i]:
+                new, P, used = shrink(A, n, d, i, j, R, C)
+                loss += trace - new
+                total += P
+                indirect += int(used)
+                tested += 1
+            assert total == h
+            assert loss <= (n-d)*(d*(2*d-1)**2-2*h)+4*d*h
+    print("Removed nonedges and cases using an indirect step", tested, indirect)
+    assert tested and indirect
+
+
+def near_constants():
+    # Window endpoints, costs and separation of two shortfalls.
+    for u, cost in [(Q(1, 20), Q(3, 25)), (Q(2, 25), Q(9, 50)),
+                    (Q(1, 4), Q(9, 50))]:
+        v = 1-u
+        assert min((2-u)/8, v-v**4-Q(5, 16)*v*u) > cost
+    assert Q(2, 25)*3/(2-Q(2, 25)) == Q(1, 8)
+    assert Q(3, 16) > Q(9, 50)
+    assert 2*Q(9, 50)+Q(3, 25) > Q(9, 20)
+    for u, bound in ((Q(1, 20), Q(37, 4)), (Q(2, 25), Q(10))):
+        assert 30-33*u <= 8*(2-u)**2
+        assert 9+4*u+u*u < bound
+    for t, aggregate, single in ((Q(5, 8), Q(134, 25), Q(10)),
+                                 (Q(3, 8), Q(28, 5), Q(37, 4))):
+        assert aggregate*(1+t)**2 > single*(1+t*t)
+
+    # The two-sided row concentration bound and the final three-way test.
+    assert 2*Q(3, 40) < Q(4, 25)
+    assert Q(5, 4)*Q(3, 40) < Q(1, 10)
+    assert Q(25, 18)*Q(3, 10)+Q(1, 10) < 1
+    assert 2*Q(15, 16)*Q(7, 8) == Q(105, 64)
+    assert Q(105, 64)/16 > Q(3, 40)
+    assert Q(576, 105) < Q(28, 5)
+    assert Q(3, 2)*(1-2/Q(39, 10)) == Q(19, 26)
+    assert 13*Q(19, 26) > Q(37, 4)
+    assert Q(1, 20)*(1+Q(3, 8)+Q(3, 8)**2) < Q(1, 10)
+    assert 1-Q(1, 14)*(1+Q(8, 3)) == Q(31, 42)
+    for z in (Q(1, 2), Q(31, 42)):
+        assert z*z + (1-z-Q(1, 14))*(1-z) < Q(28, 5)/Q(37, 4)
+    print("Shortfall and concentration constants passed")
+
+
 if __name__ == "__main__":
     scalars()
     degree_tests()
+    fixed_tests()
+    near_constants()

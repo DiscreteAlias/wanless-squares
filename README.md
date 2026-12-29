@@ -99,7 +99,7 @@ The [verification guide](docs/verification.md) explains the four transcripts, th
 
 For every degree and remainder the [two-block argument](docs/uniform-components.md) bounds the number $b$ of vertices per shore outside complete components by $b<.97d^2$. This forces a complete component at all orders $n\ge .97d^2$. The linear targets $b<3d$ (reduction to quotient two) and $b<2d$ (full complete-component assertion) remain open in general.
 
-In a maximizer the components of sizes strictly between $d$ and $2d$ [together have size below $3d$](docs/remainder-budgets.md). Hence any violation of $b<3d$ requires a connected component larger than $7d/3$ which is optimal at its own order.
+In a maximizer [at most five components](docs/remainder-budgets.md#4-a-bound-independent-of-degree-on-how-many-components-remain) lie outside copies of $K_{d,d}$. The components of sizes strictly between $d$ and $2d$ [together have size below $3d$](docs/remainder-budgets.md). Hence any violation of $b<3d$ requires a connected component larger than $7d/3$ which is optimal at its own order.
 
 The [common-neighbor argument](docs/component-deficit.md) shows that every maximizing graph of degree $d\ge2$ has fewer than $9d^5/[80(d-1)^2]$ vertices per shore outside complete components. It forces a complete component at sufficiently large side, with an explicit threshold for every degree. It leaves smaller orders to be resolved.
 
