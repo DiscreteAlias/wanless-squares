@@ -10,6 +10,7 @@ check:
 
 replay:
 	$(PYTHON) -B verify.py --full
+	$(PYTHON) -I -B intervals/three-eighths/model_audit.py
 
 coverage:
 	$(PYTHON) -B verify.py --coverage

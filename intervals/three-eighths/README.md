@@ -53,3 +53,9 @@ Interpolate the weights linearly along each indicated coordinate. The cap weight
 ## Smaller degree and equality
 
 The [terminal comparison at side 8/3](../../docs/thirds-terminal.md) uses four further certificates. The bound includes zero deficit and a verified rank calculation identifying the equality distribution. The same command checks both implementations.
+
+### Independent reconstruction of the sharp equality calculation
+
+[The model audit](model_audit.py) imports no other project module. It enumerates all labeled arrays in reverse column order, constructs test events by assigning their free bits, and counts the four-row samples of the eight-vertex model before drawing its five columns. This identifies the support without reading an orbit list. With normalization appended, the 361 supported columns have rank 361 modulo 65,537. The positive minimum floors at the two endpoints are 9,998,563 and 9,994,152, respectively. The extra column-square expansion also recovers the three labeled-orbit coefficients used in the point test.
+
+Run `python3 -I -B intervals/three-eighths/model_audit.py` from the repository root with NumPy installed. The `make replay` target includes it in the pinned Python environment. The existing two proof checkers in `make three-eighths` still require only the standard library.
