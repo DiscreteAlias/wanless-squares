@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths
 
 check:
 	$(PYTHON) -B verify.py
@@ -35,6 +35,7 @@ intervals: coverage
 	$(PYTHON) -I -B intervals/replay.py
 	$(MAKE) three-eighths
 	$(MAKE) eight-elevenths
+	$(MAKE) around-three-eighths
 	$(PYTHON) -B verify.py --coverage
 
 three-eighths: coverage
@@ -51,6 +52,12 @@ eight-elevenths: coverage
 	$(PYTHON) -I -B intervals/eight-elevenths/certify.py
 	$(PYTHON) -I -B intervals/eight-elevenths/rowcheck.py
 	$(PYTHON) -I -B intervals/eight-elevenths/scalars.py
+
+around-three-eighths: coverage
+	$(PYTHON) -I -B intervals/around-three-eighths/bernstein.py
+	$(PYTHON) -I -B intervals/around-three-eighths/rowproof.py
+	$(PYTHON) -I -B intervals/around-three-eighths/scalars.py
+	$(PYTHON) -I -B intervals/around-three-eighths/examples.py
 
 interval-law: coverage
 	$(PYTHON) -I -B intervals/replay.py --law
