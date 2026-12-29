@@ -19,6 +19,35 @@ def recursive(n, degree):
     return [full(n) ^ x for x in recursive(n, n-degree)]
 
 
+def recurrence(n, k):
+    # Evaluate Section 1 literally. The square of side k inside the
+    # complemented block has degree a, the remainder of n modulo k.
+    count, a = divmod(n, k)
+    copies = count - int(a != 0)
+    rows = [full(k) << (i*k) for i in range(copies) for _ in range(k)]
+    trace = count*k**4
+    if a:
+        inside, smaller = recurrence(k, a)
+        joined = [full(a)]*a + [r << a for r in inside]
+        assert all(r.bit_count() == a for r in joined)
+        rows.extend((full(k+a) ^ r) << (copies*k) for r in joined)
+        trace += smaller
+    return rows, trace
+
+
+def check_recurrence():
+    tests = 0
+    for n in range(1, 25):
+        for k in range(1, n+1):
+            rows, trace = recurrence(n, k)
+            assert len(rows) == n
+            assert all(r <= full(n) and r.bit_count() == k for r in rows)
+            assert all(sum((r >> j) & 1 for r in rows) == k for j in range(n))
+            assert sum((r & t).bit_count()**2 for r in rows for t in rows) == trace
+            tests += 1
+    print("Recurrence and both degree sequences", tests)
+
+
 def form(rows, d, q):
     # Recover the construction from an arbitrary regular input.
     cols = full(len(rows))
@@ -55,6 +84,7 @@ def target(d, q):
 
 
 def run():
+    check_recurrence()
     builds = 0
     for d in range(4, 67):
         for q in (1, 2):

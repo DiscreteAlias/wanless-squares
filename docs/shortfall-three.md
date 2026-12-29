@@ -25,7 +25,7 @@ To build $P$, take complete degree-three blocks, leaving zero, four or five vert
 
 Use the ordinary fourth trace $T(M)=\operatorname{tr}((MM^\top)^2)$. At degree $d$ and side $n$, $T=4C_4+nd(2d-1)$. It adds over components. Complementation changes $T$ by $(n-d)^4-d^4$ because only the constant singular direction changes in absolute value.
 
-For integers $N\ge k>0$ put $F(N,k)=\lfloor N/k\rfloor k^4+F(k,N\bmod k)$, with $F(N,0)=0$. This is an attainable trace. At a nonzero remainder $a$, take one fewer full block and on side $k+a$ complement the union of $J_a$ and the complement of a degree-$a$ construction on side $k$. The two complement corrections give the recurrence. No upper bound is assumed in this construction.
+For integers $N\ge k>0$ put $F(N,k)=\lfloor N/k\rfloor k^4+F(k,N\bmod k)$, with $F(N,0)=0$. This is an attainable trace. For $N=jk+a$ with $0<a<k$, use $j-1$ copies of $J_k$. On the remaining side $k+a$ take $\overline{J_a\oplus A}$, where $A$ is a degree-$a$ construction on side $k$ of trace $F(k,a)$. The union inside the bar is regular of degree $a$. Complementing it adds $k^4-a^4$ to its trace $a^4+F(k,a)$, proving the recurrence by induction. At zero remainder use $j$ complete blocks. No upper bound is assumed in this construction.
 
 The displayed $P$ has trace $F(d,3)=27d-\delta$, and our candidate has trace $qd^4+m^4+R$ with $R=F(d,3)-3^4=27m-\delta$.
 
@@ -34,7 +34,7 @@ Strip all complete components from a maximizer. The remaining graph is optimal b
 * At $d=4$ apply the [one-third theorem](Wanless-Third.pdf#page=1). At $d\ge66$ apply the [variable-shortfall theorem](twenty-two.md).
 * Otherwise the [fixed-shortfall bound](near-multiples.md) gives $Q\le10$. Assume $2\le Q\le10$. The [one-hole repair](two-below.md#1-a-one-hole-block-cannot-occur) applies at this side. All $d$ by $d$ blocks have at least two holes, a property preserved on deleting lines.
 
-We now give the finite contradiction. The argument also applies to two smaller complementary problems in Section 6. To make these substitutions explicit use $m=d-s>0$, $H=sm$ and $R=F(d,s)-s^4$. The same double complement gives the required lower bound $Qd^4+m^4+R$. In the main calculation $s=3$.
+We now give the finite contradiction. The argument also applies to two smaller complementary problems in Section 6. To make these substitutions explicit use $m=d-s>0$, $H=sm$ and $R=F(d,s)-s^4$. To attain $Qd^4+m^4+R$, take a degree-$s$ construction of trace $F(d,s)$ on side $d$. Its complement is regular of degree $m$ and has trace $m^4+R$. Use this complement as $A$ in the displayed construction with $k=d$, $a=m$ and $j=Q$. In the main calculation $s=3$.
 
 ## 2. Deletion states
 
@@ -275,7 +275,7 @@ Consequently $E_2\le e(V-4k^2+2e)+(e+h)^2$ using $4xy\le(e+h)^2$. If $f>0$, the 
 $$S(c)+e(V-4k^2+2e)+(e+h)^2-25[f>0]-R$$
 are $-47,-11,-12$ respectively, contradicting optimality. The [integer check](../checks/shortfall_three_inner.py) reproduces both tables and these maxima. In particular the two largest cases $c=e=h=k$ for $k=7,8$ need the loss from a nonfull final matrix.
 
-The [graph checks](../checks/shortfall_three_graphs.py) construct 126 graphs for $4\le d\le66$, $q=1,2$, count squares by row pairs and recover the decomposition. At $(d,q)=(4,1),(5,1),(6,1)$ they also check the bound and both directions of equality on 1, 8 and 8,787 representatives respectively, allowing repeated labelings.
+The [graph checks](../checks/shortfall_three_graphs.py) verify both shores and the trace of the recurrence for all 300 inputs $1\le k\le N\le24$. They also construct 126 graphs for $4\le d\le66$, $q=1,2$, count squares by row pairs and recover the decomposition. At $(d,q)=(4,1),(5,1),(6,1)$ they also check the bound and both directions of equality on 1, 8 and 8,787 representatives respectively, allowing repeated labelings.
 
 ## 8. What still fails for varying shortfall
 
