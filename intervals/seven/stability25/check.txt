@@ -1,0 +1,17 @@
+Circular checks 56 bases 139690 binary sets
+Euclidean (27,10) count vectors 1504 equality vectors 8
+Euclidean (27,10) beta 10 lo -288/5 hi -298/5 H 606/5 tau 1/20 J 518/5 V 97767
+delta 5/73837940148 c 5/4144 delta approx 6.7715865e-11
+Circular (27,10) beta 18 lo -24 hi -44 H 96 tau 19/20 J 3056/5 V 87327/361
+delta 1805/389098372896 c 5/24448 delta approx 4.6389297e-09
+Direct sum d 4 binary sets 1001 equalities 14 beta 6 gap 0
+Trace gain coefficients 0 18 -4 -7/16
+t 16 direct trace gain 70592 lower bound 69520
+t 36 direct trace gain 366752 lower bound 363920
+t 60 direct trace gain 1026272 lower bound 1021328
+Direct sum d 5 binary sets 6188 equalities 17 beta 8 gap -2
+Trace gain coefficients 4 118/5 -156/25 -67/125
+t 20 direct trace gain 382640 lower bound 380065
+t 45 direct trace gain 2988640 lower bound 2981815
+t 75 direct trace gain 11709340 lower bound 11697415
+PASS

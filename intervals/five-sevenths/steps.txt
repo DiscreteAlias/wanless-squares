@@ -1,0 +1,5 @@
+PASS Euclidean upper-interval examples 31320 including three steps 18528
+PASS 16 scales and quotients, 8000 family examples, 933 squares at (19,7)
+PASS unsharpened error, worst coefficients rounded down 5/7 13510427 1700000 1189998 in units 1e-8
+PASS unsharpened error, worst coefficients rounded down 3/7 239711 6501510 1986000 in units 1e-8
+PASS unsharpened error, worst coefficients rounded down 1/2 16999744 3248000 1287000 in units 1e-8

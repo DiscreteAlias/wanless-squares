@@ -2,9 +2,16 @@
 
 For a simple $d$-regular bipartite graph with $n$ vertices on each side, which graphs contain the most four-cycles? In the binary adjacency matrix between the two parts, a four-cycle is a two-by-two all-ones submatrix, called a **square**.
 
-[Degree-six proof](docs/degree-six.md) · [Lean source and checks](degree-six/README.md) · [Uniform manuscript](docs/Wanless-Third.pdf) · [LaTeX](docs/Wanless-Third.tex) · [Verification](docs/verification.md) · [Related work](docs/related-work.md)
+[Degree-six proof](docs/degree-six.md) · [Lean source and checks](degree-six/README.md) · [One-third manuscript](docs/Wanless-Third.pdf) · [Interval papers](docs/intervals.md) · [Verification](docs/verification.md) · [Related work](docs/related-work.md)
 
-**Status · 27 December 2026.** The degree-six result has a complete Lean 4.19.0 proof. The uniform result below is a separate working manuscript. Both await external review. The general problem across all degrees remains open in this repository.
+**Status · 28 December 2026.** The result for degree six is proved in Lean 4.19.0. The general-degree work consists of a one-third manuscript and computer-assisted arguments for additional ranges. The proposed interval from $2/5$ to $5/7$ relies on earlier certificates outside the current replay. External mathematical review is pending. The unrestricted problem remains open.
+
+| Question | Where to start | Reproduction |
+|---|---|---|
+| Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
+| All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
+| Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
+| What fails at three eighths | [Separating distribution](intervals/README.md#a-limitation-at-three-eighths) | `make interval-law` |
 
 ## Every order at degree six
 
@@ -52,7 +59,7 @@ For $q\ge3$, a maximizer has $q-2$ disjoint $d$ by $d$ blocks with **fewer than 
 
 Even a small total deficit can leave a missing entry in every block. The bound by itself leaves the uniform problem above $r/d=1/3$ unresolved.
 
-## Reading the uniform manuscript
+## Reading the one-third manuscript
 
 | Pages | Main step |
 |---|---|
@@ -62,7 +69,7 @@ Even a small total deficit can leave a missing entry in every block. The bound b
 | 16–18 | Use a second selection rule to control the cost of resizing for arbitrary remainders. |
 | 19 | Identify the remaining obstacles and review limits. |
 
-## Reproduce the uniform checks
+## Reproduce the one-third checks
 
 Run the arithmetic and the seven-by-seven census with Python 3.11 or later. Both use the standard library.
 
@@ -79,6 +86,14 @@ python3 -m venv .venv
 ```
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
+
+## Proposed extension to the middle remainders
+
+The [three later papers](docs/intervals.md) study when a maximizing graph must split into $q-1$ complete components and one residual component. They propose that this holds throughout $2/5\le r/d\le 5/7$ for $q\ge 2$. Their proofs use earlier estimates, including two intermediate ranges whose original certificate packages are missing. [The evidence map](docs/intervals.md#which-results-join-the-interval) identifies the inputs for each range.
+
+At $d=7$ and $n=19$, the five-sevenths argument predicts 933 squares. The [paper, pp. 18–23](docs/Wanless-Five-Sevenths.pdf#page=18) also proposes an exact loss for requiring connectedness in the scaled family, subject to an explicit lower bound on the scale.
+
+The [interval checks](intervals/README.md) reproduce 58 numerical records, including two exact tests of a limitation at $3/8$. Run `make intervals` with Python 3.11+ and g++ for the full suite, or `make interval-law` for the two tests alone. These computations leave the graph reductions and earlier certificates to be reviewed separately. The Lean theorem above is specific to degree six.
 
 ## Scope and attribution
 

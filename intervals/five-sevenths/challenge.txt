@@ -1,0 +1,4 @@
+PASS transpose events 128 vs 2 before mixing and 130 vs 130 after mixing
+PASS rejected 3 sign errors, truncation, zero divisor, duplicate key and Boolean
+PASS rejected 1/1000000000 interior gap
+PASS rejected doubled divisor and swapped deficit blocks on highB

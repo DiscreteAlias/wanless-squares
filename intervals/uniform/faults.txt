@@ -1,0 +1,10 @@
+PASS 2^20 draws, 1053 orbit sizes, 2576 degree, 125 transpose, 536 cap, 88 edge, 13 rectangle events
+Both rejected negative degree
+Both rejected negative kernel
+Both rejected negative rectangle
+Both rejected nonpositive divisor
+Both rejected destroyed scaling
+Both rejected missing inequalities
+Both rejected permuted deficit corners
+Coverage check rejected an interior gap
+PASS

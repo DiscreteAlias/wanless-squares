@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Manuscript](Wanless-Third.pdf) · [Source](Wanless-Third.tex) · [Manifest](../SHA256SUMS)
 
-The [degree-six guide](../degree-six/README.md) covers the machine-checked result for all orders at degree six. Use `make six` for the full Lean audit. The remaining sections of this page describe the separate uniform manuscript.
+The [degree-six guide](../degree-six/README.md) covers the machine-checked result for all orders at degree six. Use `make six` for the full Lean audit. The [interval guide](intervals.md) identifies the later papers and their dependencies. For the corresponding [58 numerical records](../intervals/README.md), run `make intervals` with Python 3.11+ and g++ supporting C++17 and 128-bit integers. Use `make interval-law` for just the two tests at $3/8$. The remainder of this page concerns the one-third manuscript.
 
 The manuscript contains the general mathematical argument. This guide identifies the calculations a reader can reproduce and the steps that still need mathematical review.
 
@@ -22,7 +22,7 @@ python3 -m venv .venv
 .venv/bin/python -B verify.py --full
 ```
 
-Equivalent Make targets are `make check`, `make replay PYTHON=.venv/bin/python` and `make coverage`. The [GitHub Actions workflow](../.github/workflows/verify.yml) runs both replays on Linux and checks degree six in a second job. It supports manual runs and pull requests into `main`.
+Equivalent Make targets are `make check`, `make replay PYTHON=.venv/bin/python` and `make coverage`. The [GitHub Actions workflow](../.github/workflows/verify.yml) has separate jobs for the one-third replay, degree-six formalization and interval records. It runs on pull requests to `main`, pushes to `main` and manual dispatch.
 
 The runner checks file coverage and SHA-256 digests before and after a replay, and compares the regenerated text to the saved transcripts. In a Git checkout, coverage uses the paths in the Git index and reads their working-tree bytes. In an unpacked source archive, it checks the regular files outside `.git/`, `.venv/`, `build/` and Python caches, additionally skipping `degree-six/.lake/` and ignoring `.DS_Store`. The manifest omits itself. A changed file or transcript stops the run. Matching checksums establish agreement with the supplied manifest.
 

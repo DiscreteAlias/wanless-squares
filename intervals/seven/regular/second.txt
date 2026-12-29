@@ -1,0 +1,4 @@
+PASS 2^20 draws, 1053 orbit sizes, 2576 degree, 125 transpose, 536 cap, 88 edge, 13 rectangle events
+reg428.json minimum 9541776122099986144571/234375000000000000000000 control, orbit (0, 122) floor times 10^12 40711578120
+PASS 11583 regular coefficients and an additional node
+PASS 11583 positive coefficients, minimum scaled slack times 10^12 rounded down 40711578120

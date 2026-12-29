@@ -1,0 +1,4 @@
+PASS scalar transfer for small, extended, large and 2/5 tests
+PASS exact coverage of 27 pieces on 13 test domains
+PASS all old sign and width checks, 28431 interior orbit tests
+PASS all 2/5 sign and width checks, 4212 interior orbit tests

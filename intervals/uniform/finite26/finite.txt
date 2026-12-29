@@ -1,0 +1,8 @@
+Upper bound on normalized residual gap times 10^9 floored 323744
+Two product cost upper bounds times 10^9 floored 12108729186 13797129186
+Lower and upper C_L bounds times 10^9 floored 645962000 813085000
+Error bound before square root term times 10^9 floored 73342000
+epsilon 0 mixed upper and two quadratic costs times 10^9 floored 957314250 9664456521 13665888888
+epsilon 1 mixed upper and two quadratic costs times 10^9 floored 963000000 7709000172 13665888888
+Net coefficient on S times 10^9 floored 17400000
+PASS

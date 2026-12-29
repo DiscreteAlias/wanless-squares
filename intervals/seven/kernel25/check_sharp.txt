@@ -1,0 +1,8 @@
+27 10 multiplicities [10, 7, 3, 3, 1, 1, 1, 1] weights [3500, 2333, 2793, 2793, 2723, 2723, 2723, 2723] / 35
+27 10 min occupied, max empty -288/5 -298/5
+27 10 denominator, vectors, row ties, positive-distance ties 1 1504 8 0
+27 10 denominator, vectors, row ties, positive-distance ties 2 43011 8 6
+27 10 denominator, vectors, row ties, positive-distance ties 3 404479 8 4
+Kernel and inverse checks, pairs and expanded entries 2016 4236960
+Grid denominators -> [vectors, row ties, positive-distance ties] {1: [206639, 3212, 1897], 2: [479305, 1386, 5018], 3: [534894, 562, 3279], 4: [108084, 364, 3476]}
+PASS

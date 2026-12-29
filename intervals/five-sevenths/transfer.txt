@@ -1,0 +1,4 @@
+PASS parent prefix and spectral split at .26
+PASS smaller prefix and spectral split at .33
+PASS slopes and shared deficit endpoints
+PASS bridge kernel reduction and convex chord, deep construction range

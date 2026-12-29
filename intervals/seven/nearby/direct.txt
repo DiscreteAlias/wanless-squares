@@ -1,0 +1,4 @@
+PASS 6999999/10000000 7/10 113724 strict coefficients
+Floored scaled surplus x 10^12 [('high', 1119414588), ('low', 209565901898), ('res', 54406680), ('sub', 8172382), ('tiny', 3866897196)]
+PASS 3/7 3000007/7000000 94770 strict coefficients
+Floored scaled surplus x 10^12 [('coarse', 32744474033), ('fine', 203096817), ('high', 8808971327), ('low', 84800671334)]

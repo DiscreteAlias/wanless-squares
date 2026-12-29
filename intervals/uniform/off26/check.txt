@@ -1,0 +1,4 @@
+All scalar comparisons pass by rational arithmetic.
+Individual binary diagonals, side 1-4, every eligible degree: {'tested': 115427, 'direct': 727848, 'indirect': 23476}
+All labeled regular matrices through side 5 with 2d<=n, all cut sizes: {'regular': 2282, 'cuts': 4736}
+Diagonal identity, two-stage repair, gain, and sharper crossing bounds pass.

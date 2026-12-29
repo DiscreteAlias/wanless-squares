@@ -1,0 +1,85 @@
+# Interval results and verification limits
+
+[Overview](../README.md) · [Numerical checks](../intervals/README.md) · [One-third paper](Wanless-Third.pdf) · [Formal degree-six theorem](degree-six.md)
+
+**Status on 28 December 2026.** These are computer-assisted arguments for review. The present programs reproduce 58 transcripts. Earlier numerical certificates are missing, and the analytic steps require mathematical review. Only the degree-six theorem has been formalized in Lean.
+
+## What is being maximized?
+
+Let $A$ be an $n$ by $n$ binary matrix with constant row and column sums $d$. Its bipartite graph has $n$ vertices on each shore. With $C_4$ counting unoriented four-cycles, define
+
+$$
+\Phi(A)=\operatorname{tr}((AA^\mathsf{T})^2)=4C_4(A)+nd(2d-1),\qquad
+\mathcal M(n,d)=\max_A\Phi(A).
+$$
+
+Write $n=qd+r$, $q\ge2$, $0<r<d$ and $x=r/d$. The proposed conclusion is that **every** maximizing graph has $q-1$ components isomorphic to $K_{d,d}$ and one connected residual component. The latter is the bipartite complement of a degree-$r$ maximizer on $d+r$ vertices per shore. Conversely, every maximizing choice at the smaller order is proposed to work. This would give
+
+$$
+\mathcal M(n,d)=qd^4-r^4+\mathcal M(d+r,r).
+$$
+
+The equality statement matters. Finding a construction with that score does not rule out other optimizers. At each subsequent step the new remainder must be checked anew.
+
+## Papers in reading order
+
+| Review draft | What to look for | Source and verification |
+|---|---|---|
+| [Seven tenths and three sevenths](Wanless-Seven.pdf) | Equality cases at two exact ratios, the price argument, and the distinction between an optimum on a particular integer grid and a supremum over all scales | [TeX](Wanless-Seven.tex) · [23 transcripts](../intervals/seven/) |
+| [From three sevenths to seven tenths](Wanless-Uniform.pdf) | Finite repairs and transfer of all maximizers. The proof of the combined range invokes Bridge and Path. Page 19 gives a separate argument for $2/5$. | [TeX](Wanless-Uniform.tex) · [19 transcripts](../intervals/uniform/) |
+| [Five sevenths and two outer intervals](Wanless-Five-Sevenths.pdf) | A marked-edge repair estimate, a connected comparison at large scale, and a limitation of the sampling method at $3/8$ | [TeX](Wanless-Five-Sevenths.tex) · [16 transcripts](../intervals/five-sevenths/) |
+
+The short citations D25 and U26 refer to the first two papers in this table. The earlier Uniform note U15 is a different document.
+
+## Which results join the interval?
+
+Each row identifies the source of a proposed step in the combined interval. Possession of the later integer witnesses does not eliminate the earlier hypotheses.
+
+| Closed range for $x$ | Argument | Computational evidence here |
+|---|---|---|
+| $[2/5,3/7]$ | [Five sevenths, pp. 1–17](Wanless-Five-Sevenths.pdf) | Later witnesses and checks included |
+| $[3/7,197/400]$ | [Uniform, pp. 1–15 and 18](Wanless-Uniform.pdf) | Later witnesses and checks included |
+| $[197/400,67/100]$ | Bridge, B22, Theorem 1 | Original certificate suite unavailable |
+| $[67/100,9/13]$ | Path, P23, Theorem 1 | Original certificate suite unavailable |
+| $[9/13,7/10]$ | [Uniform, pp. 1–15](Wanless-Uniform.pdf) | Later witnesses and checks included |
+| $[7/10,5/7]$ | [Five sevenths, pp. 1–17](Wanless-Five-Sevenths.pdf) | Later witnesses and checks included |
+
+The intervals meet at their endpoints. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. The [one-third argument](Wanless-Third.pdf) gives a separate range starting at zero. The open intervals $(1/3,2/5)$ and $(5/7,1)$ remain without uniform coverage in this approach.
+
+## Two ways to test the interpretation
+
+**A concrete example.** At $d=7m$, $r=5m$, the proposed trace is $(2401q+659)m^4$. Thus $q=2$, $m=1$ gives $n=19$, trace $5461$ and $(5461-1729)/4=933$ squares. For the connected variant, [pp. 18–23](Wanless-Five-Sevenths.pdf#page=18) propose an exact loss of
+
+$$
+(q-1)(7m-1)^2+23m^2-14m+1
+$$
+
+squares when $m\ge\max\{35000\sqrt q,2500q\}$. Page 23 improves the first sufficient scale on p. 18. At $q=2,m=1$, the formula would predict 887 connected squares. Page 22 exhibits a connected graph with 888. The scale condition is essential to the claim as stated.
+
+**A limitation at three eighths.** The [two exact calculations](../intervals/README.md#a-limitation-at-three-eighths) check a distribution satisfying a specific set of relaxed constraints. It violates an identity forced by genuine graph sampling. It therefore challenges the method and gives no counterexample to the graph conjecture.
+
+## Earlier inputs
+
+The following eight historical review copies have the same page numbering as the cited drafts. References in the text to accompanying checks describe the original research. Those packages are unavailable here. The headers identify the archival status. The source for those eight papers was unavailable.
+
+| Reference | Earlier paper | Role |
+|---|---|---|
+| Sharp (S17) | [A complete component around eight thirds](earlier/Wanless-Sharp.pdf) | Integral enlargement and filling |
+| Peeling (P18) | [The two-thirds remainder at every quotient](earlier/Wanless-Peeling.pdf) | Signed removal and terminal comparison |
+| Variable (V19) | [Disconnection on a two-sided interval](earlier/Wanless-Variable.pdf) | Single deletions and a correction to P18 |
+| Bands (B20) | [Two bands and the ratio three fifths](earlier/Wanless-Bands.pdf) | Grouping and the diagonal error estimate |
+| Recursion (R21) | [A disconnection interval and the Fibonacci recursion](earlier/Wanless-Recursion.pdf) | Central interval and finite repair |
+| Bridge (B22) | [A full inverse step for the square problem](earlier/Wanless-Bridge.pdf) | Assembly up to 67/100 |
+| Path (P23) | [Ordered repairs for the square problem](earlier/Wanless-Path.pdf) | Prefix bounds, deletion and ordered repairs |
+| Global (G24) | [Local stability and the Wanless square problem](earlier/Wanless-Global.pdf) | Local comparison and reductions |
+
+The older removal bounds, enlargement, grouping and diagonal arguments are shared dependencies even for later computations. In particular, at five sevenths the connected proof also uses the half-remainder estimates. The early U15 and D16 papers and their witness packages are missing. The later tests of the Path event enumerators and Global estimates cover different questions from their original suites.
+
+**Correction to read with Peeling.** The shifted estimate on Peeling p. 10 requires the allowance $0.000075$ in place of $0.000029$, as explained on Variable p. 27. The scalar margin remains strict, since $0.0013(0.095-0.000075)=0.0001234025>0.0001$. The original Peeling replay is unavailable.
+
+## Further arguments and reproducibility
+
+- The [price lemma](../intervals/seven/dual25/stationarity.md), [batch repair](../intervals/seven/Batch.md), [smaller comparison](../intervals/seven/smaller/Smaller.md) and [alternative second cut](../intervals/uniform/finite26/proof.md) expand individual steps.
+- The [rank-eight calculation](../intervals/seven/types25/RankEight.md), [rank-restricted gap](../intervals/seven/rank25/Proof.md), [kernel estimates](../intervals/seven/kernel25/kernel.md) and [local stability criterion](../intervals/seven/stability25/criterion.md) have their own hypotheses. They do not prove the unrestricted interval result.
+- Run `make intervals` to reproduce the numerical records, or `make interval-law` for the two tests on the relaxed law. See the [replay guide](../intervals/README.md) for requirements and the scope of each group.
+- Run `make interval-pdfs` with pdfLaTeX, Latin Modern, AMS fonts, Booktabs, Microtype, Fancyhdr, Hyperref, Graphicx, Xcolor and Geometry installed. Two passes write copies of the three papers to `build/`. Local PDF bytes can differ across TeX installations.

@@ -1,0 +1,544 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[table]{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,lmodern,amsmath,booktabs,microtype,amssymb,fancyhdr,hyperref}
+\usepackage[left=.93in,right=.93in,top=.92in,bottom=.91in,headheight=23pt,headsep=19pt,footskip=33pt]{geometry}
+\definecolor{ink}{HTML}{14293F}
+\definecolor{teal}{HTML}{05695F}
+\definecolor{mid}{HTML}{486078}
+\definecolor{wash}{HTML}{E9F4F1}
+\definecolor{line}{HTML}{BCD3D6}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={An exact recursion at seven tenths},pdfauthor={Lunars Research}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\small\sffamily\bfseries REVIEW DRAFT\quad\textcolor{mid}{/}\quad FOUR-CYCLES IN REGULAR BIPARTITE GRAPHS}
+\fancyhead[R]{\sffamily\small\color{mid}28 December 2026}
+\fancyfoot[L]{\sffamily\small\color{mid}Seven tenths and three sevenths\quad\textperiodcentered\quad External review pending}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.02}
+\newcommand{\head}[2]{{\color{teal}\sffamily\small\bfseries #1\par}\vspace{1pt}{\color{ink}\sffamily\bfseries\LARGE #2\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\color{teal}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\call}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+
+\newcommand{\prooftitle}[2]{\newpage\head{#1}{#2}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\Frob}[1]{\left\|#1\right\|_F^2}
+\newcommand{\ds}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\sm}{\begingroup\small\fontsize{11.85}{15.7}\selectfont\setlength{\parskip}{5pt}}
+\newcommand{\es}{\endgroup}
+\newcommand{\ph}{\Phi}
+\newcommand{\Cfour}{C_4}
+\newcommand{\bbE}{\mathbb E}
+\newcommand{\sy}{\operatorname{Sym}}
+\newcommand{\wt}{\widetilde}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\EX}{\mathbb E_*}
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+
+\head{01 \quad RESULT}{An exact recursion at seven tenths}
+\sm
+Let $A$ be a binary matrix of side $n$ with all line sums $d$. It describes a simple regular bipartite graph with $n$ vertices per shore. A square is an unoriented four-cycle. In ordinary matrix products set
+\[
+  \Phi(A)=\Tr((AA\tpose)^2)=4C_4(A)+nd(2d-1).
+\]
+Let $\mathcal M(n,d)$ maximize $\Phi$. The Euclidean construction removes a complete block if $n\ge2d$, and otherwise takes the bipartite complement of the construction of degree $n-d$ on the same side. Degree zero terminates it.
+
+\call{\textbf{Proposed theorem.} For integers $q\ge2,\ t\ge1$, let $d=10t$ and $n=(10q+7)t$. Every maximizer consists of $q-1$ complete components $K_{d,d}$ and the complement, inside its own shores, of the Euclidean degree-$7t$ graph of side $17t$. Up to independent row and column permutations this is unique. In particular,
+\[
+ \begin{aligned}
+ \mathcal M(n,d)&=q d^4-(7t)^4+\mathcal M(17t,7t)\\
+                &=(10000q+2566)t^4 .
+ \end{aligned}
+\]
+The same classification holds for $d=7t$ and $n=(7q+3)t$, where $\mathcal M(n,d)=(2401q+165)t^4$. The residual now complements an optimizer of degree $3t$ on side $10t$.}
+
+In particular $\mathcal M(17t,7t)=4967t^4$. At $(27,10)$ the maximum is 4,359 squares. At $(27t,10t)$ the normalized trace of every connected competitor is strictly below $2.2566$. The formula handles arbitrary rank, every integer scale and all ties. Pages 17--18 give a further finite interval at $3/7$ and show how a possible counterexample near $.7$ would force one at a much smaller reduced denominator.
+
+\subh{Why a comparison across scales helps}
+Give each vertex mass $1/d$. From now on integrate over repeated indices in products and write $T=\Phi/d^4$ and $K=AA\tpose A$ in this normalization. Fix $q$ and take the supremum $U_N$ of $T$ over all finite regular matrices of side mass $N=q+.7$. The smaller theorem gives $U_N\ge q+.2566$. We work along any sequence tending to $U_N$. A joint variation of both shores and the edges gives prices with vanishing integrated error. A signed sum of these prices controls exceptional lines on the cut. Taking a constant sequence after identifying the supremum handles every finite tie.
+
+\textbf{Status.} Computer-assisted argument for review. Run \texttt{make intervals} from the repository root. File references here start in \texttt{intervals/seven/}. Earlier checks are incomplete. The general conjecture remains open.
+\es
+\prooftitle{02 \quad FIRST CUT}{Two recursion steps and a sparse cut}
+\sm
+Pages 14--16 prove the second theorem. The one-third theorem gives $\mathcal M(10t,3t)=246t^4$ uniquely. A separate cut and a weighted filling prove the next split at $3/7$ and give $2(7t)^4-(3t)^4+246t^4=4967t^4$. Complementation replaces only the constant singular value. Appending $q-1$ units now yields the lower bound on p.\,1.
+
+\subh{Five exact comparisons for the main problem}
+Use the successive heaviest whole unit deletions of \emph{Wanless-Path} (P23), pp.\,2--4, based on \emph{Wanless-Variable} (V19), pp.\,2--3. For the current matrix $B_0$ of side $M$ with line degrees at most one, put $e=M-|B_0|$ in edge mass. Use $\Delta=q+.2566-T(A)\le .5\cdot10^{-9}$, without assuming its sign. Each bound below has a further subtraction of $10^{-9}$. They are proved twice with the same integer witnesses by the four-row, five-column law in \texttt{terminal/README.md}.
+\[
+\begin{array}{c|c|c|l}
+ M&e&\text{additional hypothesis}&\text{target}\\\hline
+ 2.7&[.02,.33]&K\le1-Z,\ 0\le Z\le1/8&2.2566-2.25Ze\\
+ 2.7&[0,.02]&K\le.976&2.2566-.042e\\
+ 1.7&[.0007,.046]&\text{none}&1.2566-.1e\\
+ 1.7&[.00055,.0007]&\text{none}&1.2566-.00145e\\
+ 1.7&[0,.00055]&\text{none}&1.258
+\end{array}
+\]
+Delete $q-2$ units. As on P23 pp.\,2--3 take $Z$ to be the largest hole mass yet removed (initially zero) and use $C=.4434+10^{-9}$ for the score deficit from side mass. Then $Z\le1/8$, $K\le1-Z$ and cumulative trace loss beyond one per deletion is at most $2Z(1+Z)e$. The same argument works since $C/3.7<1/8$. If $e\ge.33$, then $e\le C$ and $Z\le(C-e)/(2.7-3.25e)<.08$. The spectral bound contradicts $.256599-.1728e>(.7-e)^2$. Thus the first test forces $e<.02$.
+
+The sharper prefix loss $P(e)=2e^2+8e^3/3$ for $e\le.046$ from P23 p.\,3 now applies. The second test forces a whole unit with hole mass below $.024$. Delete the heaviest. The new deficit is below $.044$, then below $.0007$ and finally below $.00055$ by the next two tests. Indeed $P(e)/e$ is bounded by $.042,.1,.00145$ on the three ranges starting at zero. The union of all deleted sets has mass $m=q-1$. Its crossings in either direction equal this final deficit by regularity.
+\es
+
+\prooftitle{03 \quad FIRST VARIATION}{One pair of prices for three perturbations}
+\sm
+The next lemma works at any rational $N>1$ with the supremum defined as on p.\,1. Write $Q(s)=\|As\|_2^2$ for a possible row $s$ on the columns, $Q'$ for the transpose, $Q_i=Q(N_i)$ for an actual row with neighborhood $N_i$. Identify sets with their indicators. A unit profile is any function in $[0,1]$ of integral one. Write $\lambda(s)=\int\lambda s$.
+
+\call{\textbf{Lemma.} There are prices $\lambda_j,\mu_i$ on the columns and rows and a scalar $\theta$ such that $\lambda(s)\ge Q(s)$ and $\mu(t)\ge Q'(t)$ for all unit profiles. With $V_{ij}=2K_{ij}-\mu_i-\lambda_j$, the following nonnegative errors have sum at most $\sqrt{80}N^2\sqrt{U_N-T(A)}$:
+\[
+ \int (\lambda(N_i)-Q_i),\quad
+ \int(\mu(N'_j)-Q'_j),\quad
+ \iint [A(\theta-V)_++(1-A)(V-\theta)_+] .                         \tag{1}
+\]
+Here $N'_j$ and $Q'_j$ are the analogous column data.}
+
+A finite fractional matrix $W$ on rational atom masses, total $N$ per shore, with absolute integrated degree errors $r,c$ satisfies
+\[
+                   U_N\ge T(W)-4N^2(2r+c).                        \tag{2}
+\]
+Split onto equal atoms with integral target margins. Fix each row at cost $r$. The column error is at most $c+r$. Inside rows, transfer from surplus to deficient columns until fixed. The available transfer between columns of entries $x,y$ is at least the difference in their sums since $\min(x,1-y)\ge x-y$. Total cost is at most $2r+c$. Each of four rectangle positions costs at most $N^2$ times edit mass by telescoping. Regular fractional matrices round to binary along alternating cycles without decreasing $T$, by convexity and integral margins. The second derivative along $X+zH$ at zero is $2\|HX^\top+XH^\top\|_F^2+4\Tr(XX^\top HH^\top)\ge0$ in ordinary units.
+
+\subh{Insert rows and columns simultaneously}
+Shrink all old atom masses by the factor $1-\epsilon$. Insert masses $\epsilon y_s,\epsilon z_t$ at binary unit profiles, each list summing to $N$ before multiplication by $\epsilon$. Set the new-new entries to zero and use $A+\epsilon Z$ on old pairs, $-A\le Z\le1-A$. Define
+\[
+ p_0=Z\mathbf1-\mathbf1+\sum_t z_t t,\qquad
+ q_0=Z^\top\mathbf1-\mathbf1+\sum_s y_s s .
+\]
+\es
+\prooftitle{04 \quad FIRST VARIATION}{Finite minimax and the error convention}
+\sm
+For rational data, $r\le\epsilon\|p_0\|_1+\epsilon^2(N^2+N)$, and likewise for $c,q_0$. Old degree errors before absolute values are $\epsilon p_0-\epsilon^2 Z\mathbf1$ and their column analogues. A new line has error $\epsilon$. The half first variation is
+\[
+ L=\sum_s y_s Q(s)+\sum_t z_tQ'(t)-2T(A)+2\iint KZ .
+\]
+The error after subtracting $T(A)+2\epsilon L$ is at most $56N^4\epsilon^2$. Normalize each shore to probability. Independently interpolate the two row laws, two column laws and four old-pair entries, using the specified mixed and new entries. This is a multilinear expectation in eight parameters, also for repeated draws. Mixed second derivatives have magnitude at most two. Set all eight parameters to $\epsilon$ and use Taylor's estimate. By (2) and density,
+\[
+ 2\epsilon[L-4N^2(\|p_0\|_1+\|q_0\|_1)]\le U_N-T(A)+80N^4\epsilon^2.
+\]
+Choose $\epsilon=\sqrt{(U_N-T(A))/(80N^4)}$ or take the limit at zero. This bounds the supremum of the bracket by the error in (1).
+
+\subh{Dualizing once}
+Write the bracket as the minimum of $L-\int\mu^0p_0-\int\lambda^0q_0$ for both prices in $[-4N^2,4N^2]$. Finite minimax applies to compact polytopes and an affine function in each argument. Take minimizing prices after interchanging. Shift $\lambda^0$ up by $b=\max_s[Q(s)-\lambda^0(s)]$ over binary unit profiles, and $\mu^0$ by the analogous $b'$. Put $\theta=-b-b'$. Convexity extends domination to all fractional unit profiles since the unweighted target $d$ is integral. The three independent maxima over $y,z,Z$ now give exactly (1).
+
+\subh{Using the errors}
+Along a maximizing sequence $\int\lambda=T(A)+o(1)$ and likewise for $\mu$. Integrating the threshold on the occupied and empty parts of a row gives, up to errors with vanishing absolute integral,
+\[
+      \frac{2-T(A)-Q_i}{N-1}\le\mu_i+\theta\le Q_i .
+\]
+Use $\int K_{ij}\ds j=1$ and $\int_{N_i}K_{ij}\ds j=Q_i$. Integrating again gives $-2-o(1)\le\theta\le o(1)$ since $1\le T(A)\le N$. Thus both prices lie in $[-1,3]$ up to vanishing integrated error. All later restrictions use subsets of bounded mass or averages on sets of mass bounded below, at fixed $N$. The longer proof is in \texttt{dual25/stationarity.md}.
+\es
+
+\prooftitle{05 \quad MOVING THE CUT}{A regular comparison on the same grid}
+\sm
+Write $x=.7$. On the current grid let $1+G(y)$ be the best degree-one score at side $1+y$. Complementing shows that the best degree-$y$ score there is $y^4+G(y)$. By the smaller result on p.\,2, $G(x)=.2566$.
+
+Allow a cut at matched sizes $m+p,1+v$, $p+v=x$ and $p,v\ge0$. Relative to the cut on p.\,2 let $h$ be the mean of the two shorewise symmetric difference masses. Minimize $e+.18p$ among whole cuts with $h\le1/4$, writing $e$ for the new crossing mass per direction. Thus $e+.18p\le.00055$. Counting edges with exactly one changed endpoint gives $h(1-h)\le e+.00055$ as on P23 p.\,5. Indeed the count is at least $2h-2h^2$ and at most twice the sum of crossing masses. Hence $h<.0012$ and $(1-.0012+.18)p\le.0011$ since $p\le h$. Thus $p<.001$.
+
+Write the blocks as $B,X,Y,D$ in reading order. The degrees on $X$ are $\alpha_i,g_j$, and on $Y$ they are $f_i,\beta_j$, in row and column order. Write $a,b,F,H$ for the maxima of $\alpha,\beta,f,g$. Since $1/d\le.1$, a one-shore swap or a paired move stays inside the distance limit. As in P23, these give
+\[
+ a+F,\ b+H\le1,\quad F+H\le1.18,\quad a+b\le.82\ \ (p>0).
+\]
+For example enlarging $B$ by two vertices changes $e$ by $(1-f_i-g_j)/d-A_{ij}/d^2$. The reverse move uses $\alpha_i,\beta_j$ instead.
+
+\subh{Increasing the regular degree}
+Take a degree-$v$ optimizer of side $1+v$. Normalize to degree one, giving side $2+y$, $y=1/v-1\in[3/7,.431]$. A further exact test on $[.428,.431]$ excludes $K\le.978$ at score at least $2+2y^4+3(1-2y)^4$. The construction reaches this on the required subinterval since $y\ge3(1-2y)$. Undoing the rescaling gives a $v$-square with hole mass $E<.022v^2$.
+
+For $p>0$ use the enlargement and filling of S17 pp.\,9--10. The path condition $v(1-x)-E>p+E/(1-x)$ holds. As in P23 p.\,5,
+\[
+ \frac{G(x)-G(v)}{4p}
+ \ge [v(2v-1)-E](1-E/(1-v))-(4v+p)E-2x^2E/(1-v)>.18 .
+\]
+The last test uses $v\ge.699$, $E\le.022(.7)^2$ and $p\le.001$.
+\es
+\prooftitle{06 \quad REPAIR}{The comparison before pricing}
+\sm
+Let $\Delta=q+.2566-T(A)$, possibly negative. For all sufficiently late terms of the maximizing sequence, $\Delta\le10^{-9}$. Put $\sigma=(2v-1)(1-v)$ and use
+\[
+ \begin{aligned}
+ R_C(t)&=\int_0^t\min(\sigma,Cz)\ds z,\qquad C=.37,\\
+ w(t)&=(1-v/2)t+.70 R_C(t)/t-.15v^2t/(v+t),\qquad w(0)=0,\\
+ A_0(t)&=[t-v(t-v)_+]/2,\qquad A_1(t)=A_0(t)+t/2.
+ \end{aligned}
+\]
+Apply P23 Theorems 2 and 3 to the complement of $D$, with respective weights $.70,.30$. The same repair works for both. The slope $C$ exceeds $C_J(v)$, bounded using $2v-1\le.4$ and $1-v\ge.3$. The net linear coefficient $1-v-v^2+.70\sigma$ is decreasing and at least $-.106$. The complement expansion and crossing count on P23 pp.\,10, 20, 22, discarding favorable products, give
+\[
+ \frac{T(A)-T(B)-1-G(v)}4
+ \le .106 e+2.5 e^2+\int_X[A_0(\alpha)+w(g)]+\int_Y[A_0(\beta)+w(f)] .       \tag{5}
+\]
+The $2.5$ includes the shared error for opposite crossings. All uses of the path and batch lemmas have $2/3\le v\le.70$ and $e\le.006$.
+
+We have $w$ increasing, $w(t)\le Wt$ with $W=.713$, $w(1)\le U_*=.68$. Page 13 gives the scalar checks. Two terms $u,z$ capped by $M$ satisfy $u+z\le M+uz/M$. Pair at $.68$ in (5), with each product integral at most $We^2/(2\cdot.68)$ after division. Consequently
+\[
+ C_B=m+p-T(B)\le p+6e+\Delta<.0034.
+\]
+
+\subh{Grouping and the diagonal expansion}
+Use the grouping lemma B20 pp.\,7--9 or P23 p.\,11. Its conditions $5.5(C_B-e)+e<1$ and $.13(k+p)-C_B+.87e>0$ for $k\ge2$ hold. Partition $B$ into $m$ labels with internal crossing mass $I$ between unequal labels, $S=e+I\le C_B$. Each line weakly prefers its own label to every other large label. Both shores of each label have mass at least $1-2S$. If $m=1$, take $I=0$. The sizes $1+a_h,1+b_h$ have offset sums $p$ on each shore. Negative offsets on each shore total at most $1.01S$ since a negative offset forces at least $1-2S$ times its magnitude in opposite deficits.
+\es
+\prooftitle{07 \quad REPAIR}{A bound with an explicit excess term}
+\sm
+Let $l_{ij}$ be the crossing degree from large row $i$ to a different label $j$, $l_i=\sum_j l_{ij}$, $d_i=\alpha_i+l_i$ and $H_{ij}=\alpha_i+(l_i+l_{ij})/2$. Primes denote the column versions, with $\beta$ in place of $\alpha$. Thus $\int d_i=\int d'_j=S$. Write $L_h$ for the holes of label $h$ in mass, so $L_h=(1+a_h)b_h+\int_{h}d_i\le1.01p+2.03S$ using the row set of that label. Put
+\[
+ R_i=\alpha_i A_1(\alpha_i)+\sum_j l_{ij}H_{ij},\qquad
+ \mathcal R=\int R_i+\int R'_j+\int_X w(g)+\int_Y w(f).
+\]
+The diagonal inequality P23 (9) with (5), dropping the favorable hole product, gives
+\[
+ \Delta/4\ge (.18-p^2/4-1.09S)p+.894e+I-\mathcal R
+                    -.65S^2-.5I^2-2.5e^2 .                         \tag{6}
+\]
+In particular the coefficient on $p$ exceeds $.175$. The count in P23 (9) uses only (5), the group conditions, $p\le.0021$ and $S<.006$.
+
+\subh{Two applications of the same estimate}
+Own-label preference gives $H_{ij}\le(1+\alpha_i)/2$. Cap each such charge at $\rho=.86$ by increasing $A_1$ to
+\[
+ A_*(t)=A_1(t)+(t/2+.5-\rho)_+(1-t)/t,\qquad A_*(0)=0.
+\]
+Indeed $l_i\le1-\alpha_i$. Let $u=\max(.01,w(F))$, $u'=\max(.01,w(H))$.
+For $\gamma=.916$ or $.871$, put
+\[
+ E_\gamma=\int\alpha_i[A_*(\alpha_i)+u-\gamma]_+
+            +\int\beta_j[A_*(\beta_j)+u'-\gamma]_+ .
+\]
+Page 12 proves
+\[
+ \Delta/4\ge .175p+(.894-\gamma)e+
+        (1-\max(\rho,\gamma-.02))I-21S^2-E_\gamma .              \tag{7}
+\]
+The mixed bound $A_*(t)+\max(.01,w(1-t))\le.916$ makes $E_{.916}=0$. Therefore
+$.104 S\le.126 e+21 S^2+10^{-9}$. Starting with $s=.0034$, four updates $s\leftarrow(.126\cdot.00055+10^{-9})/(.104-21s)$ prove $S\le.00084$. This is the only estimate on $S$ needed on pp.\,8--11.
+\es
+
+\prooftitle{08 \quad PRICES ON THE CUT}{The price of a partial neighborhood}
+\sm
+Use the simultaneous prices on pp.\,3--4. All pointwise price inequalities below allow additive errors with absolute integral $o(1)$ on the stated domain. A bound obtained by testing a unit profile holds exactly. By the tiny test and the prefix bound,
+\[
+ \Lambda_D=\lambda(D)\le1.27,\qquad \mu(D)\le1.27 .
+\]
+Indeed $T(A)\le m+1.258+P(.00055)$. Summing price constraints on the rows of $B$ gives $\lambda(B)\ge T(B)-4e-o(1)$ since prices lie in $[-1,3]$ up to integrated error. Use $m+p-T(B)<.0034$.
+
+For any row let $P_0,U$ be its neighbors among the columns of $B,D$ respectively. Write $k=|P_0|$, $a=|U|=1-k$ and $u=k/(v+k)$. Since $\langle A\mathbf1_B,A\mathbf1_D\rangle\le2e$ by splitting the row shores,
+\[
+ Q(D)\ge1+v-2e,\quad
+ \langle A\mathbf1_U,A\mathbf1_D\rangle\ge a-2e,\quad
+ Q_i\le Q(P_0)+Q(U)+4e .
+\]
+Price the unit profile $(1-u)\mathbf1_U+u\mathbf1_D$. Expansion and $Q(U)\le a^2$ give
+\[
+ \begin{aligned}
+ \lambda(U)&\ge (1-u)Q(U)+2u(a-2e)
+        +\frac{u^2(1+v-2e)-u\Lambda_D}{1-u}\\
+ &\ge Q(U)-k\left(\frac{.27}{v}-\frac{ka}{v+k}\right)
+           -\left(4u+\frac{2u^2}{1-u}\right)e .
+ \end{aligned}\tag{8}
+\]
+Thus for $k\le.46$ we have
+\[
+ \lambda(P_0)\le k\left(k+\frac{.27}{v}-\frac{k(1-k)}{v+k}\right)+7e
+              \le .64 k+7e .
+\]
+Use $\lambda(N_i)=Q_i$ up to row error, $Q(P_0)\le k^2$, and convexity in $k$ of the parentheses. Check the endpoints with $.27/.699$ and $.7+k$.
+
+\subh{Two kinds of incoming rows}
+For the rest of the argument in this orientation assume $F=\max f\le.46$. Let $Y_s$ be the edges of $Y$ on rows of $f\le.12$ and $Y_L$ the rest. On any row of the latter kind, $7e\le .033 f$, so
+\[
+        \int_{Y_i}(\lambda_j-.72)\ds j\le-.047 f_i.               \tag{9}
+\]
+This is an average over the full incoming row. On smaller rows we will need a bound at individual edges.
+\es
+\prooftitle{09 \quad PRICES ON THE CUT}{What the threshold forces on light lines}
+\sm
+Write $c_i=\mu_i+\theta$. The empty entries of the row in $D$ have mass $v+k$. Since $\int_D K_{ij}\ds j\ge a-2e$ and $\int_U K_{ij}\ds j\le Q(U)+2e$, integrating the empty-cell threshold there gives
+\[
+ (v+k)c_i\ge2a-2Q(U)-8e-\Lambda_D+\lambda(U).                     \tag{10}
+\]
+For the first estimate on $K$, start the walk on $U$ and bound its loss to $B$ by the overlap on p.\,8. For the second, the extra term is the inner product for $P_0,U$.
+
+On $Y_s$, (8) and $Q(U)\le a^2$ imply
+$-(v+k)c_i\le.27+.64k+10e$. For $j$ on the large side, $K_{ij}\le k+\beta_j+e$ by separating first columns in $B$, second rows in $D$, and the remaining edges of $X$. The occupied threshold gives
+\[
+  \lambda_j\le 2k+2\beta_j+2e+
+      \frac{.27+.64k+10e}{.699+k}\le .72+2d'_j
+       \qquad(ij\in Y_s).                                         \tag{11}
+\]
+The expression is increasing in $k$, so use $.12$.
+
+\subh{Light rows inside the large side}
+Put $R=\{i\text{ in }B:d_i>.12\}$ and let $G$ be the rest of the rows of $B$. On $G$, (10) and $\lambda(U)\ge-\alpha_i$ give
+\[
+       -c_i\le\frac{1.27-\alpha_i+2\alpha_i^2+8e}{1.699-\alpha_i}
+         \le .77 ,
+\]
+by convexity after clearing denominators. On an internal crossing out of $G$ to label $h$, $K_{ij}\le.12+d'_j+S$. Count first columns in $h$, second rows outside $h$ and outgoing edges of $h$. On an own-label hole,
+$K_{ij}\ge(1-d_i)(1-d'_j)-L_h$, with $L_h$ the hole mass there. Thus
+\[
+ \begin{array}{ll}
+ \lambda_j-.72\le .30+2d'_j &\text{on internal crossings out of }G,\\
+ \lambda_j-.72\ge-2d'_j &\text{on own-label holes of }G .
+ \end{array}                                                     \tag{12}
+\]
+In the second line use $c_i\le Q_i\le1$ and $L_h\le1.01p+2.03S$.
+
+Equations (11)--(12) involve the same column error $2d'_j$ with both signs. Bounding it independently on every incidence could leave a term of order $e$. Page 11 cancels the common mass before charging that error.
+\es
+
+\prooftitle{10 \quad PRICES ON THE CUT}{Removing heavy rows from a label}
+\sm
+Let $B_h$ denote the column set in label $h$. Put $Z_h=\int_{B_h}(\lambda_j-.72)\ds j$. We first bound
+\[
+       -3.4S-1.28p\le Z_h-.28\le6.5S+2.28p .                      \tag{13}
+\]
+Use $t_h,t'_h$ for the integrals of $d_i,d'_j$ there. Then $a_h-t_h=b_h-t'_h$ and $Q(B_h)\ge1+a_h-2t_h$. When $b_h\ge0$ test the profile $\mathbf1_{B_h}/(1+b_h)$. When $b_h<0$ add $-b_h/(1+v)$ times $\mathbf1_D$ to $\mathbf1_{B_h}$. These give the lower bound using $\Lambda_D\le1.27$. For the upper bound sum over rows of the label. The occupied part costs at most $1+a_h+t_h$ since $Q_i\le1$ and outside prices are at least $-1$. Holes cost at most $3L_h$. Divide by $1+a_h$ and subtract $.72(1+b_h)$.
+
+\subh{A floor for prices inside the residual}
+For two residual rows $i,r$, their overlap $y$ is at least $.3-f_i-f_r$, so $y^2\le1.3y-.3+f_i+f_r$. For all other rows use $y^2\le1.3 y$. The integral of $y$ is one, giving $Q_i\le.7903+1.7f_i+e$. On residual pairs $K_{ij}\ge.3-.3 f_i-g_j-e$ by summing column overlaps within $D$. Average $\lambda_j\ge 2K_{ij}-Q_i$ on the residual nonneighbors of $j$, of mass at least $.699$. This gives $\lambda_j\ge-.20-2g_j$.
+
+\subh{The cost of a heavy row}
+For a large-side row in label $h$, $k=1-\alpha_i$. We have
+$Q(P_0)\le k(k-l_i)+S$. Indeed each selected mass in a single label is at most $k-l_i$ by own-label preference. At another large row, its degree $z$ into $P_0$ satisfies $z^2\le (k-l_i)z+l_{\rm row}$, and residual rows cost at most $e$. Consequently
+\[
+ k-\lambda(P_0)\ge
+ \begin{cases}
+    .14 d_i-9S & \alpha_i\le.5,\\
+    -9S & \alpha_i>.5 .
+ \end{cases}                                                      \tag{14}
+\]
+For $\alpha_i\le.30$ use the price floor to get $kl_i+\alpha_i(.80-2\alpha_i)-7S$. Otherwise (8) gives $kl_i+k[\alpha_i-.27/v+k\alpha_i/(v+k)]-9S$. The bracket times $k$ dominates $.14\alpha_i$ on $[.30,.50]$ and is nonnegative thereafter. The rational checks include this polynomial.
+\es
+
+\prooftitle{11 \quad THE SIGNED SUM}{The crossing estimate for any quotient}
+\sm
+For a column $j$ in $B_h$ write $h_j^G,h_j^R$ for the incoming masses of own-label holes from $G,R$ and $I_j^G,I_j^R$ for the incoming internal edges. Use $Y_j^s,Y_j^L$ analogously. Counting the column in two ways gives
+\[
+ C_j=h_j^G-I_j^G-Y_j^s=a_h-h_j^R+I_j^R+Y_j^L.
+\]
+When $C_j\ge0$ retain only that amount of the holes for (12). When $C_j<0$ retain $-C_j$ of the negative incidences for (11)--(12). In each case the retained amount multiplies the same price, so
+\[
+ \int C_j(\lambda_j-.72)\ds j\ge-.30 I-2S(p+1.01S+|R|+|Y_L|/.12). \tag{15}
+\]
+Here $|Y_L|$ counts edge mass. Use the second representation to bound $|C_j|$, since $h_j^R,I_j^R$ draw from disjoint rows and $Y_L$ uses at most $|Y_L|/.12$ row mass. Retention can be done fractionally, multiplying each incidence error by at most one.
+
+Using the second representation in the integral instead gives
+\[
+ \sum_h a_h Z_h
+  -\int_R[Z_{h(i)}-\lambda(P_0)+.72k]\ds i
+  +\int_{Y_L}(\lambda_j-.72).
+\]
+In (15) the $|Y_L|$ term is paid by (9) since $2S/.12<.047$. For each row of $R$, (13)--(14) give
+\[
+ Z_{h(i)}-\lambda(P_0)+.72k-2S\ \ge\ .25\alpha_i.
+\]
+Indeed $14.4S+1.28p<\min(.14\cdot .12,.03\cdot .50)$, using $S\le.00084$. Finally $\sum a_h=p$, and the negative offsets total at most $1.01 S$. Hence
+\[
+ \begin{aligned}
+ \sum_h a_h Z_h+2S(p+1.01S)
+ &\le .28p+(p+1.01S)(6.5S+2.28p)\\
+ &\quad+1.01S(3.4S+1.28p)+2S(p+1.01S)\\
+ &\le .30p+14S^2 .
+ \end{aligned}
+\]
+\call{\textbf{Signed price bound.} If $F\le.46$, then
+$\displaystyle .25\int_R\alpha_i\ds i\le .30 I+.30p+14S^2+o(1)$.
+The transposed statement holds when the largest $g$ is at most $.46$.}
+\es
+
+\prooftitle{12 \quad PAIRING}{Proof of the two cut estimates}
+\sm
+To prove (7), subtract the excess $E_\gamma$ and cap the shifted exterior row charge at $A_r=\gamma-u$ and the column charge at $A_c=\gamma-u'$. Denote the new line totals by $\widehat R_i,\widehat R'_j$ with internal charges capped at $\rho$. For $p>0$ the two external caps, taking the larger charge on each of $X,Y$, sum to at most $\gamma$. Indeed the shifted charges are at most $\alpha,\beta$, with $a+b\le.82$. A mixed choice works by the caps and $u+u'\le\gamma$ follows from $1.18W<.871$ and $.01+U_*<.871$. Each individual bound is at most $.80$ since $A_*(.82)<.80$. Raise them to sum $\gamma$ within $[\gamma-.80,.80]$. Pair as on p.\,6. On internal edges pair at $\rho$ since both endpoint charges are at most their line deficits. This gives a total of at most
+\[
+   \gamma e+\rho I+W[1/(\gamma-.80)+1/.80]e^2+S^2/\rho .
+\]
+Together with the explicit quadratic costs of (6) the error is below $21S^2$.
+
+\subh{When the cut has fixed size}
+For $p=0$, put $c=\gamma-u-u'\ge0$, $s_i=\min(1,\alpha_i/A_r+l_i/\rho)$ and transpose. We have $\widehat R_i\le(A_r\alpha_i+\rho l_i)s_i$ since the line total is also at most $d_i^2$ and Cauchy--Schwarz applies. Use $w(g)\le u'(1-s_i)+Wg s_i$ on $X$ and transpose on $Y$. With $J=\int s_i$, $J'=\int s'_j$ the $W$ terms cost at most $We(J+J')$. The rest is bounded by
+\[
+ (\gamma-c)e+c\left(\int d_i s_i+\int d'_j s'_j\right)
+                +(\rho-c)\int_{\mathcal I}(s_i+s'_j),
+\]
+where $\mathcal I$ is the internal crossing set. For the parentheses replace deficits by hole degrees and use $s_i+s'_j\le1+s_i s'_j$. This gives at most $S+2.1S^2+1.01 S(J+J')+JJ'$ since $\sum a_h b_h\le2(1.01 S)^2$. For positive $\rho-c$ bound the last integral by $I+JJ'$.
+
+Writing $r=\min(A_r,\rho)$ and $r'=\min(A_c,\rho)$, we have $J\le S/r$ and its transpose. Here $1/r+1/r'\le7$, $1/(rr')\le8$ by the endpoints $u=U_*,u'=\gamma-U_*$ or their reverse, since $u+u'\le\gamma$ and $\rho>U_*$. Also $c(1/r+1/r')\le2.1$. Thus the quadratic multiplier including (6) is at most
+$3.65+7W+2.1+1.01(2.1)+8(.896)<21$. This proves (7).
+\es
+
+\prooftitle{13 \quad CONCLUSION}{Closing the global inequality}
+\sm
+The comparison uses $A_*(t)\le t$ and the following bounds for $.699\le v\le.7$:
+\[
+ \begin{aligned}
+ A_*(t)+\max(.01,w(1-t))&\le .916 &&(0\le t\le1),\\
+ A_*(t)+\max(.01,w(1-t))&\le .871 &&(0\le t\le.54).
+ \end{aligned}
+\]
+For the first property use $v(t-v)\ge.7(t-.7)$ when $t\ge.72$. The cleared inequality there is $.85t^2-1.105t+.36\ge0$. For the mixed bounds increase $A_*$ by setting $v=.7$, and bound $w$ above using $v=.699$ in the linear and negative terms and $\sigma=.12$ in $R_C$. Both envelopes are increasing. The derivative of the shift is at least $-.14$ where active. For $w$, the derivative of its negative term is at least $-.15v$ and $R_C(t)/t$ is increasing. On 4,000 equal intervals use the right endpoint for the first envelope and the left for the second evaluated at $1-t$. For $w(t)/t$ bound the positive and negative terms separately by monotonicity. These exact tests and the remaining scalar checks are in \texttt{scalars.py}.
+
+\subh{Using the signed estimate only when needed}
+A positive row contribution to $E_{.871}$ requires $\alpha_i>.54$, hence $F<.46$ by the swap inequality. Every contributing row lies in $R$ and the per-edge excess is at most $.045$. Apply p.\,11 just in the orientations with a positive contribution. This proves
+\[
+ E_{.871}\le 2\frac{.045}{.25}(.30I+.30p+14S^2)+o(1).
+\]
+Use (6)--(7), retaining the coefficient $.18-p^2/4-1.09S$ on $p$. Since $S\le.00084$,
+\[
+ \Delta/4\ge .07p+.023 e+.032 I-26.04 S^2-o(1)
+                  \ge .07p+.001 S-o(1).
+\]
+Taking the limit proves that the supremum is at most $q+.2566$. The construction attains it. Now repeat with any finite tie as a constant sequence. The errors vanish, so $p=S=0$. Each label has both masses at least one by regularity. All are exactly one by the total mass. The residual has side $1.7<2$, so is connected, and complementation plus the smaller theorem fixes it up to relabeling. This proves the claimed classification.
+
+\textbf{Scope.} The argument uses an attained lower bound at the smaller ratio. An arbitrary refinement does not preserve an induction on degree. Pages 17--18 use additional comparisons for varying ratios and distinguish the supremum from a maximum on one grid.
+\es
+
+\prooftitle{14 \quad SECOND THEOREM}{Three sevenths at every quotient}
+\sm
+\call{\textbf{Additional result.} For all integers $q\ge2$, $t\ge1$,
+\[
+    \mathcal M((7q+3)t,7t)=(2401q+165)t^4.
+\]
+The Euclidean construction is the unique maximizer up to independent row and column permutations. It has $q-1$ complete components and one connected residual.}
+
+Reset $d=7t$, $x=3/7$, $m=q-1$, and give each vertex mass $1/d$. The known one-third theorem gives two complete $3t$ blocks at side $10t$ and degree $3t$, followed by the complement of four complete $t$ blocks. Thus $\mathcal M(10t,3t)=246t^4$. On this grid $G(x)=165/2401$ and the lower bound for $T$ is $q+G(x)$. Work with an actual finite optimizer and put $\Delta=q+G(x)-T(A)\le0$. This proof will not need prices.
+
+\subh{The initial cut}
+Use the deletion argument on p.\,2. In the first two tests replace side $2.7$ by $17/7$ and intercept $2.2566$ by $4967/2401$. Both new tests are proved in \texttt{thirds/}. Set $C=x-G(x)<.36$. The first $q-2$ deletions have $Z\le1/8$ as $C/(3+x)<1/8$. At side $2+x$,
+\[
+   (1-3.25 Z)e\le C-(2+x)Z.
+\]
+Hence $e\le C$. For $e\ge.33$, $Z<.08$ and $G(x)-.1728e>(x-e)^2$ by concavity and both endpoints $.33,.36$. This contradicts the spectral bound. Use the two new tests and the prefix argument to force one additional deletion, leaving a deficit below $.044$.
+
+On side $1+x$ the coarse and fine tests in \texttt{smaller/} give strict upper bounds $1+G(x)-.1e$ on $[.005,.046]$ and $1+G(x)-.011e$ on $[.001,.005]$. Since $P(e)\le.011e$ for $e\le.005$, the cut at $m$ has crossing mass below $.001$ each way.
+
+\subh{Adjusting the cut}
+Minimize $e+.85p$ as on p.\,5. Then $h(1-h)\le e+.001$, $h<.0021$, and $(1-.0021+.85)p<.002$, so $p<.0011$. Now $v=x-p>.427$, $a+F,b+H\le1$, $F+H\le1.85$ and $a+b\le.15$ for $p>0$. A move changes $h$ by at most $1/7$.
+\es
+
+\prooftitle{15 \quad SECOND THEOREM}{A weighted filling below one half}
+\sm
+We need $G(x)-G(v)>.0136p$ for $p>0$. This argument comes from the separate proof in \texttt{smaller/Smaller.md}. Rescale a degree-$v$ optimizer on side $1+v$ to degree one. Its new side is $3+y$, $y=1/v-2\in[1/3,.34]$. The Euclidean construction has score at least
+$3+2y^4+(1-2y)^4\ge3+1/27$, by convexity. The heaviest unit has hole mass $u<.1$ from $3+1/27\le(1-u)(3+y)$. Remove it. The remaining kernel is bounded by $1-u$, the deficit is $u$, and by V19 the score is at least $2+1/27-.22u$. The bridge test in \texttt{smaller/} strictly excludes this on $[.018,.1]$. Thus the original optimizer has a $v$-square with fewer than $.018v^2$ holes in mass $E$.
+
+Append mass $p$ on each side and join the new vertices to the opposite chosen set and to each other. As in S17 the trace gain is at least $x^4-v^4-4(2vp+p^2)E$. The unit square $D_0$ outside the chosen sets needs an increment $p$ on each line. Its line degrees are $v-f_i,v-g_j$ with both deficits of integral $E$. For $K_0=D_0D_0^\top D_0$ we have
+\[
+ \int K_0\ge v^3-3v^2 E,\quad
+ T(D_0)\le2v^4+(v-2v^2)^2,\quad
+ \int_{J-D_0}K_0\ge v^2[(1-2v)(3v-1)-3E].
+\]
+For the first, sum $(v-f_i)(v-g_j)$ on edges. For the second, squared singular values are capped by $v^2$ and sum to at most $v\in[2v^2,3v^2]$.
+
+On each zero put weight $p/(1-v)$. Trim rows then columns to load at most $p$, losing at most $pE/(1-v)$ each way. The retained mass is at least $p-pE/(1-v)$. Choose an integral packing maximizing weight $K_0+x^2$ per edge. Bipartite flow integrality attains at least the fractional objective.
+
+If an unmet pair is occupied, its two opposite sets of nonneighbors have masses at least $1-x$. There must be an edge between them, since $v(1-x)-E>x^2$. Otherwise one set sends at least the left side into at most $x$ mass at degree at most $x$. Delete one edge and insert two, or fill an empty pair directly. By convexity tangent at the enlarged matrix, additions in the packing earn at least $K_0$ in quarter units, and each missing increment after packing costs at most $x^2$. As $K_0\le v^2$, the gain satisfies
+\[
+ \frac{G(x)-G(v)}{4p}\ge
+ \frac{v^2(1-2v)(3v-1)-(5v^2+x^2)E}{1-v}-(2v+p)E>.0034 .
+\]
+\es
+\prooftitle{16 \quad SECOND THEOREM}{Separation at three sevenths}
+\sm
+Use the batch repair alone, with
+\[
+  L=1-x-x^2,\quad
+  w(t)=(1-v/2)t-\frac{v^2 t}{2(v+t)},\quad W=.724.
+\]
+P23 Theorem 3 applies here by its proof on p.\,20. That proof only requires $v>0$, nonnegative excess and an integral target degree. After direct deletions every neighbor of an excessive vertex is neutral. For excessive row $i$ and column $j$, choose a neighbor $k$ of $j$ and then a neighbor of $i$ missed by $k$ since $\deg(i)>v=\deg(k)$. Thus the alternating step exists. The batch calculation, also given in the enclosed note \texttt{Batch.md}, requires no choice by path savings. The crossing count on P23 p.\,10 is valid here since it uses only the side $1+v$ and degree caps.
+
+Now $w(t)\le Wt$ by testing its ratio at $t=1$, $v=.427$. In (5) replace $.106$ by $-L$. Pair at $.724$ to obtain
+\[
+ C_B\le p+4[2W-L+3.5e]e\le p+4.27e\le.00427.
+\]
+Group as before, $S=e+I\le C_B$. The diagonal error in (6) is unchanged, with $.18$ replaced by $.0034$ and $.894$ by $1+L$.
+
+\subh{Simpler caps}
+Use $\rho=.90$, $\gamma=1.35$ and replace the floors $.01$ in $u,u'$ by $.23$. The shift in $A_*$ starts at $.80$ and is at most $.025$ there, less than $v(.8-v)/2$. Thus $A_*(t)\le t$ and $A_*(t)+\max(.23,w(1-t))\le1.23$. There is no excess term. We have $u+u'\le1.35$ and $c\le.89$.
+
+When $p>0$ each cap can be raised within $[.626,.724]$ to get sum $1.35$ since $a+b\le.15$. When $p=0$ both reciprocal denominators $r,r'$ on p.\,12 are at least $.626$. Applying that page gives a quadratic multiplier below $13$ in either case, since $2/(.626)<3.20$ and $.90/(.626)^2<2.30$. Hence
+\[
+ \Delta/4\ge (.0034-p^2/4-1.09 S)p+(1+L-1.35)e+.10 I-13S^2 .
+\]
+Use $S\le p+4.27e$ in the $pS$ term and $S^2=e^2+(S+e)I$ with $e<.001$. The right side is at least $.002p+.019e+.03I$. Thus all vanish. The complete labels and the remaining connected component are forced exactly as on p.\,13. The one-third theorem fixes the complement and all ties.
+\es
+
+
+\prooftitle{17 \quad CONTINUATION}{Where the finite proof extends}
+\sm
+Take rational ratios and integral orders throughout. Define
+\[
+ J=[3/7,3/7+10^{-6}],\qquad H=[.6999999,.7],\qquad
+ g(y)=2y^4+3(1-2y)^4.
+\]
+\call{\textbf{Finite transfer on $J$.} If $n=qd+r$ with $q\ge2$ and $r/d=y\in J$, then
+$\mathcal M(n,d)=qd^4-r^4+\mathcal M(d+r,r)$.
+Every maximizer has $q-1$ complete blocks and the complement of a smaller optimizer. All such choices work.}
+
+At ratio $1+1/y=3+z$ we have $z=1/y-2\le1/3$. The Euclidean construction has score at least $3+3z^4$ by taking three complete blocks at the next complementary step, with the residual contributing at least its constant singular value. Hence $G(y)\ge g(y)$ on every grid. At $x\in H$, $y=1/x-1$ belongs to $J$. The analogous construction gives
+\[
+ G(x)\ge b(x)=x^4[1+g(y)]=x^4+2(1-x)^4+3(3x-2)^4 .
+\]
+
+\subh{Continuing nine comparisons}
+On $J$ use the four tests of p.\,14 with $y$ in place of $3/7$ in the sides and $g(y)$ in place of $165/2401$ in the targets. On $H$ use the five tests of p.\,2 with $x$ in the sides, replacing $.2566$ by $b(x)$ and keeping the last target $1.258$. All nine retain a margin $10^{-9}$. Use the original weights at each corner in $e,Z$. For orbit size $m_0$, side $N$, weight divisor $D_0=10^{12}$ and maximum integer rectangle weight $R$, multiply the orbit slack by $m_0D_0N^4$ and subtract
+$10^{-9}m_0(D_0N^4+R)$. The polynomial has degree at most eight. All nine Bernstein coefficients are positive at each of $22$ corners and $1,053$ orbits. Two exact evaluations in \texttt{nearby/} agree. Affine interpolation in each of $e,Z$ is unchanged.
+
+\subh{Transferring the proof}
+Use the lower bounds for the first cuts, taking $C=y-g(y)<.36$ or $C=x-b(x)+10^{-9}<.443401$. The spectral endpoint checks and the changed constants are in \texttt{nearby/parameters.py}. On $J$ use the actual $G(y)$ in the repair. We have $d\ge7$ and $.427<v\le y<.429$. For $v<3/7$ use the bridge on p.\,15. For $v\ge3/7$, the one-third theorem at $1+1/v$ gives $E=0$. The growth bound $>.0034$ holds on the whole box with $E\le .018(.429)^2$. Even at $\max J$, the final coefficient of $e$ on p.\,16 exceeds $.019$. Thus the cut is exact. The complementary classification may itself be unresolved.
+\es
+
+\prooftitle{18 \quad CONTINUATION}{A recursion for the possible excess}
+\sm
+Let $U(N)$ be the supremum of the normalized score over finite matrices at rational side-to-degree ratio $N$. Let $E(N)$ be the normalized Euclidean score and put $\mathcal D(N)=U(N)-E(N)\ge0$. The construction scales by copying vertices, so $E$ is well defined.
+
+\call{\textbf{Supremum transfer on $H$.} For $q\ge2$ and $x\in H$,
+\[
+ U(q+x)=q+x^4[U(1+1/x)-1].
+\]
+Every finite matrix attaining this supremum has $q-1$ complete blocks and the complement of a matrix attaining the smaller supremum.}
+
+Use a maximizing sequence at fixed $q,x$. The initial cut follows from $q+b(x)$ and p.\,17. Now $d\ge10$ and $1.1788p\le.0011$, so $p<.00094$ and $v=x-p\ge.699$. Keep the repair weight $.70$. The growth and price estimates are unchanged. On each term, use the optimum on that term's grid in
+\[
+ \Delta=q+G_{\rm grid}(x)-T(A)\le U(q+x)-T(A).
+\]
+The inequality holds by adjoining complete blocks. Page 13 forces $\Delta\to0$. Taking the supremum over grids proves the formula since, for $x=a/b$ reduced, the paired degrees are precisely $bt$ and $at$ for $t\ge1$. The constant-sequence argument gives the equality statement.
+
+\subh{Four steps in the Euclidean algorithm}
+For $x<.7$ put $y=1/x-1$, $z=1/y-2$ and $w=1/z-3=(7-10x)/(3x-2)$. The next three side ratios are $2+y,3+z,4+w$. Use p.\,17 at $y$ and the one-third theorem at $z,w$. At each step the Euclidean score obeys the same recursion. Subtracting gives
+\[
+ \boxed{\mathcal D(q+x)=(7-10x)^4\,\mathcal D(1+1/w).}
+\]
+A positive excess descends to a strict failure at some finite scale. At zero excess a non-Euclidean tie descends on its own grid. The new ratio is $(5b-7a)/(7b-10a)$ in lowest terms by determinant one. Its denominator is at most $10^{-6}b$. Hence a counterexample of least reduced denominator to universal Euclidean uniqueness cannot lie here.
+
+For $x=(7k+2)/(10k+3)$, $k\ge100000$ integral, the distance to $.7$ is $1/(100k+30)$ and $w=1/k$. The last ratio is integral, giving Euclidean uniqueness at every scale back up the chain. In general the supremum need not be known to be attained on a prescribed grid. The formula alone leaves that finite disconnection question open.
+\es
+\prooftitle{19 \quad SCOPE}{What the calculations check}
+\sm
+The earlier \emph{Wanless-Global} note (G24) reduced a universal counterexample and proved local stability. Separate reviewers challenged the path characterization, the change of scale in the rank argument, and concentration on exceptional rows and columns. The folders \texttt{types25}, \texttt{kernel25} and \texttt{stability25} contain subsequent tests. These do not reproduce the original G24 suite.
+
+\subh{Local results}
+For a symmetric Euclidean matrix $B$ at the original integer scale let $g=\gcd(n,d)$ and use the row prices of G24. The audit in \texttt{kernel25} strengthens the fractional estimate to
+\[
+ \lambda\cdot s-\|Bs\|_2^2\ \ge\
+ \frac{g^2}{2}\min_i\|s-B_{i\bullet}\|_1,\qquad
+ s\in[0,1]^n,\quad\sum s_j=d .
+\]
+The coefficient is sharp. Equality in this stronger bound can occur at positive distance. The reduced inverse has maximum absolute column sum $2-g/d$. The separate \texttt{stability25} calculations test examples with zero and negative threshold gaps for a proposed criterion for linear loss in edit distance over blow-ups. These results do not enter the global proof.
+
+\subh{Rank as a separate comparison}
+The \texttt{types25} and \texttt{rank25} arguments enumerate invertible reduced patterns after strict reweighting. At seven tenths the second argument gives a sharp bound $q+.2546$ for every non-Euclidean input of real rank at most $q+6$. The candidate has rank $q+6$. This gap is restricted to the rank class. A switch joining two components can have arbitrarily small normalized loss as the scale increases. The proof on pp.\,1--13 has no rank hypothesis.
+
+\subh{Reproduction and limits}
+The numerical proofs use the four-by-five sampling law of P23 p.\,4. Sampling is with replacement. All $1,053$ permutation orbits are accounted for. The main cut, growth comparison, smaller proof and extra quotient tests have respectively $12,636$, $11,583$, $24,219$ and $6,318$ positive orbit or polynomial checks. Each has two exact calculations sharing the same integer witnesses. The second calculation for the smaller proof also shares parameter decoding. An additional $208,494$ coefficient checks on p.\,17 use two exact calculations with the same witnesses. See \texttt{docs/intervals.md} for dependencies and missing material.
+
+The signed sum, finite minimax and the passage from a supremum to individual ties require mathematical review beyond numerical replay. The independent checks here are internal. No external assessment of originality or priority is implied.
+\es
+\end{document}

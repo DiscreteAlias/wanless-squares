@@ -1,0 +1,5 @@
+Maximum C and spectral margin lower bound 2401/6561 4686099/3001250000
+Growth lower bounds, v below then at or above 3/7 8018776397/2292955000000 1/98
+Quadratic multipliers in moving and fixed cut cases 247843/32220 3252922453/240307500
+Final lower coefficients p, e, I 52291/25000000 3453043/253125000 221/12500
+PASS
