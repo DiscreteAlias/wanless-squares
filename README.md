@@ -12,6 +12,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
 | Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
 | Exact families at three eighths and two thirds | [Trace and every equality case](docs/three-eighths.md) · [Sharp terminal bound](docs/thirds-terminal.md) | `make three-eighths` |
+| Eight elevenths from three eighths | [All quotients and scales](docs/eight-elevenths.md) · [Repair and certificate checks](intervals/eight-elevenths/) | `make eight-elevenths` |
 | What fails at three eighths | [Separating distribution](intervals/README.md#a-limitation-at-three-eighths) | `make interval-law` |
 
 ## Every order at degree six
@@ -93,6 +94,10 @@ The [verification guide](docs/verification.md) explains the four transcripts, th
 For $q\ge2$ and $t\ge1$, the [three-eighths argument](docs/three-eighths.md) gives a unique maximizing class up to independent row and column permutations at $n=(8q+3)t$, $d=8t$. Its fourth trace is $(4096q+180)t^4$. The extremizer has $q-1$ complete components. The smaller [two-thirds argument](docs/thirds-terminal.md) identifies the residual, using new certificates for the sharp comparison at side $8/3$.
 
 One additional inequality for independent columns overcomes the obstruction in the earlier papers. [The checks](intervals/three-eighths/) cover the required deficit intervals and the equality calculation. Run `make three-eighths` with Python 3.11+ and Make. These are computer-assisted proofs for review. Both use analytic estimates from the earlier papers. They do not require the missing Bridge or Path numerical archives.
+
+## Eight elevenths
+
+With $n=(11q+8)t$, $d=11t$, $q\ge2$ and $t\ge1$, the [eight-elevenths proof](docs/eight-elevenths.md) gives maximum trace $(14641q+4276)t^4$. The unique maximizing class consists of $q-1$ complete components and the complement of the three-eighths maximizer on $19t$ vertices per shore. The proof uses the exact smaller optimum and a bound on the cost of repairing a nearby graph. Run `make eight-elevenths` for the additional checks. The neighboring ratios remain under investigation.
 
 ## Proposed extension to the middle remainders
 
