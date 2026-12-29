@@ -14,6 +14,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Exact families at three eighths and two thirds | [Trace and every equality case](docs/three-eighths.md) · [Sharp terminal bound](docs/thirds-terminal.md) | `make three-eighths` |
 | Eight elevenths from three eighths | [All quotients and scales](docs/eight-elevenths.md) · [Repair and certificate checks](intervals/eight-elevenths/) | `make eight-elevenths` |
 | A neighborhood of three eighths | [Disconnection and recursive equality](docs/around-three-eighths.md) · [Interval witnesses](intervals/around-three-eighths/) | `make around-three-eighths` |
+| $[3/8,2/5]$ and $[5/7,8/11]$ | [Two successive reductions with equality](docs/paired-transfer.md) · [Continuous comparisons](intervals/paired-transfer/) | `make paired-transfer` |
 | What fails at three eighths | [Separating distribution](intervals/README.md#a-limitation-at-three-eighths) | `make interval-law` |
 
 ## Every order at degree six
@@ -100,7 +101,15 @@ The [uniform extension](docs/around-three-eighths.md) covers $.37495\le r/d\le.3
 
 ## Eight elevenths
 
-With $n=(11q+8)t$, $d=11t$, $q\ge2$ and $t\ge1$, the [eight-elevenths proof](docs/eight-elevenths.md) gives maximum trace $(14641q+4276)t^4$. The unique maximizing class consists of $q-1$ complete components and the complement of the three-eighths maximizer on $19t$ vertices per shore. The proof uses the exact smaller optimum and a bound on the cost of repairing a nearby graph. Run `make eight-elevenths` for the additional checks. The neighboring ratios remain under investigation.
+With $n=(11q+8)t$, $d=11t$, $q\ge2$ and $t\ge1$, the [eight-elevenths proof](docs/eight-elevenths.md) gives maximum trace $(14641q+4276)t^4$. The unique maximizing class consists of $q-1$ complete components and the complement of the three-eighths maximizer on $19t$ vertices per shore. The proof uses the exact smaller optimum and a bound on the cost of repairing a nearby graph. Run `make eight-elevenths` for the additional checks.
+
+## Two successive reductions
+
+The [uniform transfer proof](docs/paired-transfer.md) treats $3/8\le r/d\le2/5$ and $5/7\le r/d\le8/11$ at every quotient $q\ge2$. In the latter interval the ratio of the smaller problem runs over the former, so with $s=d-r$ the maximum fourth trace is
+
+$$\mathcal M(n,d)=qd^4+r^4-s^4+\mathcal M(d,s).$$
+
+Every maximizing choice at degree $s$ gives a winner by reversing both steps, and these are all the equality cases. The final smaller optimum may still be unknown. Use `make paired-transfer` for the 14 new comparisons and `make three-eighths` for the fixed-side numerical input. The intervening ranges have separate dependencies.
 
 ## Proposed extension to the middle remainders
 

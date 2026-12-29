@@ -25,11 +25,15 @@ The equality statement matters. Finding a construction with that score does not 
 
 At [three eighths](three-eighths.md), a conditional column inequality gives a way around the obstruction on p. 24 of Five Sevenths. A new [sharp terminal comparison](thirds-terminal.md) recovers the [two-thirds](earlier/Wanless-Peeling.pdf) classification. These proofs use the analytic removal and grouping arguments, with all required numerical witnesses [here](../intervals/three-eighths/). The original historical PDFs remain unchanged. The new two-thirds computation covers that exact ratio, leaving the neighboring interval dependencies below in place.
 
-At [eight elevenths](eight-elevenths.md), the exact three-eighths optimum anchors a comparison for the repaired graph. Both [enumerations](../intervals/eight-elevenths/) check the outer and inner bounds needed here. The result uses the analytic filling argument in Sharp and the marked repair method in Five Sevenths, with its own estimates. It adds one exact ratio above $5/7$. It leaves open the ratios in between.
+At [eight elevenths](eight-elevenths.md), the exact three-eighths optimum anchors a comparison for the repaired graph. Both [enumerations](../intervals/eight-elevenths/) check the outer and inner bounds needed here. The result uses the analytic filling argument in Sharp and the marked repair method in Five Sevenths, with its own estimates. It adds one exact ratio above $5/7$. The following uniform theorem covers the ratios in between.
 
 ## A uniform comparison through three eighths
 
-For $7499/20000\le r/d\le7501/20000$ the [interval proof](around-three-eighths.md) gives disconnection at every quotient $q\ge2$ and identifies equality in terms of **any** maximizing choice for the smaller problem. The [polynomial checks](../intervals/around-three-eighths/) cover the whole interval. This leaves a gap to the proposed interval starting at $2/5$.
+For $7499/20000\le r/d\le7501/20000$ the [interval proof](around-three-eighths.md) gives disconnection at every quotient $q\ge2$ and identifies equality in terms of **any** maximizing choice for the smaller problem. The [polynomial checks](../intervals/around-three-eighths/) cover the whole interval.
+
+## Two linked intervals
+
+The [paired proof](paired-transfer.md) gives disconnection and recursive equality on both $[3/8,2/5]$ and $[5/7,8/11]$. In the upper interval, $1/x-1$ belongs to the lower interval, so two successive reductions preserve all maximizers. The [14 new comparisons](../intervals/paired-transfer/) and [fixed-side input](thirds-terminal.md) have complete numerical witnesses here. The comparison called `bridge` in this new proof concerns one deletion. It is independent of the missing historical collection B22.
 
 ## Papers in reading order
 
@@ -47,14 +51,17 @@ Each row identifies the source of a proposed step in the combined interval. Poss
 
 | Closed range for $x$ | Argument | Computational evidence here |
 |---|---|---|
+| $[7499/20000,3/8]$ | [Neighborhood of three eighths](around-three-eighths.md) | Both polynomial checks included |
+| $[3/8,2/5]$ | [Paired proof](paired-transfer.md) | All required numerical witnesses included |
 | $[2/5,3/7]$ | [Five sevenths, pp. 1–17](Wanless-Five-Sevenths.pdf) | Later witnesses and checks included |
 | $[3/7,197/400]$ | [Uniform, pp. 1–15 and 18](Wanless-Uniform.pdf) | Later witnesses and checks included |
 | $[197/400,67/100]$ | Bridge, B22, Theorem 1 | Original certificate suite unavailable |
 | $[67/100,9/13]$ | Path, P23, Theorem 1 | Original certificate suite unavailable |
 | $[9/13,7/10]$ | [Uniform, pp. 1–15](Wanless-Uniform.pdf) | Later witnesses and checks included |
 | $[7/10,5/7]$ | [Five sevenths, pp. 1–17](Wanless-Five-Sevenths.pdf) | Later witnesses and checks included |
+| $[5/7,8/11]$ | [Paired proof](paired-transfer.md) | All required numerical witnesses included |
 
-The intervals meet at their endpoints. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. The [one-third argument](Wanless-Third.pdf) gives a separate range starting at zero. The open intervals $(1/3,2/5)$ and $(5/7,1)$ remain without uniform coverage in this approach.
+The intervals meet at their endpoints. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. The [one-third argument](Wanless-Third.pdf) gives a separate range starting at zero. The open intervals $(1/3,7499/20000)$ and $(8/11,1)$ remain without uniform coverage in this approach.
 
 ## Two ways to test the interpretation
 
