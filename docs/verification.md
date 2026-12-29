@@ -4,6 +4,8 @@
 
 The [degree-six guide](../degree-six/README.md) covers the machine-checked result for all orders at degree six. Use `make six` for the full Lean audit. The [interval guide](intervals.md) identifies the later papers and their dependencies. For the corresponding [58 numerical records](../intervals/README.md), run `make intervals` with Python 3.11+ and g++ supporting C++17 and 128-bit integers. Use `make interval-law` for just the two tests at $3/8$. Run `make three-eighths` for the independent obstruction reconstruction, the new certificates and the two-thirds rank checks. Run `make eight-elevenths` for the additional seven certificates and scalar inequalities used at the next ratio. Run `make around-three-eighths` for the uniform comparison, two implementations of the polynomial checks and direct construction tests. Use `make paired-transfer` for both polynomial expansions of the [14 continuous comparisons](../intervals/paired-transfer/) and the exact constants in the [uniform proof](paired-transfer.md). Its fixed-side input is included in `make three-eighths`. All these checks also run under `make intervals`. The [common-neighbor theorem](component-deficit.md) has a separate standard-library command, `make component-deficit`. This enumerates small binary matrices and checks the construction, equality test and scalar constants. It also runs under `make replay` alongside the four historical transcripts and the independent model audit.
 
+The [eventual recurrence](connected-period.md) is tested by `make connected-period` on small matrices and larger explicit constructions. It also runs in `make replay`. In addition to the results proved in the note, the program tests an explicitly conjectural connected lower bound only on the indicated finite inputs.
+
 The remainder of this page concerns the one-third manuscript.
 
 The manuscript contains the general mathematical argument. This guide identifies the calculations a reader can reproduce and the steps that still need mathematical review.
@@ -24,7 +26,7 @@ python3 -m venv .venv
 .venv/bin/python -B verify.py --full
 ```
 
-The corresponding Make targets are `make check`, `make replay PYTHON=.venv/bin/python` and `make coverage`. The replay target also runs the independent equality audit and the component check described above. The [GitHub Actions workflow](../.github/workflows/verify.yml) has separate jobs for the one-third replay, degree-six formalization and interval records. It runs on pull requests to `main`, pushes to `main` and manual dispatch.
+The corresponding Make targets are `make check`, `make replay PYTHON=.venv/bin/python` and `make coverage`. The replay target also runs the independent equality audit and both component checks described above. The [GitHub Actions workflow](../.github/workflows/verify.yml) has separate jobs for the one-third replay, degree-six formalization and interval records. It runs on pull requests to `main`, pushes to `main` and manual dispatch.
 
 The runner checks file coverage and SHA-256 digests before and after a replay, and compares the regenerated text to the saved transcripts. In a Git checkout, coverage uses the paths in the Git index and reads their working-tree bytes. In an unpacked source archive, it checks the regular files outside `.git/`, `.venv/`, `build/` and Python caches, additionally skipping `degree-six/.lake/` and ignoring `.DS_Store`. The manifest omits itself. A changed file or transcript stops the run. Matching checksums establish agreement with the supplied manifest.
 

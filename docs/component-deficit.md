@@ -89,7 +89,7 @@ For $k=1$ there is also the universal upper bound $L_{n,d,1}\le q(d-1)^2$ by joi
 
 $$10^{-9}(q-k)d^2\ \le\ L_{n,d,k}\ \le\ (q-k+1)(d-1)^2.$$
 
-Indeed, if $q-k\le d^2/5$, use the last bound in the [paired proof](paired-transfer.md#6-the-outer-blocks-and-equality), which already gives the claimed lower bound in this range. Otherwise use the preceding universal estimate and $(1-1/d)^2\ge16/25$ since $d\ge5$. For the upper bound, the paired theorem gives a maximizer with $q$ components, so join exactly $q-k+1$ as above. The small absolute constant is sufficient for a uniform order bound. An exact cost for general nonzero remainders remains open.
+Indeed, if $q-k\le d^2/5$, use the last bound in the [paired proof](paired-transfer.md#6-the-outer-blocks-and-equality), which already gives the claimed lower bound in this range. Otherwise use the preceding universal estimate and $(1-1/d)^2\ge16/25$ since $d\ge5$. For the upper bound, the paired theorem gives a maximizer with $q$ components, so join exactly $q-k+1$ as above. The small absolute constant is sufficient for a uniform order bound. A [further argument](connected-period.md) gives the eventual exact increment of the cost at every remainder. An exact cost for general nonzero remainders remains open.
 
 ## Verification
 

@@ -9,6 +9,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Question | Where to start | Reproduction |
 |---|---|---|
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
+| Connected maximum and fixed component counts at large orders | [Recurrence and equality](docs/connected-period.md) · [Block tests](checks/connected_period.py) | `make connected-period` |
 | Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
 | All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
 | Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
@@ -97,6 +98,8 @@ The [verification guide](docs/verification.md) explains the four transcripts, th
 The [common-neighbor argument](docs/component-deficit.md) shows that every maximizing graph of degree $d\ge2$ has fewer than $9d^5/[80(d-1)^2]$ vertices per shore outside complete components. It forces a complete component at sufficiently large side, with an explicit threshold for every degree. It leaves smaller orders to be resolved.
 
 At $n=qd$ the cost of requiring exactly $k<q$ components is $(q-k+1)(d-1)^2$ four-cycles. The unique form up to relabeling is $k-1$ complete components and one cycle of $q-k+1$ complete blocks with one edge per block redirected to the next. This is a counting proof for review. The finite checks cover every $2\le d\le n\le9$ up to permutations.
+
+For fixed degree $d\ge3$ and $k$ components, the [recurrence proof](docs/connected-period.md) gives an exact increment $\binom{d}{2}^2-(d-1)^2$ in the maximum number of squares when the side increases by $d$, provided the larger side satisfies $n-kd\ge9d^5/[40(d-2)]$. The argument covers every remainder and describes all optimal extensions. For $k=1$ this is the connected problem. The initial values below the threshold still require separate analysis.
 
 ## Three eighths and two thirds
 

@@ -73,7 +73,7 @@ def check(rows, d):
     return len(parts),count,equal
 
 
-def exhaust(n, d):
+def exhaust(n, d, audit=None):
     # A lexicographically least sequence of row masks is sorted. Two columns
     # still equal on its prefix must receive a new 1 in the lower bit first.
     masks = [x for x in range(1<<n) if x.bit_count()==d]
@@ -86,6 +86,8 @@ def exhaust(n, d):
         left = n-len(rows)
         if not left:
             k,squares,equal = check(rows,d)
+            if audit is not None:
+                audit(rows,d,k,squares)
             stats[equal] += 1
             peaks[k] = max(peaks.get(k,-1),squares)
             return
