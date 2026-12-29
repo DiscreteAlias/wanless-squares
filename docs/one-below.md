@@ -1,6 +1,6 @@
 # One below a multiple of the degree
 
-[Exact integer checks](../checks/one_below.py) · [Analytic removal lemma](earlier/Wanless-Peeling.pdf#page=3) · [Component comparisons](remainder-budgets.md)
+[Exact integer checks](../checks/one_below.py) · [Analytic removal lemma](quarter-removal.md) · [Other shortfalls](near-multiples.md)
 
 **Theorem for review.** Let $n=(q+1)d-1$ with integers $d\ge2$ and $q\ge1$. Among simple $d$-regular bipartite graphs on $n$ vertices per shore,
 
@@ -8,7 +8,7 @@ $$\boxed{\max C_4=\frac{qd^4+(d-1)^4+(d-1)-nd(2d-1)}{4}.}$$
 
 Every maximizer consists of $q-1$ copies of $K_{d,d}$ and the following component on $2d-1$ vertices per shore. Split each shore into sizes $d,d-1$. Use a perfect matching in the first diagonal block, put all edges in both off-diagonal blocks, and leave the second diagonal block empty. In particular the optimizer is unique up to independent permutations of the shores and is disconnected for $q\ge2$.
 
-The aim is to force the **first** complete component for $q\ge2$. The end of the proof classifies the remaining component by complementation. This argument uses no interval sampling certificates.
+The aim is to force the **first** complete component for $q\ge2$. The end of the proof classifies the remaining component by complementation. The proof, including the accompanying removal lemma and finite integer calculation, is independent of the interval certificates and earlier component theorems.
 
 ## 1. Target and normalization
 
@@ -70,7 +70,13 @@ At fixed $z$ the mean of $a_k$ over all neighbors is at least its mean over the 
 
 ## 3. A common price for the later deletions
 
-For $d=3$ the [previous component bound](component-deficit.md#an-explicit-reduction-for-every-remainder) gives fewer than seven vertices per shore outside complete components, so already forces one when $q\ge2$. Take $d\ge4$. Define
+For $d=3$, suppose there is no complete component. Equal rows then form classes of size at most two. Different pairs of equal rows have disjoint neighborhoods, so there are at most $n/3$ pairs and at least $n/3$ singleton rows. Write $t_{ij}$ for the size of the intersection of two row neighborhoods. The ordinary deficit is
+
+$$nd^3-d^4T=\sum_{i,j}t_{ij}(3-t_{ij}).$$
+
+For a singleton row the off-diagonal overlaps sum to six and are at most two, contributing at least six. For a paired row omit its twin as well. The residual overlaps sum to three and are at most two, contributing at least four by concentrating into $2,1$. The deficit is therefore at least $14n/3>36$ for $n\ge8$, contradicting $d^4D_*=36$.
+
+Take $d\ge4$. Define
 
 $$Z=\frac{D_*}{2-\lambda},\qquad m=\lfloor d^2 Z\rfloor,\qquad z=m/d^2,\qquad \gamma=(2+4z)z.$$
 
@@ -122,6 +128,26 @@ Run `make one-below` from the repository root. The integer comparison uses 4,752
 
 ## 5. Equality and the remaining connected question
 
-Strip complete components until the remaining side is $2d-1$. At each step optimality is inherited by additivity. This also starts directly at $q=1$. By complementation the last problem has degree $d-1$ on side $2(d-1)+1$. For $d\ge4$ the [one-third theorem](Wanless-Third.pdf#page=1) gives one complete $(d-1)$-block and a $d$-block missing a matching. For $d=3$ a degree-two graph on five vertices per shore optimally splits into cycles on four and six vertices. For $d=2$ the complement is a matching. Complementing back gives exactly the component in the statement. It is connected because two components would require side at least $2d$.
+Strip complete components until the remaining side is $2d-1$. At each step optimality is inherited by additivity. This also starts directly at $q=1$. Put $k=d-1$. By complementation we need to maximize the ordinary fourth trace $\Phi$ at degree $k$ on side $2k+1$. A complete $k$-block and a $(k+1)$-block missing a matching give $2k^4+k$.
+
+Take a heaviest $k$-block in such an optimizer. If it has $e$ holes then by the same neighborhood bound
+
+$$2k^4+k\le (2k+1)k(k^2-e),\qquad (2k+1)e\le k^2-1.$$
+
+Hence $e\le(k-1)/2$ by integrality, forcing $e=0$ for $k\le2$. Suppose $k\ge3$ and $e>0$. The [removal lemma](quarter-removal.md) at degree $k$, with $t=h=e/k^2$, bounds the ordinary trace removed by $k^4+2e^2+4e^3/k^2$.
+
+In the residual matrix $A$ of side $k+1$ the column degrees are $k-p_j$ with $p_j\ge0$ and $\sum p_j=e$. The row overlaps $t_{ij}$ now satisfy
+
+$$\sum_{i,j}t_{ij}=\sum_j(k-p_j)^2\le(k+1)k^2-2ke+e^2.$$
+
+An off-diagonal overlap of $k$ requires two degree-$k$ rows both missing the same column. Column $j$ has just $1+p_j$ zeros. Thus there are at most $k+1+\sum_j p_j(1+p_j)\le k+1+e+e^2$ ordered overlaps equal to $k$, including the diagonal. Using $t_{ij}^2\le(k-1)t_{ij}+k\mathbf1_{t_{ij}=k}$ gives
+
+$$\Phi(A)\le k^4+k+e[(2k-1)e-2k^2+3k].$$
+
+Adding the removal bound, the excess over $2k^4+k$ is at most
+
+$$e[(2k+1)e+4e^2/k^2-2k^2+3k]<e(-k^2+3k)\le0,$$
+
+since $(2k+1)e\le k^2-1$ and $2e<k$. This contradicts optimality. Therefore $e=0$, forcing a complete component and leaving a block missing exactly a matching. Complementing back gives exactly the component in the statement. It is connected because two components would require side at least $2d$.
 
 For $q\ge2$ every connected graph therefore loses at least one square. The [cyclic joining construction](connected-period.md#4-a-sharper-question-for-small-orders) loses exactly $(q-1)(d-1)^2$ here. The stronger claim that every connected graph pays at least this much is still a separate question.

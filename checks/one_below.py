@@ -98,8 +98,45 @@ def construction():
     print("Endpoint constructions:", count)
 
 
+def residual():
+    count = 0
+    for k in range(3, 201):
+        for e in range(1, (k*k-1)//(2*k+1)+1):
+            overlap = (k-1)*((k+1)*k*k-2*k*e+e*e) + k*(k+1+e+e*e)
+            loss = k**4+2*e**2+Q(4*e**3, k*k)
+            delta = overlap + loss - (2*k**4+k)
+            verify(delta == e*((2*k+1)*e+Q(4*e*e, k*k)-2*k*k+3*k) < 0, (k, e))
+            count += 1
+    print("Complementary equality controls:", count)
+
+
+def shortfall():
+    count = 0
+    for d in range(12, 241):
+        for s in range(2, d//6+1):
+            u = Q(s, d)
+            v = 1-u
+            D = v-v**4
+            Z = D/(1+v)
+            price = (2+4*Z)*Z
+            verify(u <= Z <= Q(1, 4) and 2*u <= price <= Q(7, 2)*u, (s, d))
+            verify(price*v < Q(61, 20)*u and price < min(1-Z, v*v), (s, d))
+            A = Q(3*d, 5)-s
+            verify(s <= A and d*d*D/(5*s) <= A and A+s <= d, (s, d, A))
+            for e in (Q(s), A):
+                t = e/(d*d)
+                x = (e+1)/d + t
+                for W in (0, 2*t):
+                    gap = price*(W-t) - ((-4+2*x)*t + 2*x*W)
+                    verify((s+1)*gap > Q(61, 20)*u*u, (s, d, e, W))
+                    count += 1
+    print("Fixed-shortfall endpoint controls:", count)
+
+
 if __name__ == "__main__":
     finite()
     fractional()
     scalar()
     construction()
+    residual()
+    shortfall()
