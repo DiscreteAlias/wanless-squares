@@ -147,7 +147,7 @@ Any surviving path requires $S+Z(c,e,h,f)-P(f)\ge R$, by comparison with the con
 | Evaluations of $Z$ | 18,448,685 |
 | Largest retained $S+Z-P-R$ | $-24$ at $(d,Q)=(5,2)$ |
 
-A [second implementation](../checks/shortfall_replay.cpp) derives the heaviest-block bound by ceiling division, loops over the possible final missing entries, and enumerates all allowed line degree pairs and exterior degrees in the relaxed last-step calculation. It maximizes over the two extreme allocations of mass to the double corner. Indeed if that mass is $z$, the other corner weights total $e+h-2z$ at the single corners and $z-h$ at zero. Thus $\max(0,h)\le z\le(e+h)/2$ and the objective is affine in $z$. The two programs share the mathematical bounds. Their complete score tables must agree.
+A [second implementation](../checks/shortfall_replay.cpp) derives the heaviest-block bound by ceiling division, loops over the possible final missing entries, and enumerates all allowed line degree pairs and exterior degrees in the relaxed last-step calculation. It maximizes over the two extreme allocations of mass to the double corner. Indeed if that mass is $z$, the other corner weights total $e+h-2z$ at the single corners and $z-h$ at zero. Thus $\max(0,h)\le z\le(e+h)/2$ and the objective is affine in $z$. The two programs share the mathematical bounds. The build compares all 784 final rows, one maximum or early exclusion for each pair of parameters.
 
 This is an exhaustive comparison of necessary scalar conditions. Its negative maximum excludes every such path and proves $Q=1$. The value $-24$ describes the retained comparisons only. It gives no sharp gap to the best connected competitor.
 
@@ -158,11 +158,17 @@ Once $Q=1$, the graph outside complete components has side $d+m<2d$, so is conne
 For $d\ge8$ the inner remainder $2$ satisfies $2\le m/3$. The [one-third theorem](Wanless-Third.pdf#page=1) gives one complete $m$-block and, on side $m+2=d$, the complement of a degree-two optimum. The small cases give the same description.
 
 * At $d=3$ the inner graph is a matching. At $d=4$ it consists of three complete degree-two blocks.
-* At $d=5$ apply the [one-below theorem](one-below.md) to degree three at side eight, or complement its displayed optimizer.
+* At $d=5$ apply the [one-below theorem](one-below.md) to degree three at side eight. Its component on five vertices per shore is the complement of $K_{2,2}\sqcup C_6$.
 * At $d=6$ use $Q=1$ already proved above for degree four at side ten. Its remaining side six becomes degree two by complementation.
 * At $d=7$ the inner problem has degree five at side twelve. The proposed construction there has trace $2\cdot5^4-2^4+T(P)=1284$ and deficit $216$. Suppose a winner has no complete block. Applying the kernel bound of Section 2 and the one-hole repair gives $2\le e\le3$. The first estimate in Section 3 gives $-48,-21$ respectively, as verified in the program. The new side is seven, $c=e$, and the next hole count is at most three in either case since
   $$\left\lfloor\frac{216-48-50}{35-2}\right\rfloor=
   \left\lfloor\frac{216-21-75}{35-3}\right\rfloor=3.$$
   The terminal side two needs missing degree at least six. Thus $c=3$ and the second step must have $h=e_{\rm second}=3$. The signed removal estimate gives at most $\lfloor62\cdot9/25\rfloor=22$. Including the terminal trace gives at most $2\cdot5^4-21+22+16<1284$, a contradiction. The remaining side seven reduces to degree two by complementation.
 
-This proves both directions of the equality statement. Run `make shortfall-two` for the finite comparison. The general removal lemma, the quotient-six argument, the near-one theorem and the one-third theorem are mathematical inputs. This proof is separate from the earlier interval certificates and has not been formalized in Lean.
+This proves both directions of the equality statement.
+
+## 7. Reproduction
+
+[Direct graph controls](../checks/shortfall_graphs.py) construct 172 examples, checking the degrees, component counts, actual four-cycle counts and reverse decomposition. They also use [row and column symmetry reduction](../checks/component_deficit.py) to exhaust the four pairs $(d,q)=(3,1),(3,2),(4,1),(5,1)$. Every maximizer encountered passes the structural test. The 1,390 representatives can include several labelings of the same graph.
+
+Run `make shortfall-two` for the finite comparison. The general removal lemma, the quotient-six argument, the near-one theorem and the one-third theorem are mathematical inputs. This proof is separate from the earlier interval certificates and has not been formalized in Lean.

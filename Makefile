@@ -21,6 +21,7 @@ replay:
 	$(MAKE) shortfall-two
 
 shortfall-two: coverage
+	$(PYTHON) -I -B checks/shortfall_graphs.py
 	mkdir -p build
 	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/shortfall_two.cpp -o build/shortfall-two
 	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/shortfall_replay.cpp -o build/shortfall-replay
