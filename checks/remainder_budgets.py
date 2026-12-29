@@ -152,34 +152,39 @@ def fixed_tests():
 
 
 def near_constants():
-    # Window endpoints, costs and separation of two shortfalls.
-    for u, cost in [(Q(1, 20), Q(3, 25)), (Q(2, 25), Q(9, 50)),
-                    (Q(1, 4), Q(9, 50))]:
+    # Check the polynomial identity after clearing 2-u and cancelling u.
+    # Both sides have degree at most four.
+    for u in map(Q, range(5)):
+        z0 = 3-9*u
+        lhs = 3*(2-u)**2-(1-u)*(2*(2-u)*z0+4*u*z0**2)
+        assert lhs == 3*u*(3*u-2)*(36*u**2-34*u-1)
+    assert Q(21, 100) / Q(19, 10) < Q(1, 8)
+    for u in (Q(1, 10), Q(3, 10)):
         v = 1-u
-        assert min((2-u)/8, v-v**4-Q(5, 16)*v*u) > cost
-    assert Q(2, 25)*3/(2-Q(2, 25)) == Q(1, 8)
-    assert Q(3, 16) > Q(9, 50)
-    assert 2*Q(9, 50)+Q(3, 25) > Q(9, 20)
-    for u, bound in ((Q(1, 20), Q(37, 4)), (Q(2, 25), Q(10))):
-        assert 30-33*u <= 8*(2-u)**2
-        assert 9+4*u+u*u < bound
-    for t, aggregate, single in ((Q(5, 8), Q(134, 25), Q(10)),
-                                 (Q(3, 8), Q(28, 5), Q(37, 4))):
-        assert aggregate*(1+t)**2 > single*(1+t*t)
+        assert min((2-u)/8, v-v**4-Q(5, 16)*v*u) > Q(21, 100)
+    for A, r in ((Q(1, 5), Q(43, 100)), (Q(143, 1000), Q(3, 8)),
+                 (Q(13, 250), Q(31, 100))):
+        assert 9*(1+r*r)/(1+r)**2 < 6-4*A+A*A
 
-    # The two-sided row concentration bound and the final three-way test.
+    # Row concentration and trimming.
     assert 2*Q(3, 40) < Q(4, 25)
-    assert Q(5, 4)*Q(3, 40) < Q(1, 10)
-    assert Q(25, 18)*Q(3, 10)+Q(1, 10) < 1
+    assert Q(5, 4)*Q(3, 40)/Q(9, 10) < Q(11, 100)
+    assert Q(25, 18)*Q(9, 20)+Q(7, 20) < 1
     assert 2*Q(15, 16)*Q(7, 8) == Q(105, 64)
     assert Q(105, 64)/16 > Q(3, 40)
     assert Q(576, 105) < Q(28, 5)
-    assert Q(3, 2)*(1-2/Q(39, 10)) == Q(19, 26)
-    assert 13*Q(19, 26) > Q(37, 4)
-    assert Q(1, 20)*(1+Q(3, 8)+Q(3, 8)**2) < Q(1, 10)
-    assert 1-Q(1, 14)*(1+Q(8, 3)) == Q(31, 42)
-    for z in (Q(1, 2), Q(31, 42)):
-        assert z*z + (1-z-Q(1, 14))*(1-z) < Q(28, 5)/Q(37, 4)
+    assert Q(768, 105)*Q(3, 40) < Q(11, 20) < Q(561, 1000)
+
+    # A triple near zero, then the mixed case of four components.
+    r = Q(3, 8)
+    assert (r+r*r)/10 < Q(13, 250)
+    assert Q(3, 2)*(1-2/Q(385, 100)) > Q(72, 100)
+    x, y = Q(8, 31), Q(2, 25)
+    assert (1+x*x+y*y)/(1+x+y)**2 == Q(644469, 1075369) < Q(3, 5)
+    assert (6-4*Q(3, 20)+Q(3, 20)**2)/9 > Q(3, 5)
+    assert (Q(9, 20)-2*Q(21, 100))/Q(21, 10) == Q(1, 70)
+    assert Q(1, 3)+Q(1, 70) < Q(7, 20)
+    assert Q(3, 20)/9 * (1-2/Q(365, 100)) == Q(11, 1460) > r/(1+r)/70
     print("Shortfall and concentration constants passed")
 
 

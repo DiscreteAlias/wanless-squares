@@ -4,7 +4,7 @@
 
 Consider any simple $d$-regular bipartite graph maximizing four-cycles. Sizes here always count vertices **per shore**. Discard complete $K_{d,d}$ components and let $b$ be the remaining size. Call a remaining component **small** if its size is below $2d$ and **large** otherwise.
 
-**Results for review.** There are [at most five noncomplete components](#4-a-bound-independent-of-degree-on-how-many-components-remain) in total. The small components together have size strictly below $3d$. There are at most two. For any nonempty collection of large components, write the individual sizes as $(k_i-u_i)d$ with integer $k_i$ and $0<u_i<1$. Then
+**Results for review.** There are [at most four noncomplete components](#4-a-bound-independent-of-degree-on-how-many-components-remain) in total. The small components together have size strictly below $3d$. There are at most two. For any nonempty collection of large components, write the individual sizes as $(k_i-u_i)d$ with integer $k_i$ and $0<u_i<1$. Then
 
 $$\sum_i u_i<2/3.$$
 
@@ -56,7 +56,7 @@ If three small components existed with offsets $a\le t\le c$, we would have $1/6
 
 For any union with side $q+x$ and $0<x<1$, the squared singular values are at most one and sum to $q+x$. Hence $D\ge x(1-x)$, by concentrating this sum.
 
-Consider disjoint unions of noncomplete components with respective remainders $x,y>1/3$. We claim $x+y>4/3$. If $s=x+y\le1$, their combined deficit is at least
+Consider two disjoint unions of noncomplete components from the same optimizer with respective remainders $x,y>1/3$. We claim $x+y>4/3$. If $s=x+y\le1$, their combined deficit is at least
 
 $$x(1-x)+y(1-y)\ge 2/9+(s-1/3)(4/3-s).$$
 
@@ -66,9 +66,9 @@ Every large component has remainder above $1/3$ by the same theorem. Successivel
 
 ## 4. A bound independent of degree on how many components remain
 
-**Theorem for review.** Every optimizer has **at most five** components other than complete components. This bounds the number of components, not their sizes. A single connected optimizer of sufficiently large side could still violate $b<3d$.
+**Theorem for review.** Every optimizer has **at most four** components other than complete components. This bounds the number of components, not their sizes. A single connected optimizer of sufficiently large side could still violate $b<3d$.
 
-Call a noncomplete component with remainder $x>1/3$ a member of the first group. For such a component its side is $k-u$ in normalized units, $k\ge2$ integral and $0<u=1-x<2/3$. By Section 3 the shortfalls $u$ add for every subcollection. We show there are at most two with $u\le1/20$ and at most two with $u>1/20$.
+Call a noncomplete component with remainder $x>1/3$ a member of the first group. For such a component its side is $k-u$ in normalized units, $k\ge2$ integral and $0<u=1-x<2/3$. By Section 3 the shortfalls $u$ add for every subcollection. We show that there are at most three members of this group.
 
 All other noncomplete components are small by the one-third theorem. If there is a large component, at most one of these others is possible. Indeed let its remainder be $x>1/3$, and suppose a small component has offset $t\le1/3$. If $u=1-x\le t$, round the large component up to complete units and shrink the small side to $1+t-u$. This gains at least $u+xu$ on the large component by the spectral bound. It costs less than $4t^2u$ by (1), impossible. Thus $x+t<1$. Now two such small offsets $s,t$ would have $s+t>1/3$ by Section 2, so Section 3 would imply $x+s+t>4/3$, impossible. Without a large component Section 2 suffices by itself.
 
@@ -92,29 +92,28 @@ On the final side $v$ one has $e\ge v-v^2=vu$ and $T\le v^2(v-e)$ by the neighbo
 
 Two consequences will be useful.
 
-* If $0<u\le.08$, then $Z\le3u/(2-u)\le1/8$. Substituting this upper bound in $g$ gives $vg(Z)/u\le3+(30u-33u^2)/(2-u)^2\le3+8u$. Thus $D\ge3u-(9+4u+u^2)u^2$. In particular,
-  $$D\ge 3u-10u^2\quad (u\le.08),\qquad D\ge 3u-\tfrac{37}{4}u^2\quad (u\le.05). \tag{3}$$
-* For $.05\le u\le.25$ we have $D\ge\min\{(2-u)/8,v-v^4-(5/16)vu\}$, by using (2) whenever $Z\le1/8$. The second expression is concave on this range. Checking the endpoints, including $.08$ for the narrower range, gives $D>.12$ for $u\ge.05$ and $D>.18$ for $u\ge.08$ through $.25$. For $.25\le u<2/3$ the spectral bound $D\ge u(1-u)$ gives both statements.
+* For $0<u\le.10$, we claim $D\ge3u-9u^2$. Otherwise $Z<z=(3u-9u^2)/(2-u)\le1/8$ by monotonicity, and $v^2>5/16$. We have $vg(z)/u\le3$, since
+  $$(2-u)^2(3-vg(z)/u)=3u(3u-2)(36u^2-34u-1)\ge0.$$
+  Thus (2) gives $D\ge v-v^4-3u^2\ge 3u-9u^2$, a contradiction.
+* For $.10\le u\le.30$ we have $D\ge\min\{(2-u)/8,v-v^4-(5/16)vu\}$, by using (2) whenever $Z\le1/8$. Here $v^2\ge.49>5/16$. The second expression is concave on this range. Both terms exceed $.21$ at both endpoints. For $.30\le u<2/3$, use $D\ge u(1-u)\ge.21$.
 
-For two coexisting shortfalls $a\ge b$ in $(.05,.08]$, applying (3) to each and the construction to their sum would force
+In particular,
 
-$$10(a^2+b^2)\ge5.36(a+b)^2.$$
+$$D\ge 3u-9u^2\quad(0<u\le.10),\qquad D\ge.21\quad(.10\le u<2/3). \tag{3}$$
 
-This fails since $b/a\ge5/8$ and $(1+t^2)/(1+t)^2$ decreases up to one. Thus at most one lies in this interval. Three members with $u>.05$ would now cost more than $.12+2(.18)>.45$. This proves the asserted count away from zero.
+For two coexisting shortfalls $p\ge q$ with $p\le.10$, apply (3) separately and the construction to their sum $A=p+q$. With $r=q/p$ this requires
 
-For two coexisting shortfalls $a\ge b$ with $a\le.05$, the analogous comparison gives
+$$9\frac{1+r^2}{(1+r)^2}\ge 6-4A+A^2. \tag{4}$$
 
-$$\tfrac{37}{4}(a^2+b^2)\ge5.6(a+b)^2,\qquad b<3a/8. \tag{4}$$
-
-The last implication follows by substituting $3/8$ into the same decreasing function. To preclude three very different shortfalls we need an estimate in the other direction.
+Both sides decrease in their respective variables on this domain. Using $A\le.20$ first forces $r<.43$. Then $A<.143$ forces $r<3/8$. When $A\le.052$ we even get $r<.31$. Each implication follows by substituting the proposed upper bounds for $A$ and $r$. We need an estimate in the other direction to exclude three very different shortfalls.
 
 ### 4.2. A row or column with substantial deficit
 
-Consider any optimizer on side $N=k-u$ for integer $k\ge2$ and $0<u\le.10$. For rows let $p_{ij}$ be the mass of their common neighbors. Define the row deficit $D_i=\int_j p_{ij}(1-p_{ij})$ and use the transposed definition for column deficits. Vertex masses, including all integrals, are $1/d$. Thus $\int D_i=D$, since $\int_j p_{ij}=1$ and the integral of $p_{ij}^2$ over both indices is the normalized trace.
+Consider any optimizer on side $N=k-u$ for integer $k\ge2$ and $0<u\le.35$. For rows let $p_{ij}$ be the mass of their common neighbors. Define the row deficit $D_i=\int_j p_{ij}(1-p_{ij})$ and use the transposed definition for column deficits. Vertex masses, including all integrals, are $1/d$. Thus $\int D_i=D$, since $\int_j p_{ij}=1$ and the integral of $p_{ij}^2$ over both indices is the normalized trace.
 
 We claim that the maximum $\delta$ over **both** shores satisfies
 
-$$\delta>3u/4. \tag{5}$$
+$$\delta>\tfrac34\min(u,.10). \tag{5}$$
 
 Suppose otherwise, so $\delta\le.075$. For two rows $i,j$ we have
 
@@ -126,7 +125,7 @@ Every overlap is below $1/5$ or above $4/5$, since $2\delta<4/25$. The high rela
 
 $$|r-1|\le\int_j \min(p_{ij},1-p_{ij})\le5D_i/4.$$
 
-Thus $.9<r<1.1$, and summing by row mass gives $\sum |r-1|\le25D/18$. As $D\le3u$ and $N=k-u$, the number of classes differs from $k$ by less than one. There are exactly $k$, on either shore.
+Thus $.9<r<1.1$, and summing by row mass gives $\sum |r-1|\le25D/18$. As $D<.45$ and $N=k-u$, the number of classes differs from $k$ by at most $25D/18+u<.625+.35<1$. There are exactly $k$, on either shore.
 
 For a column write $l_R$ for its mass of neighbors in row class $R$. Its deficit, written as the integral of $1-p_{ij}$ over its pairs of neighbors, is at least $(4/5)(1-\sum_R l_R^2)$. Since $\sum_R l_R=1$, the largest $l_R$ exceeds $.9$. Assign the column there. The assignment uses every row class. Indeed for any row $i$ the integral of $p_{ij}$ over other classes is at most $5D_i/4$, whereas each column neighbor assigned elsewhere contributes more than $.9$ per unit. The same assignment test applies in reverse. Two columns assigned together overlap in mass at least $2(.9)-1.1=.7$, and two assigned differently overlap in mass at most $.2$. The groups of assigned columns are therefore exactly the column classes. Each row sends less than $(5/4)\delta/.9<.11$ outside its matched column class, so that class must also be its reverse assignment.
 
@@ -152,13 +151,13 @@ D&\ge(1-B)(H-w)+(2-3B)Q-.22H\\
 \end{aligned}
 $$
 
-But $12B\le(768/105)\delta\le(576/105)u<5.6u$, contradicting the construction $D\le3u-5.6u^2$. This proves (5).
+If $u\le.10$, then $12B\le(768/105)\delta\le(576/105)u<5.6u$, contradicting the construction $D\le3u-5.6u^2$. If $.10\le u\le.35$, then $12B\le(768/105)(.075)<.55$ while $u(6-4u+u^2)\ge.561$ by monotonicity. Again this contradicts $D\le v-v^4$. This proves (5).
 
-### 4.3. Trimming at fixed degree and excluding a third shortfall
+### 4.3. Trimming at fixed degree
 
-Let $k\ge5$, $N=k-u$, $0<u\le.10$. We can decrease this order by one vertex per shore, keeping degree $d$, for a loss in normalized trace of at most
+Let $k\ge5$, $N=k-u$, $0<u\le.35$. We can decrease this order by one vertex per shore, keeping degree $d$, for a loss in normalized trace of at most
 
-$$\frac1d(4-\tfrac{19}{26}u). \tag{6}$$
+$$\frac1d\left[4-\frac32\min(u,.10)\left(1-\frac2{4-u}\right)\right]. \tag{6}$$
 
 Take an optimizer and orient a line attaining (5) as row $i$. Delete it and a uniformly random **nonneighbor** column $j$. In ordinary counts a row with deficit $D_i$ lies in $[d(d-1)^2-d^3 D_i]/2$ squares, by summing its edge incidences. Hence the total immediate loss is at most $d(d-1)^2-d^3\delta/2$.
 
@@ -168,17 +167,27 @@ The sum of $P_{ij}$ over nonneighbors of $i$ is $d^3\delta$, by the row version 
 
 $$d(2d-1)^2-2d^3\delta\left(1-\frac2{N-1}\right).$$
 
-Here the cost of each repair was relaxed to $d^2$ squares. Since $N\ge4.9$, (5) and division by $d^4$ prove (6).
+Here the cost of each repair was relaxed to $d^2$ squares, and $4d(d-1)^2+d(2d-1)\le d(2d-1)^2$. Since $N\ge5-u$, (5) and division by $d^4$ prove (6).
 
-Suppose three shortfalls $a\ge b'\ge c$ are all at most $.05$. Write $X=a+b'$ and $S=X+c$. By (4), $b'<3a/8$ and $c<3b'/8$, so $S<.10$. The first two together have side $K-X$ with $K\ge5$, since by Section 2 they cannot both be small. Trim that union by $cd$ steps, using the optimum at each order. The successive shortfalls lie between $X$ and $S$, so (6) costs at most $c(4-19X/26)$ in total. Rounding the third component up to complete units gains $c+D_c\ge4c-(37/4)c^2$ by (3). Optimality requires
+### 4.4. At most three remainders above one third
 
-$$\frac{37}{4}c\ge\frac{19}{26}X,\qquad c>S/14.$$
+Suppose three shortfalls $a\ge b'\ge c$ are all at most $.10$. Write $X=a+b'$ and $S=X+c$. By (4), $b'<3a/8$ and $c<3b'/8$, so $b'+c<.052$ and $S<.15$. In turn $c<.31b'$ by (4). The first two together have side $K-X$ with $K\ge5$, since by Section 2 they cannot both be small.
 
-It follows that $a/S<31/42$ since $b'+c>11c/3$, and $a/S>1/2$ by (4). Put $z=a/S$. Then
+Trim that union by $cd$ steps, using the optimum at each order. The successive shortfalls $u$ lie between $X$ and $S$. Thus $\min(u,.10)\ge a$, and the coefficient subtracted from four in (6) exceeds $\tfrac32(1-2/3.85)a>.72a$. Rounding the third component up to complete units gains $c+D_c\ge4c-9c^2$ by (3). Optimality requires $9c>.72a$. Hence $y=c/a>.08$ and $x=b'/a>8/31$.
 
-$$\frac{a^2+(b')^2+c^2}{S^2}\le z^2+(1-z-1/14)(1-z)<\frac{5.6}{37/4}.$$
+The function $(1+x^2+y^2)/(1+x+y)^2$ decreases in each variable on $[0,3/8]^2$, by differentiation. Substituting the last two lower bounds gives
 
-Check the endpoints $1/2,31/42$ by convexity. This contradicts (3) applied separately and the construction on the union. There are at most two such components. Together with Section 4.1 and the small-component argument, this proves the bound of five.
+$$\frac{a^2+(b')^2+c^2}{S^2}<\frac{644469}{1075369}<.60.$$
+
+But applying (3) separately and the construction to the union requires this ratio to be at least $(6-4S+S^2)/9>.60$. Hence at most two shortfalls are at most $.10$.
+
+At most two exceed $.10$ because $3(.21)>.45$. If four members of the first group coexist, take the smaller $a$ of the two shortfalls above $.10$ and the two remaining shortfalls $b'\ge c$ at most $.10$. Then $a<1/3$ by Section 3. The two remaining deficits sum to less than $.45-2(.21)=.03$. Since $3t-9t^2\ge2.1t$ for $t\le.10$, we get $b'+c<1/70$ and $c<3/770$ by $c<3b'/8$.
+
+Trim the union with shortfalls $a,b'$ by $cd$ steps as before. Again $K\ge5$, and now $.10<u<1/3+1/70<.35$ throughout. Comparing (6) with rounding the last component up gives
+
+$$c\ge\frac{.15}{9}(1-2/3.65)=\frac{11}{1460}>\frac3{770},$$
+
+a contradiction. Thus there are at most three members of the first group. Together with the small-component argument this proves the bound of four.
 
 ## 5. Reproduction and scope
 
