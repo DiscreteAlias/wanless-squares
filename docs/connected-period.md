@@ -89,6 +89,8 @@ Let $E(n,d)$ be the ordinary four-cycle count of the Euclidean construction. Its
 
 $$E(n,d)-S_1(n,d)\ge(q-1)(d-1)^2\ ?$$
 
+The [one-below result](one-below.md) establishes the unrestricted maximum at $r=d-1$. The proposed connected inequality is stronger.
+
 The coefficient would be sharp. For $r=d-1$, the last component of the construction has side $2d-1$. With groups of sizes $d,d-1$ it consists of the matching on the first diagonal block, the two full off-diagonal blocks and an empty second diagonal block. Each matching edge lies in zero squares. Join this component and the $q-1$ complete components cyclically, using such a matching edge and one edge from each complete component. No new square crosses a complete block with one corner removed. The resulting connected example has exactly the proposed loss.
 
 For $d\ge3$ it suffices to test this question at $2d\le n<H_d$. A counterexample at $n\ge H_d$ has a connected winner with an adjacent pair by section 3. It cannot be reciprocal since $n>2d$. Deleting a block decreases the square count of that particular graph by $P_d$ and the Euclidean score by $\binom{d}{2}^2$, leaving a counterexample one step smaller. This is a finite reduction **per degree**. It does not settle the universal inequality.

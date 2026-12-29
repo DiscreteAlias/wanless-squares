@@ -9,6 +9,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Question | Where to start | Reproduction |
 |---|---|---|
 | How much of a maximizer can lie outside complete components? | [Quadratic bound at every remainder](docs/uniform-components.md) · [Local edits](checks/uniform_components.py) | `make uniform-components` |
+| All orders one below a multiple of $d$ | [Exact maximum and all equality cases](docs/one-below.md) · [Removal lemma](docs/quarter-removal.md) | `make one-below` |
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
 | Connected maximum and fixed component counts at large orders | [Recurrence and equality](docs/connected-period.md) · [Block tests](checks/connected_period.py) | `make connected-period` |
@@ -61,7 +62,7 @@ Take $d=3$ and $n=7$. The proposed maximizer has a full three-by-three block and
 
 The [standalone enumeration](checks/seven.py) finds the maximum without assuming the theorem. It fixes the first row by symmetry, visits 3,152 multisets of the other six rows, then restores the multiplicities. The [full distribution](logs/seven.txt) accounts for **68,938,800 labelled matrices**. All 29,400 maximizers have a complete component.
 
-## A bound for every remainder
+## A packing bound at every remainder
 
 For $q\ge3$, a maximizer has $q-2$ disjoint $d$ by $d$ blocks with **fewer than $0.452d^2$ missing entries in total**. The bound also applies to a matrix with at least the square count of the recursive construction on page 2. Page 16 gives a separate partition with few crossing edges. The two partitions can differ.
 
@@ -94,6 +95,14 @@ python3 -m venv .venv
 ```
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
+
+## One below a multiple
+
+For every $d\ge2$ at $n=(q+1)d-1$, $q\ge1$, the [endpoint argument](docs/one-below.md) gives
+
+$$\max C_4=\frac{qd^4+(d-1)^4+(d-1)-nd(2d-1)}4.$$
+
+An optimizer consists of $q-1$ complete components and a unique remaining component of side $2d-1$, up to relabeling. The extra argument for this family uses [removal with up to one quarter missing](docs/quarter-removal.md) and a finite integer comparison.
 
 ## A bound for every remainder
 

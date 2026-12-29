@@ -29,6 +29,10 @@ The [two-block proof](uniform-components.md) lowers the general order bound to $
 
 The [eventual recurrence](connected-period.md) is also independent of the interval arguments. It describes the best connected score, or the best score at any prescribed number of components, relative to the score one step smaller. It includes an [open question about connected loss](connected-period.md#4-a-sharper-question-for-small-orders).
 
+## A family approaching one
+
+The [one-below proof](one-below.md) gives the maximum and all equality cases at $r=d-1$ in every degree. It uses a [stronger removal lemma](quarter-removal.md) and an integer calculation separate from the interval records. This result concerns an integer difference of one. It does not cover all multiples of each of these ordered pairs of parameters.
+
 ## Three exact ratios with fresh certificates
 
 At [three eighths](three-eighths.md), a conditional column inequality gives a way around the obstruction on p. 24 of Five Sevenths. A new [sharp terminal comparison](thirds-terminal.md) recovers the [two-thirds](earlier/Wanless-Peeling.pdf) classification. These proofs use the analytic removal and grouping arguments, with all required numerical witnesses [here](../intervals/three-eighths/). The original historical PDFs remain unchanged. The new two-thirds computation covers that exact ratio, leaving the neighboring interval dependencies below in place.
