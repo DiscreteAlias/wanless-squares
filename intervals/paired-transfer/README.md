@@ -1,6 +1,6 @@
 # Continuous comparisons for two linked intervals
 
-Run `make paired-transfer` from the root with Python 3.11 or newer. The standard library suffices. The two checks [by columns](columns.py) and [by rows](rows.py) must each end with
+Run `make paired-transfer` from the root with Python 3.11 or newer. The standard library suffices. The [uniform transfer proof](../../docs/paired-transfer.md) also uses the fixed-side bound checked in `make three-eighths`. The [rational checks](scalars.py) test the analytic constants and final corner margins. The two checks [by columns](columns.py) and [by rows](rows.py) must each end with
 
 ```text
 PASS 14 comparisons 41 pieces 1288872 coefficients

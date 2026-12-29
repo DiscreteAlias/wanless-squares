@@ -64,6 +64,7 @@ around-three-eighths: coverage
 paired-transfer: coverage
 	$(PYTHON) -I -B intervals/paired-transfer/columns.py
 	$(PYTHON) -I -B intervals/paired-transfer/rows.py
+	$(PYTHON) -I -B intervals/paired-transfer/scalars.py
 
 interval-law: coverage
 	$(PYTHON) -I -B intervals/replay.py --law
