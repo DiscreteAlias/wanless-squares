@@ -25,6 +25,8 @@ The equality statement matters. Finding a construction with that score does not 
 
 The [common-neighbor proof](component-deficit.md) bounds the entire part outside complete components at every remainder. It forces at least one complete component when $n\ge9d^5/[80(d-1)^2]$ for $d\ge2$. On its own this does not force $q-1$ complete components. It also gives the exact cost of prescribing the number of components at divisible side. The counting argument is independent of the interval estimates. Its last corollary combines with the paired proof to bound the cost throughout both intervals.
 
+The [eventual recurrence](connected-period.md) is also independent of the interval arguments. It describes the best connected score, or the best score at any prescribed number of components, relative to the score one step smaller. It includes an [open question about connected loss](connected-period.md#4-a-sharper-question-for-small-orders).
+
 ## Three exact ratios with fresh certificates
 
 At [three eighths](three-eighths.md), a conditional column inequality gives a way around the obstruction on p. 24 of Five Sevenths. A new [sharp terminal comparison](thirds-terminal.md) recovers the [two-thirds](earlier/Wanless-Peeling.pdf) classification. These proofs use the analytic removal and grouping arguments, with all required numerical witnesses [here](../intervals/three-eighths/). The original historical PDFs remain unchanged. The new two-thirds computation covers that exact ratio, leaving the neighboring interval dependencies below in place.

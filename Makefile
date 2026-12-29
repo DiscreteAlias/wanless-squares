@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small
 
 check:
 	$(PYTHON) -B verify.py
@@ -12,6 +12,15 @@ replay:
 	$(PYTHON) -B verify.py --full
 	$(PYTHON) -I -B intervals/three-eighths/model_audit.py
 	$(MAKE) component-deficit
+	$(MAKE) connected-period
+
+connected-period: coverage
+	$(PYTHON) -I -B checks/connected_period.py
+
+connected-small: coverage
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/connected_small.cpp -o build/connected-small
+	build/connected-small
 
 component-deficit: coverage
 	$(PYTHON) -I -B checks/component_deficit.py
@@ -42,6 +51,7 @@ intervals: coverage
 	$(MAKE) eight-elevenths
 	$(MAKE) around-three-eighths
 	$(MAKE) paired-transfer
+	$(MAKE) connected-small
 	$(PYTHON) -B verify.py --coverage
 
 three-eighths: coverage
