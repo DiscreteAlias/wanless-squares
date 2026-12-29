@@ -37,7 +37,7 @@ For $99/100\le r/d<1$ the [rectangular partition proof](near-one.md) establishes
 
 The [one-below proof](one-below.md) gives the maximum and all equality cases at $r=d-1$ in every degree. It uses a [stronger removal lemma](quarter-removal.md) and an integer calculation separate from the interval records. This result concerns an integer difference of one. It does not cover all multiples of each of these ordered pairs of parameters. A [separate bound](near-multiples.md) gives $b\le(4s-1)d-s$ when $s=d-r$ is positive and $r>0$.
 
-For $s=2$, the [two-deletion comparison](two-below.md) gives $b\le6d-2$, reducing the remaining quotients to two through five.
+For $s=2$, the [two-deletion comparison](two-below.md) excludes quotient six. The [shortfall-two theorem](shortfall-two.md) gives $b=2d-2$ and the unique optimizer at every degree $d\ge3$. This uses the near-one argument, two implementations of the finite comparison, and the one-third theorem. It is independent of the missing historical interval certificates.
 
 ## Three exact ratios with fresh certificates
 
