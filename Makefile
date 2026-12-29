@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below
 
 check:
 	$(PYTHON) -B verify.py
@@ -15,6 +15,10 @@ replay:
 	$(MAKE) connected-period
 	$(MAKE) uniform-components
 	$(MAKE) remainder-budgets
+	$(MAKE) one-below
+
+one-below: coverage
+	$(PYTHON) -I -B checks/one_below.py
 
 remainder-budgets: coverage
 	$(PYTHON) -I -B checks/remainder_budgets.py
