@@ -8,7 +8,7 @@ $$\boxed{b<\frac{97}{100}d^2.} \tag{1}$$
 
 The previous estimate was of order $d^3$. The proof here needs no interval certificates. For instance, at degree 20 it suffices to consider sides below 388 after removing complete components, compared with the previous threshold above 997. One can use the smaller of the two bounds and round down in the required residue class.
 
-The desired reduction to quotient two would require $b<3d$. The full complete-component assertion is equivalent to $b<2d$. Deleting complete components of an optimizer leaves an optimizer at its new order, by additivity. Thus whenever a complete component is guaranteed at all orders above a given threshold, strip repeatedly until below that threshold.
+The desired reduction to quotient two would require $b<3d$. The full complete-component assertion is equivalent to $b<2d$. Deleting complete components of an optimizer leaves an optimizer at its new order, by additivity. Thus whenever a complete component is guaranteed at all orders at or above a given threshold, strip repeatedly until below that threshold.
 
 ## 1. Pooling two blocks
 
@@ -79,11 +79,11 @@ Together these give $3d^2e-3e^2-d(2P+2Q+G+L)\ge 3e[d^2-d-(d+1)e]$. For each outg
 
 ## 4. Finishing the estimate
 
-By row disjointness, (2) and (3) give
+For $d\ge7$, row disjointness, (2) and (3) give
 
 $$\frac9{20}d^4>D\ge \frac{d(d+1)}2(b-md)+2(d-1)^2m(m-1).$$
 
-For $d\ge7$ put $u=1/d$. Completing the square in $m$ gives
+Put $u=1/d$. Completing the square in $m$ gives
 
 $$
 \frac{b}{d^2}<
