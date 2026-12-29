@@ -8,7 +8,9 @@ Run `make uniform-components` for the [quadratic bound](uniform-components.md). 
 
 Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.
 
-Run `make variable-shortfall` for the [variable-shortfall proof](twenty-eight.md). It checks two partition polynomials, the local constants, eight successive bounds and the final strict comparison with rational arithmetic. It also checks the choice of new group sizes on 8,674 small instances. The walk estimates and the general partition and repair arguments require mathematical review. The target runs in `make replay`.
+Run `make variable-shortfall` to reproduce two arguments. For the [21/22 theorem](twenty-two.md), the checks cover the fractional selection constants, ten successive improvements, the strict final comparison and 8,674 grid examples. The [direct counts](../checks/rectangle_controls.py) test 292 crossing patterns and 375 local configurations, including 27 with a strict correction when both offsets are negative.
+
+The target also checks the [27/28 proof](twenty-eight.md). It checks two partition polynomials, the local constants, eight successive bounds and the final strict comparison with rational arithmetic. It also checks the choice of new group sizes on 8,674 small instances. The walk estimates and the general partition and repair arguments require mathematical review. The target runs in `make replay`.
 
 Run `make outer` for the [near-one proof](near-one.md). Expect the constants to pass, 4,608 regularizations with 1,536 indirect moves, and 84 walk profiles. Four profiles at degree 300 test the interval and the trace of the two-group competitor. The others test counting formulas on small examples outside the interval. They cannot verify the argument for all matrices. The proof uses analytic inequalities on the full range.
 

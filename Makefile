@@ -23,6 +23,8 @@ replay:
 
 variable-shortfall: coverage
 	$(PYTHON) -I -B checks/twenty_eight.py
+	$(PYTHON) -I -B checks/twenty_two.py
+	$(PYTHON) -I -B checks/rectangle_controls.py
 
 shortfall-two: coverage
 	$(PYTHON) -I -B checks/shortfall_graphs.py
