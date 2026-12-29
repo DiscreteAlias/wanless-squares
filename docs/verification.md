@@ -8,7 +8,7 @@ Run `make uniform-components` for the [quadratic bound](uniform-components.md). 
 
 Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.
 
-Run `make outer` for the [near-one proof](near-one.md). Expect the constants to pass, 4,608 regularizations with 1,536 indirect moves, and 80 walk profiles. The profiles test the counting formulas on small examples outside the narrow theorem interval. They cannot verify the argument for all matrices. The proof uses analytic inequalities on the full range.
+Run `make outer` for the [near-one proof](near-one.md). Expect the constants to pass, 4,608 regularizations with 1,536 indirect moves, and 84 walk profiles. Four profiles at degree 300 test the interval and the trace of the two-group competitor. The others test counting formulas on small examples outside the interval. They cannot verify the argument for all matrices. The proof uses analytic inequalities on the full range.
 
 Run `make two-below` for the [two-below reduction](two-below.md). Expect the rational comparisons to pass and the graph checks to report 38 direct and 152 indirect one-hole repairs. The continuous proof applies at all degrees.
 

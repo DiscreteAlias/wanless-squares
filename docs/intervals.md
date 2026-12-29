@@ -31,7 +31,7 @@ The [eventual recurrence](connected-period.md) is also independent of the interv
 
 ## An interval adjacent to one
 
-For $499/500\le r/d<1$ the [rectangular partition proof](near-one.md) establishes the proposed disconnection and reduction for all $q\ge2$. Its initial estimate uses the walk count on pp. 8–9 of the one-third paper. The comparison uses the actual mass of holes and the offsets of groups outside two main rectangles. No earlier numerical certificate is needed. This also gives $b=2d-s$ for each integer shortfall $s=d-r$ once $d\ge500s$.
+For $99/100\le r/d<1$ the [rectangular partition proof](near-one.md) establishes the proposed disconnection and reduction for all $q\ge2$. Its initial estimate uses the walk count on pp. 8–9 of the one-third paper. The comparison uses the actual mass of holes and the offsets of groups outside two main rectangles. No earlier numerical certificate is needed. This also gives $b=2d-s$ for each integer shortfall $s=d-r$ once $d\ge100s$.
 
 ## A family approaching one
 

@@ -13,17 +13,48 @@ def check(test, data):
 
 
 def constants():
-    u = Q(1, 500)
-    alpha, H = Q('1.1')*u, 18*u*u
-    check(1-Q('.10')/Q('.72')-30*u > Q('.8'), "row mass")
-    check(30+3/(Q('.72')*(1-30*u)) < 35, "partition")
-    check(4/(2-Q('8.4')*35*u) < Q('2.84'), "first pass")
-    check(4/(2-Q('8.4')*Q('2.84')*u) < Q('2.06'), "second pass")
-    a, b = Q('2.1')*u, Q('1.1')*u
-    loss = 4*(1-a)**2-2*(1+a)*(1+4*a)-4*a-4*(1+a)*a-(9+8*a)*b
-    check(loss > Q('1.8'), loss)
-    check(324*alpha*alpha < Q('.90')*u, "tail gain")
-    check(42*u+1008*alpha*alpha+40*alpha+20*H < Q('1.8'), "hole gain")
+    u = Q(1, 100)
+    D, B = 3*u, 30*u
+    check(1-Q('.10')/Q('.72')-B > Q('.56'), "row mass")
+    check(u+B+(D/Q('.72')+B)/Q('.56') < 1, "number of groups")
+    good = D/(Q('.72')*(1-B))
+    check(good < Q('.06') and (D+good)/(1-B) < Q('.128'), "partition")
+    tau = Q('.128')
+    check(Q('6.1')+Q('1.1')**3*tau+Q('2.2') <= Q('8.5'), tau)
+    for bound in map(Q, ('4.40', '2.47', '2.24', '2.22')):
+        check(4/(2-Q('8.5')*tau) <= bound, bound)
+        tau = bound*u
+    check(tau/(1-tau) <= Q('2.28')*u, "offsets")
+    check(tau-u+2*(Q('2.28')*u)**2 <= Q('1.33')*u, "holes")
+    for a in (Q('1.4'), Q('2.28')):
+        check(a/Q('1.023') > 1+Q('.0084')*(24*a*a-Q('5.96')), a)
+
+    def ell(a, b):
+        A, H = a*u, b*u
+        return 2-26*A-8*A*A-(9+8*A)*H
+    check(ell(Q('2.28'), Q('1.33')) > Q('1.25'), "loss")
+    check((24*Q('1.4')**2-Q('5.96'))*u/Q('1.25') < Q('.33'), "first reduction")
+    for bounds in (('1.4', '.33', '1.60', '12.87', '.09', '1.12'),
+                   ('1.12', '.09', '1.69', '3.02', '.03', '1.05')):
+        a, b, loss, top, h, new = map(Q, bounds)
+        rhs = (3*(a*(2+Q('2.1')*b)+(Q('2.1')*b)**2)+Q('.33')*a**3
+               +Q('.0006')*a**4+10*a*b+5*b*b-Q('5.96'))
+        check(ell(a, b) > loss and rhs < top and top*u/loss < h, bounds)
+        rate = 1+Q('1.05')*h
+        check(rate/(1-rate*u) < new, bounds)
+    A, H = Q('1.05')*u, Q('.03')*u
+    check(ell(Q('1.05'), Q('.03')) > Q('1.70'), "improved loss")
+    check(4*A*A <= Q('.05')*u, "quadratic tail")
+    check(2*Q('2.1')*u+Q('1.5')*Q('2.1')**2*H+4*A <= 9*u, "quadratic holes")
+    for delta, h in ((1, 0), (0, 1)):
+        W = Q('1.02')*delta+2*h
+        small = (W+2*h)/(2-4*A)
+        K = 2*small+4*h/(1-A)+2*(delta+Q('2.1')*h)
+        check(K <= Q('3.5')*delta+14*h, "edit")
+        check(2*W+Q('1.02')*K+h <= 6*delta+20*h, "flow")
+        check(W+(4+3*A)*K+4*h <= 16*delta+63*h, "regularization")
+    check(186*A*A < Q('2.85')*u, "tail gain")
+    check(27*u+686*A*A+40*A+20*H < Q('1.70'), "hole gain")
     print("Partition and strict comparison constants passed")
 
 
@@ -140,7 +171,7 @@ def graph(d, groups, tail, holes):
 def test_walks():
     count = 0
     totals = [0]*5
-    for d, tail, holes in product(range(5, 25), (False, True), (False, True)):
+    for d, tail, holes in product((*range(5, 25), 300), (False, True), (False, True)):
         n = 3 if tail else 2
         blocks = graph(d, n, tail, holes)
         T, counts = profile(blocks, d)
@@ -149,6 +180,15 @@ def test_walks():
         P = 3*d**4-4*n*d**3+12*n*d*d-12*n*d+3*n
         P -= 4*sum(1 for i in range(n) for row in blocks[i][1] for k, _ in row if k < n)
         check(T <= P+counts[3]+counts[4]-Q(18, 10)*2*holes*d*d, (d, tail, holes))
+        if d == 300:
+            # Two-label candidate with offsets (1,n-1) and (n-1,1).
+            # Each crossing square is regular with cyclic diagonals.
+            def regular_trace(side, k):
+                seq = [sum(1 << ((i+j) % side) for j in range(k)) for i in range(side)]
+                return sum((x & y).bit_count()**2 for x in seq for y in seq)
+            new = (2*d**4+(d-n)**4-1-(n-1)**4
+                   + regular_trace(d-1, n-1)+regular_trace(d-n+1, 1))
+            check(new > T if tail or holes else new == T, (d, tail, holes, new, T))
         if not tail and not holes:
             check(T == P+counts[4], (d, counts))
         count += 1
