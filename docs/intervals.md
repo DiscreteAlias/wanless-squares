@@ -21,6 +21,10 @@ $$
 
 The equality statement matters. Finding a construction with that score does not rule out other optimizers. At each subsequent step the new remainder must be checked anew.
 
+## Two exact ratios with fresh certificates
+
+At [three eighths](three-eighths.md), a conditional column inequality gives a way around the obstruction on p. 24 of Five Sevenths. A new [sharp terminal comparison](thirds-terminal.md) recovers the [two-thirds](earlier/Wanless-Peeling.pdf) classification. These proofs use the analytic removal and grouping arguments, with all required numerical witnesses [here](../intervals/three-eighths/). The original historical PDFs remain unchanged. The new two-thirds computation covers that exact ratio, leaving the neighboring interval dependencies below in place.
+
 ## Papers in reading order
 
 | Review draft | What to look for | Source and verification |
