@@ -11,6 +11,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
 | All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
 | Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
+| Exact families at three eighths and two thirds | [Trace and every equality case](docs/three-eighths.md) · [Sharp terminal bound](docs/thirds-terminal.md) | `make three-eighths` |
 | What fails at three eighths | [Separating distribution](intervals/README.md#a-limitation-at-three-eighths) | `make interval-law` |
 
 ## Every order at degree six
@@ -86,6 +87,12 @@ python3 -m venv .venv
 ```
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
+
+## Three eighths and two thirds
+
+For $q\ge2$ and $t\ge1$, the [three-eighths argument](docs/three-eighths.md) gives a unique maximizing class up to independent row and column permutations at $n=(8q+3)t$, $d=8t$. Its fourth trace is $(4096q+180)t^4$. The extremizer has $q-1$ complete components. The smaller [two-thirds argument](docs/thirds-terminal.md) identifies the residual, using new certificates for the sharp comparison at side $8/3$.
+
+One additional inequality for independent columns overcomes the obstruction in the earlier papers. [The checks](intervals/three-eighths/) cover the required deficit intervals and the equality calculation. Run `make three-eighths` with Python 3.11+ and Make. These are computer-assisted proofs for review. Both use analytic estimates from the earlier papers. They do not require the missing Bridge or Path numerical archives.
 
 ## Proposed extension to the middle remainders
 

@@ -53,4 +53,4 @@ $$N-4/9-f(Z)e\le T\le(1-u)(N-e).$$
 
 Since $1-f(Z)>(4/9)/N$, this forces $u\le(4/9)/N<.122$, proving the prefix hypothesis inductively. At side $8/3$ the inherited cap $1-Z$ persists under deletions. Thus $(1-Z-f(Z))e\le4/9-(8/3)Z$, giving $e\le4/9$ since $8/3>(3+2Z)4/9$.
 
-If $e\ge.095$ the last two terminal rows contradict the prefix bound since $f(Z)\le2.25Z$. For smaller deficits $.295> f(.122)$ forces $e=W=0$. Every change is then zero, and the second removal bound forces every $u=0$. The deleted units are complete components. Apply the preceding regular equality classification at $8/3$ to finish.
+If $e\ge.095$ the last two terminal rows contradict the prefix bound since $f(Z)\le2.25Z$. For smaller deficits $.295> f(.122)$ forces $e=W=0$. Every change is then zero. The starting score and terminal upper bound give $\sum E\ge0$, while the second removal bound gives $\sum E\le-\sum u^2$. Hence every $u=0$. The deleted units are complete components. Apply the preceding regular equality classification at $8/3$ to finish.

@@ -44,6 +44,7 @@ three-eighths: coverage
 	$(PYTHON) -I -B intervals/three-eighths/checkrows.py
 	$(PYTHON) -I -B intervals/three-eighths/terminal.py
 	$(PYTHON) -I -B intervals/three-eighths/terminalrows.py
+	$(PYTHON) -I -B intervals/three-eighths/scalars.py
 
 interval-law: coverage
 	$(PYTHON) -I -B intervals/replay.py --law

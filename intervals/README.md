@@ -13,7 +13,7 @@ make interval-law
 make intervals
 ```
 
-The first target uses only Make and Python and checks the two records at $3/8$. The second includes both of them. Both targets check the repository manifest before and after replay. The driver compares stdout byte for byte with each recorded transcript and checks that its list covers every transcript.
+The first target uses only Make and Python and checks the two records at $3/8$. The second includes both of them plus the [three-eighths proof checks](three-eighths/), which can also be run with `make three-eighths`. Both targets check the repository manifest before and after replay. The driver compares stdout byte for byte with each recorded transcript and checks that its list covers every transcript.
 
 | Directory | Transcripts | What to inspect |
 |---|---:|---|
@@ -37,4 +37,4 @@ For $N=11/8$ and $e=117/20000$, [these weights](five-sevenths/relaxation.json) s
 
 The computational records stand on their own as replayable calculations. Deducing disconnection over the combined interval $[2/5,5/7]$ would also require the analytic removal, grouping, repair and equality arguments, plus earlier certificate collections. The replay here does not cover those earlier packages. In particular, the two intervening ranges $[197/400,67/100]$ and $[67/100,9/13]$ rely on the Bridge and Path arguments respectively. A successful run makes no general-degree Lean claim. The [degree-six formalization](../degree-six/README.md) has its own verification path.
 
-See also the [independent three-eighths reconstruction and further tests](three-eighths/). Run `make three-eighths` to check that work separately.
+The [new proof at three eighths](../docs/three-eighths.md) augments the sampling law with a nonnegative conditional square. The smaller [two-thirds proof](../docs/thirds-terminal.md) includes a new terminal equality computation.
