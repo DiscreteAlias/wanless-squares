@@ -8,6 +8,8 @@ Run `make uniform-components` for the [quadratic bound](uniform-components.md). 
 
 Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.
 
+Run `make outer` for the [near-one proof](near-one.md). Expect the constants to pass, 4,608 regularizations with 1,536 indirect moves, and 84 walk profiles. Four profiles at degree 300 test the interval and the trace of the two-group competitor. The others test counting formulas on small examples outside the interval. They cannot verify the argument for all matrices. The proof uses analytic inequalities on the full range.
+
 Run `make two-below` for the [two-below reduction](two-below.md). Expect the rational comparisons to pass and the graph checks to report 38 direct and 152 indirect one-hole repairs. The continuous proof applies at all degrees.
 
 Run `make one-below` for the [one-below family](one-below.md). Its integer comparison for degrees 4 through 99 is a premise of the proof. Separate finite tests check the scalar formula on a grid and count squares directly in the construction. Arithmetic controls also cover the complementary equality calculation and the crossing and endpoint comparisons for the [fixed-shortfall bound](near-multiples.md). This target also runs in `make replay`.

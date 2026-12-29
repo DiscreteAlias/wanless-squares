@@ -10,6 +10,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 |---|---|---|
 | How much of a maximizer can lie outside complete components? | [Quadratic bound at every remainder](docs/uniform-components.md) · [Local edits](checks/uniform_components.py) | `make uniform-components` |
 | All orders one below a multiple of $d$ | [Exact maximum and all equality cases](docs/one-below.md) · [Removal lemma](docs/quarter-removal.md) · [Fixed shortfalls](docs/near-multiples.md) | `make one-below` |
+| Every quotient near the next multiple | [Uniform argument for $99/100\le r/d<1$](docs/near-one.md) | `make outer` |
 | Two below a multiple of $d$ | [Quotient six and the one-hole repair](docs/two-below.md) | `make two-below` |
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
@@ -96,6 +97,10 @@ python3 -m venv .venv
 ```
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
+
+## Uniformly near one
+
+For $99/100\le r/d<1$ and every $q\ge2$, the [rectangular partition argument](docs/near-one.md) gives $q-1$ complete components in every maximizer. It reduces the remaining graph by complementation to degree $r$ at side $d+r$. This includes all scales, and is independent of the earlier interval certificates. The one-third theorem then reduces the remaining problem to degree $d-r$ on side $d$.
 
 ## One below a multiple
 
