@@ -31,7 +31,7 @@ The [eventual recurrence](connected-period.md) is also independent of the interv
 
 ## A family approaching one
 
-The [one-below proof](one-below.md) gives the maximum and all equality cases at $r=d-1$ in every degree. It uses a [stronger removal lemma](quarter-removal.md) and an integer calculation separate from the interval records. This result concerns an integer difference of one. It does not cover all multiples of each of these ordered pairs of parameters. A [separate bound](near-multiples.md) gives $b<6sd$ when $s=d-r$ is positive and $r>0$.
+The [one-below proof](one-below.md) gives the maximum and all equality cases at $r=d-1$ in every degree. It uses a [stronger removal lemma](quarter-removal.md) and an integer calculation separate from the interval records. This result concerns an integer difference of one. It does not cover all multiples of each of these ordered pairs of parameters. A [separate bound](near-multiples.md) gives $b\le(4s-1)d-s$ when $s=d-r$ is positive and $r>0$.
 
 ## Three exact ratios with fresh certificates
 

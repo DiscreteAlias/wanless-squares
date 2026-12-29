@@ -110,27 +110,56 @@ def residual():
     print("Complementary equality controls:", count)
 
 
-def shortfall():
+def crossing():
+    # Maximize j independently at each orientation under all three caps.
+    # Degree grid 1/m, and multiply the crossing inequality by 2m^2.
+    m = 36
     count = 0
-    for d in range(12, 241):
-        for s in range(2, d//6+1):
+
+    def best(a, b, A):
+        return max(2*m*c + (2*m-2*a-c)*g for c in range(a+1)
+                   for g in range(min(A-c, m-b)+1))
+
+    for A in range(m+1):
+        for a in range(A+1):
+            for b in range(A+1-a):
+                left = 2*m*(a+b)-3*a*b+best(a, b, A)+best(b, a, A)
+                verify(left <= 2*m*(m+A), (a, b, A, left))
+                count += 1
+    print("Crossing degree triples:", count)
+
+
+def shortfall():
+    count = larger = 0
+    for d in range(8, 161):
+        for s in range(2, d//4+1):
             u = Q(s, d)
             v = 1-u
             D = v-v**4
             Z = D/(1+v)
             price = (2+4*Z)*Z
-            verify(u <= Z <= Q(1, 4) and 2*u <= price <= Q(7, 2)*u, (s, d))
-            verify(price*v < Q(61, 20)*u and price < min(1-Z, v*v), (s, d))
-            A = Q(3*d, 5)-s
-            verify(s <= A and d*d*D/(5*s) <= A and A+s <= d, (s, d, A))
-            for e in (Q(s), A):
-                t = e/(d*d)
-                x = (e+1)/d + t
-                for W in (0, 2*t):
-                    gap = price*(W-t) - ((-4+2*x)*t + 2*x*W)
-                    verify((s+1)*gap > Q(61, 20)*u*u, (s, d, e, W))
-                    count += 1
-    print("Fixed-shortfall endpoint controls:", count)
+            verify(Z < Q(1, 4) and price+Z < 1, (s, d))
+            upper = d*D/(3*s-u)
+            verify(upper <= v, (s, d))
+            if 5*s > d:
+                for y in (Q(1, 5), Q(d-1, 2*d)):
+                    verify(4*y*(d-1-(d+1)*y) >= Q(d, 2), (s, d, y))
+                verify(D < u*(2-Q(1, 2*d)), (s, d))
+                larger += 1
+                continue
+            L = 1-Q(8, 5)*u
+            verify(upper <= L and price < v*v and 2*u < L, (s, d))
+            verify(Q(29, 10) <= price/u <= Q(17, 5), (s, d))
+            for w in (0, Q(1, s), Q(1, 2)):
+                for y, choices in ((u, (0, 1, 2)), (2*u, (2, 3)), (L, (0, 1, 3))):
+                    A = y+u*w
+                    t = y*u*w
+                    x = A+t
+                    loss = (4-2*x-price, 4-4*x, 4-6*x+price, 2-2*A-6*t+price)
+                    for i in choices:
+                        verify((1+w)*y*loss[i] > price*v, (s, d, w, y, i))
+                        count += 1
+    print("Shortfall endpoint controls:", count, "and larger-shortfall cases:", larger)
 
 
 if __name__ == "__main__":
@@ -139,4 +168,5 @@ if __name__ == "__main__":
     scalar()
     construction()
     residual()
+    crossing()
     shortfall()

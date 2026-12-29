@@ -108,7 +108,7 @@ An optimizer consists of $q-1$ complete components and a unique remaining compon
 
 For every degree and remainder the [two-block argument](docs/uniform-components.md) bounds the number $b$ of vertices per shore outside complete components by $b<.97d^2$. This forces a complete component at all orders $n\ge .97d^2$. The linear targets $b<3d$ (reduction to quotient two) and $b<2d$ (full complete-component assertion) remain open in general.
 
-For an integer shortfall $s=d-r$ with $0<r<d$, the [fixed-shortfall bound](docs/near-multiples.md) gives $b<6sd$. For example, at $r=d-2$ this reduces the problem to residual quotients at most 11 in every degree. The argument uses the signed removal lemma together with the two-block argument.
+For an integer shortfall $s=d-r$ with $0<r<d$, the [fixed-shortfall bound](docs/near-multiples.md) gives $b\le(4s-1)d-s$. For example, at $r=d-2$ this reduces the problem to residual quotients at most six in every degree. The argument uses the signed removal lemma together with the two-block argument.
 
 In a maximizer [at most four components](docs/remainder-budgets.md#4-a-bound-independent-of-degree-on-how-many-components-remain) lie outside copies of $K_{d,d}$. The components of sizes strictly between $d$ and $2d$ [together have size below $3d$](docs/remainder-budgets.md). Hence any violation of $b<3d$ requires a connected component larger than $7d/3$ which is optimal at its own order.
 
