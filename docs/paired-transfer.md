@@ -169,7 +169,7 @@ $$\delta/v^4\ge[1.429-4(.0034)-2(1+.849)(8/11)(.0034)/.018]\theta>.90\theta.$$
 
 This pays $.20B_{\rm off}$ since $.90(.7117)^2>.40$, and $2vL<.057$.
 
-For the remaining restricted insertions $U$ inside the blocks, use the [within-block intersection count](eight-elevenths.md#5-paying-for-the-surviving-insertions). Both block sizes are at most one in original units. Their current off-block mass never exceeds $B_{\rm off}+2e<.007$. On each participating line its current off-block degree is at most $L$ plus its final unmarked off-block degree plus its unrestricted load. Indeed earlier restricted insertions and later restricted deletions there together use at most that line's total restricted load. The savings are at least
+For the remaining restricted insertions $U$ inside the blocks, use the [within-block intersection count](eight-elevenths.md#5-paying-for-the-surviving-insertions). Both block sizes are at most one in original units. Their current off-block mass never exceeds $B_{\rm off}+2e<.007$. On each participating line its current off-block degree is at most $L$ plus its final unmarked off-block degree plus its unrestricted load. Indeed earlier restricted insertions and remaining restricted deletions (including the deletion in the current edit) there together use at most that line's total restricted load. The savings are at least
 
 $$[v(2v-1)-2vL-.007]|U|-2vL(R+h_u).$$
 
@@ -251,4 +251,4 @@ If there are $k<q$ connected components, contracting the $m$ labels and the resi
 
 $$\min\{2.5\cdot10^{-10}d^4,\ c(q-k)d^2\}$$
 
-four-cycles, with $c=.0015$ on Y and $.0025$ on X. Full disconnection outside the ranges proved here remains a separate problem.
+four-cycles, with $c=.0015$ on Y and $.0025$ on X. The [common-neighbor argument](component-deficit.md#the-loss-at-a-prescribed-component-count) gives a second estimate and removes this truncation, with a smaller absolute constant. Full disconnection outside the ranges proved here remains a separate problem.

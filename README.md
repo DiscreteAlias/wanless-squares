@@ -8,6 +8,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 
 | Question | Where to start | Reproduction |
 |---|---|---|
+| Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
 | Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
 | All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
 | Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
@@ -90,6 +91,12 @@ python3 -m venv .venv
 ```
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
+
+## A bound for every remainder
+
+The [common-neighbor argument](docs/component-deficit.md) shows that every maximizing graph of degree $d\ge2$ has fewer than $9d^5/[80(d-1)^2]$ vertices per shore outside complete components. It forces a complete component at sufficiently large side, with an explicit threshold for every degree. It leaves smaller orders to be resolved.
+
+At $n=qd$ the cost of requiring exactly $k<q$ components is $(q-k+1)(d-1)^2$ four-cycles. The unique form up to relabeling is $k-1$ complete components and one cycle of $q-k+1$ complete blocks with one edge per block redirected to the next. This is a counting proof for review. The finite checks cover every $2\le d\le n\le9$ up to permutations.
 
 ## Three eighths and two thirds
 
