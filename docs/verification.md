@@ -6,6 +6,8 @@ The [degree-six guide](../degree-six/README.md) covers the machine-checked resul
 
 The [eventual recurrence](connected-period.md) is tested by `make connected-period` on small matrices and larger explicit constructions. It also runs in `make replay`. In addition to the results proved in the note, the program tests an explicitly conjectural connected lower bound only on the indicated finite inputs.
 
+A separate [connected search](../checks/connected_small.cpp) runs under `make connected-small` or `make intervals` with g++ supporting C++17. It checks the connected maxima at degrees three and four through side eleven in the domain $n\ge2d$.
+
 The remainder of this page concerns the one-third manuscript.
 
 The manuscript contains the general mathematical argument. This guide identifies the calculations a reader can reproduce and the steps that still need mathematical review.

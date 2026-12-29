@@ -99,7 +99,7 @@ The [common-neighbor argument](docs/component-deficit.md) shows that every maxim
 
 At $n=qd$ the cost of requiring exactly $k<q$ components is $(q-k+1)(d-1)^2$ four-cycles. The unique form up to relabeling is $k-1$ complete components and one cycle of $q-k+1$ complete blocks with one edge per block redirected to the next. This is a counting proof for review. The finite checks cover every $2\le d\le n\le9$ up to permutations.
 
-For fixed degree $d\ge3$ and $k$ components, the [recurrence proof](docs/connected-period.md) gives an exact increment $\binom{d}{2}^2-(d-1)^2$ in the maximum number of squares when the side increases by $d$, provided the larger side satisfies $n-kd\ge9d^5/[40(d-2)]$. The argument covers every remainder and describes all optimal extensions. For $k=1$ this is the connected problem. The initial values below the threshold still require separate analysis.
+For fixed degree $d\ge3$ and $k$ components, the [recurrence proof](docs/connected-period.md) gives an exact increment $\binom{d}{2}^2-(d-1)^2$ in the maximum number of squares when the side increases by $d$, provided the larger side satisfies $n-(k-1)d\ge9d^5/[40(d-2)]$. The argument covers every remainder and describes all optimal extensions. For $k=1$ this is the connected problem. The initial values below the threshold still require separate analysis.
 
 ## Three eighths and two thirds
 
