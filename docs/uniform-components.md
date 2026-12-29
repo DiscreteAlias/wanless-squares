@@ -28,7 +28,7 @@ No square internal to the union used the unique crossing. Filling $iv$ in its ol
 
 $$(d-1)(d+1-p-q)+(p-1)(q-1)\ge 2(d-1).$$
 
-For a single exterior column consider the row pairs again. Pairs from different blocks used to have at most one common interior column. Now they have at least $d-p-q\ge1$ whenever both rows have an exterior edge. Within $U$ the common-neighbor count cannot fall. Within $V$ only pairs $w,t$ can lose a neighbor, by losing $v$ without gaining $j$. This requires $tj$ to be a hole, and the loss is at most one per common exterior column. Summing even the entire exterior degree of each such $t$ costs at most $q$. The transpose costs at most $p$ more. The other mixed squares are preserved since all old interior edges between originally active vertices survive, including $ij$. The gain is strict.
+For a single exterior column consider the row pairs again. Pairs from different blocks used to have at most one common interior column. Now they have at least $d-p-q\ge1$ whenever both rows have an exterior edge. Within $U$ the common-neighbor count cannot fall. Within $V$ only pairs $w,t$ can lose a neighbor, compared with pooling the original two hole patterns, since $w$ loses $v$ without gaining a common neighbor at $j$. This requires $tj$ to be a hole, and the loss is at most one per common exterior column. Summing even the entire exterior degree of each such $t$ costs at most $q$. The transpose costs at most $p$ more. The other mixed squares are preserved since all old interior edges between originally active vertices survive, including $ij$. The gain is strict.
 
 ## 2. Counting holes from edges
 
@@ -44,7 +44,19 @@ $$t(d-s)+s(d-t).$$
 
 This is at least $d$ except for $(s,t)=(0,0),(d,d)$. For $0<s<d$ minimize the linear function of $t$ at an endpoint, and the other cases follow directly.
 
-Let there be $m$ blocks. Each has a positive number $e$ of holes. By Section 1 each pair has at least **two** edges between its blocks. Counting all $2e$ boundary edges of one block gives $e\ge m-1$. Every edge whose row lies outside all the blocks has $h_{ij}\ge k+1\ge(d+1)/2$, since otherwise its neighborhood block would contain that row.
+Let there be $m$ blocks. Each has a positive number $e$ of holes. By Section 1 each pair has at least **two** edges between its blocks. Counting all $2e$ boundary edges of one block gives $e\ge m-1$. Every edge whose row lies outside all the blocks has $h_{ij}\ge k+1$, since otherwise its neighborhood block would contain that row.
+
+**Exterior rows.** For $d\ge7$ we claim that the sum of $h_{ij}$ on these $b-md$ rows is at least $(b-md)d(d+1)/2$. This is immediate for odd $d$. For even $d$, an individual edge can have only $d/2$ holes. We account for the shortfall as follows.
+
+Fix an exterior row $i$. Put $C=N(i)$ and $t_a=|C\cap N(a)|$. Its charge is
+
+$$D_i=\sum_{j\in C} h_{ij}=\sum_a t_a(d-t_a).$$
+
+If any of its edges has $h_{ij}=d/2$, put $R=N(j)$. Since $R\times C$ has $d/2$ holes, the lists $(d-t_a)_{a\in R}$ and $(t_a)_{a\notin R}$ each sum to $d/2$. Thus $D_i$ is $d^2$ minus the sum of the squares of the two lists. If either list has at least two positive entries, its sum of squares drops by at least $d-2$ from the maximum $(d/2)^2$, as seen by concentrating into $d/2-1,1$. Hence $D_i\ge d(d+1)/2$.
+
+The only short rows therefore come in classes of $d-1$ identical rows with neighborhood $C$. Two further rows split $C$ evenly. Each class row contributes $d^2/2$. All these rows, including the two further ones, are exterior. Indeed the class together with either further row and the columns $C$ makes a block with $d/2$ holes, disjoint from every block with at most $k$ holes by the same overlap inequality.
+
+Distinct such classes have disjoint neighborhoods, since $2(d-1)>d$. A further row is in a singleton class, since it meets columns with just one place outside the large class. It can serve at most two classes. Its own $D_i$ is at least $(d-1)d^2/4$ from just one class of neighbors. For $d\ge8$ this covers $d(d+1)/2$ for itself plus $d(d-1)/4$ for each of two classes. Thus both further rows together cover their class's shortage of $d(d-1)/2$. This proves the claim.
 
 ## 3. A bound on all edges out of one block
 
@@ -83,4 +95,4 @@ The right side is convex on $[0,1/7]$. For the last term the second derivative i
 
 ## 5. Checks
 
-Run `make uniform-components`. The [direct check](../checks/uniform_components.py) verifies the scalar endpoints and tests the edit on 1,092 examples in each case. It uses two prescribed blocks and a third block as an exterior, varying the number of holes, their concentration, and the wiring for $3\le d\le14$. It recomputes line sums, four-cycles by row pairs and edge deficits from neighborhoods. Mixed square counts can fall in the one-edge case, which is why the proof budgets for losses. The tests cover particular constructions. The inequalities above are the proof for arbitrary graphs.
+Run `make uniform-components`. The [direct check](../checks/uniform_components.py) verifies the scalar endpoints and tests the edit on 1,092 examples in each case. It uses two prescribed blocks and a third block as an exterior, varying the number of holes, their concentration, and the wiring for $3\le d\le14$. It recomputes line sums, four-cycles by row pairs and edge deficits from neighborhoods. A separate family at each even degree from 8 through 40 tests the exact half-and-half obstruction in Section 2, including two classes sharing both further rows. Mixed square counts can fall in the one-edge case, which is why the proof budgets for losses. The tests cover particular constructions. The inequalities above are the proof for arbitrary graphs.

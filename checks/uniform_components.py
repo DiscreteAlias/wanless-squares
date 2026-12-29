@@ -106,8 +106,27 @@ def exercise(d, H, J, cross, rng, mode):
     return b - after < a - inside
 
 
+def parity():
+    # Two groups of d-1 identical rows, two split rows and one full component.
+    for d in range(8, 41, 2):
+        h = d // 2
+        edges = set(product(range(2*d, 3*d), repeat=2))
+        for j in (0, d):
+            edges.update(product(range(j, j+d-1), range(j, j+d)))
+            edges.update(product([d-1], range(j, j+h)))
+            edges.update(product([2*d-1], range(j+h, j+d)))
+        charges = census(edges, d)[2]
+        assert charges[:d-1] == charges[d:2*d-1] == [d*h]*(d-1)
+        assert charges[d-1] == charges[2*d-1] == 2*(d-1)*h*h
+        assert sum(charges[:2*d]) >= d*d*(d+1)
+        assert (d-1)*h*h >= d*(d+1)//2 + d*(d-1)//2
+        assert 2*h*h - ((h-1)**2+1+h*h) == d-2 >= h
+    print("Even-degree split classes passed")
+
+
 def test():
     check_constants()
+    parity()
     rng = Random(1959)
     cases = [0, 0]
     losses = 0
