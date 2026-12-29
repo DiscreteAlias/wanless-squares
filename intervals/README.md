@@ -36,3 +36,5 @@ For $N=11/8$ and $e=117/20000$, [these weights](five-sevenths/relaxation.json) s
 ## Scope of this supplement
 
 The computational records stand on their own as replayable calculations. Deducing disconnection over the combined interval $[2/5,5/7]$ would also require the analytic removal, grouping, repair and equality arguments, plus earlier certificate collections. The replay here does not cover those earlier packages. In particular, the two intervening ranges $[197/400,67/100]$ and $[67/100,9/13]$ rely on the Bridge and Path arguments respectively. A successful run makes no general-degree Lean claim. The [degree-six formalization](../degree-six/README.md) has its own verification path.
+
+See also the [independent three-eighths reconstruction and further tests](three-eighths/). Run `make three-eighths` to check that work separately.
