@@ -8,6 +8,8 @@ Run `make uniform-components` for the [quadratic bound](uniform-components.md). 
 
 Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.
 
+Run `make variable-shortfall` for the [variable-shortfall proof](twenty-eight.md). It checks two partition polynomials, the local constants, eight successive bounds and the final strict comparison with rational arithmetic. It also checks the choice of new group sizes on 8,674 small instances. The walk estimates and the general partition and repair arguments require mathematical review. The target runs in `make replay`.
+
 Run `make outer` for the [near-one proof](near-one.md). Expect the constants to pass, 4,608 regularizations with 1,536 indirect moves, and 84 walk profiles. Four profiles at degree 300 test the interval and the trace of the two-group competitor. The others test counting formulas on small examples outside the interval. They cannot verify the argument for all matrices. The proof uses analytic inequalities on the full range.
 
 Run `make shortfall-two` with C++17 and `cmp` for the [full shortfall-two proof](shortfall-two.md). This target is part of `make replay`. It checks 172 constructions and 1,390 representatives at four small orders, then compiles two calculations and compares their 784 rows byte for byte. Both must pass 18,448,685 terminal comparisons. The largest retained excess is $-24$ at $(d,Q)=(5,2)$. Nine pairs finish before the final estimate. The output files are `build/shortfall-scores.txt` and `build/shortfall-replay.txt`. The code checks the finite inequalities, leaving the graph reductions and all-degree input theorems for mathematical review.
