@@ -1,0 +1,8 @@
+crop 0 1053 scaled margin x 10^12 floored 15141116061
+coarse 0 1053 scaled margin x 10^12 floored 32749188445
+coarse 1 1053 scaled margin x 10^12 floored 316830287189
+fine 0 1053 scaled margin x 10^12 floored 217059737
+fine 1 1053 scaled margin x 10^12 floored 1124678165
+bridge 0 9477 scaled margin x 10^12 floored 113209892762
+bridge 1 9477 scaled margin x 10^12 floored 270841839333
+PASS 24219 strict inequalities

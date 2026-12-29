@@ -1,0 +1,8 @@
+Prefix and cut checks passed
+Growth per 4p on ('691/1000', '347/500') at least 866518605316501/4781250000000000
+Growth per 4p on ('347/500', '7/10') at least 344613889/1875000000
+Bound on S including shortfall 2702001/1000000000
+Mixed and individual caps passed
+Quadratic multipliers for p>0 and p=0 at most 174151219/14433510 181693/10000
+Remaining coefficients of e and I at least 31/20000 253/50000
+PASS

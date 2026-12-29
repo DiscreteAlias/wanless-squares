@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.pdf binary
+# These two large JSON arrays each occupy one line.
+intervals/*/cases.json -diff

@@ -1,0 +1,5 @@
+Spectral margin >= 54932629439/6561000000000
+Growth per unit p in quarter-trace >= 7961083/4650000000
+Quadratic multipliers for p>0 and p=0 <= 3631/476 9236081/578000
+Lower coefficients of p, e and I >= 2499/1562500 164799/4000000 16819/1000000
+PASS

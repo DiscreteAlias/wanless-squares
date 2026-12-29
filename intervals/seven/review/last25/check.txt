@@ -1,0 +1,6 @@
+Positive Bernstein controls 2100 minimum 92292756867747/202612000000000000
+gamma 871/1000 quadratic bounds times 10^6, rounded up 18961111 15746295
+gamma 229/250 quadratic bounds times 10^6, rounded up 17305567 11850593
+S after four rounds 53294115383857/65897665201205000
+Final S coefficient 88/78125
+PASS

@@ -1,0 +1,6 @@
+PASS spectral exclusion, movement distance, child range, growth
+PASS grouping and enlarged diagonal allowances, caps
+PASS 3/8 1501/4000 cutoff 3379/577600 e coefficient 16473/16000000
+PASS 1501/4000 2/5 cutoff 18309/3125000 e coefficient 4063/200000
+Idealized ceiling 3597/600704 0.005987974110377157
+PASS construction lower bounds 2070 grid points

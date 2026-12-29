@@ -1,0 +1,14 @@
+Verified the distinction between pre-direct and post-direct excessive sets.
+Deep margin after rescaling                    5229024429/148354836010000  0.000035246741
+Growth per p                                         495507371/3430000000  0.144462790379
+Child quadratic bound at gamma >= 47/50                            138/11  12.545454545455
+Child quadratic bound at gamma >= 89/100                            113/6  18.833333333333
+First child pass minimum slack               5914107152951/185443545012500000  0.000031891685
+Marked affine intercept upper bound               16513519229/31061000000  0.531648022568
+Marked credit minimum slack                          32833103/11125000000  0.002951290157
+Outer quadratic bound for p>0                                  55841/4628  12.065903197926
+Outer quadratic bound for p=0                      30186571817/1686090000  17.903298054671
+Outer p coefficient                                  337760691/2500000000  0.135104276400
+Outer e coefficient                                               17/1000  0.017000000000
+Outer I coefficient                                     5949991/500000000  0.011899982000
+All exact scalar checks passed. These do not check the numerical hypotheses.

@@ -1,0 +1,4 @@
+reg428.json
+Minimum scaled slack 9541776122099986144571/234375000000000000000000 on orbit 122 floor times 10^12 40711578120
+PASS 11583 coefficients of degree 10 for regular side 607/250 2431/1000 and cap .978
+PASS 11583 strict coefficients, minimum scaled slack times 10^12 rounded down 40711578120

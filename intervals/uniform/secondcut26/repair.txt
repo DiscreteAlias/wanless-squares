@@ -1,0 +1,1 @@
+cases 329780 deficiency triples 31164 surplus triples 31164 tight positive deletion counts 20882

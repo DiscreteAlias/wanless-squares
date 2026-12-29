@@ -1,0 +1,10 @@
+PASS near-optimal estimates on [3/7,4/9] 20916389 136416513 176660000
+PASS transfer checks on Euclidean scores 16320 pairs through degree 2048, 3 quotients
+Euclidean example 35 13 trace 64199 squares 13206
+Euclidean example 27 10 trace 22566 squares 4359
+Euclidean example 62 23 trace 630070 squares 141475
+Euclidean example 89 33 trace 2671929 squares 620256
+Euclidean example 17 7 trace 4967 squares 855
+Euclidean example 22 9 trace 13638 squares 2568
+Euclidean example 997 400 trace 54212319064 squares 13473419466
+PASS

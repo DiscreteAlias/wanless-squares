@@ -1,0 +1,9 @@
+PASS prefix, spectral cutoff, corrected benchmark
+PASS lattice movement, two growth branches, bridge chord
+PASS assembly 3/7 4/9 eta 1/1000 lower endpoints 0.0020916 0.0136416 0.017666
+PASS assembly 4/9 197/400 eta 1/1000 lower endpoints 0.0015993 0.0411997 0.016819
+PASS assembly 2/5 2/5 eta 31/20000 lower endpoints 0.009999 0.11457 0.02783
+PASS assembly 2/5 3/7 eta 13/5000 lower endpoints 0.0023971 0.0650491 0.019894
+PASS marked edges, load bounds, two-stage cut
+PASS alternate optimal-child spectral estimate
+PASS construction scores 22377 small interval grid cases and both endpoint families

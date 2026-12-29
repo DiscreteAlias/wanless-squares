@@ -1,0 +1,3 @@
+PASS (8) to (12)
+PASS (13) and (14), cubic controls 4263/1165000 263767/3495000 368129/3495000 25453/233000
+PASS (15) and aggregate, heavy-row allowance used 209/15625

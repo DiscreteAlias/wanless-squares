@@ -1,0 +1,4 @@
+PASS scalar bounds and rectangle indicators
+PASS direct star, e*d^2=5, same=0, across=0, last=0, B*d^2=4830
+PASS matched pair, e*d^2=2, same=1, across=1, last=0, B*d^2=2
+PASS forced last stage under this spread schedule, e*d^2=5, same=4, across=0, last=1, B*d^2=4

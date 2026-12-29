@@ -1,0 +1,10 @@
+Normalized trace slack required 0.0028647533
+First pass p>0 and p=0 costs 12.5454545455 11.7781155015
+Second pass p>0 and p=0 costs 18.8333333333 15.0124843945
+Initial t endpoint gain versus upper bound 0.0018000000 0.0007480800 0.0007161883
+Initial t endpoint gain versus upper bound 0.0310000000 0.0011160000 0.0007161883
+Marked cost and joining ratio 0.5318907192 1.1112359551
+At the join: available and required credit 0.2211906160 0.2182393258
+Restricted cap, raw within-block saving, spillover 0.0230000000 0.2395508571 0.0328571429
+Restricted cap, raw within-block saving, spillover 0.0320000000 0.2266937143 0.0457142857
+All exact marked-repair comparisons passed.

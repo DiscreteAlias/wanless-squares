@@ -1,0 +1,20 @@
+PASS 2^20 draws, 1053 orbit sizes, 2576 degree, 125 transpose, 536 cap, 88 edge, 13 rectangle events
+high 6999999/10000000 7/10 37908 1119414588
+low 6999999/10000000 7/10 18954 209565901898
+res 6999999/10000000 7/10 18954 54406680
+sub 6999999/10000000 7/10 18954 8172382
+tiny 6999999/10000000 7/10 18954 3866897196
+high 3/7 3000007/7000000 37908 8808971327
+low 3/7 3000007/7000000 18954 84800671334
+coarse 3/7 3000007/7000000 18954 32744474033
+fine 3/7 3000007/7000000 18954 203096817
+reg 107/250 431/1000 15795 40700877689
+PASS nine previous variable-ratio minima and regular certificate
+Rejected partial coverage
+Rejected negative degree
+Rejected negative cap
+Rejected negative rectangle
+Rejected wrong divisor
+Rejected unwarranted interval extension
+Rejected swapped high corners
+PASS 7 negative tests

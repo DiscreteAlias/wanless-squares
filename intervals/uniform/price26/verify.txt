@@ -1,0 +1,6 @@
+growth lower bound x 10^9, floor 182733770
+upper bounds W, mixture, restricted x 10^9, floors 714585741 915801134 866876403
+S after four updates x 10^9, floor 808740
+heavy-line cubic Bernstein controls 3395963/345500000 38708621/518250000 10609721/103650000 73631/691000
+final p and S coefficients 1421683/20000000 88/78125
+PASS

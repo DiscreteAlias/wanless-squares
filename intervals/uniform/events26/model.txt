@@ -1,0 +1,8 @@
+PASS 2^20 draws, 1053 orbit sizes, 2576 degree, 125 transpose, 536 cap, 88 edge, 13 rectangle events
+n d m trace max_kernel occupied_orbits positive_degree positive_cap 4 3 6 20 5 170 890 270
+n d m trace max_kernel occupied_orbits positive_degree positive_cap 3 2 4 8 3 103 465 162
+n d m trace max_kernel occupied_orbits positive_degree positive_cap 5 3 12 58 7 577 1857 519
+n d m trace max_kernel occupied_orbits positive_degree positive_cap 10 3 30 246 9 294 0 345
+n d m trace max_kernel occupied_orbits positive_degree positive_cap 17 7 119 4967 49 537 0 494
+n d m trace max_kernel occupied_orbits positive_degree positive_cap 27 10 270 22566 100 665 0 518
+PASS 6 graph laws and 1053 orbits, 20028 event tests

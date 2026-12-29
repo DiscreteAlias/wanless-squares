@@ -1,0 +1,9 @@
+Half step passes
+  K1 needed at most 91277/25000 and J costs 63121/7810 971272363/60492000
+  Coefficients for p, e, I at least 4048361/25000000 9/250 1639/100000
+Both m >= 200000 q and m >= max(175000 sqrt(q), 10000 q) pass
+  For k/m = 7 bounds on k p, k e, k S are 2/4725 2/595 2/385
+  For k/m = 5 bounds on k p, k e, k S are 49/625 49/9375 98/9375
+  For k/m = 2 bounds on k p, k e, k S are 49/3000 49/600 49/200
+Optional m >= max(35000 sqrt(q), 2500 q) also passes
+49 rational checks passed

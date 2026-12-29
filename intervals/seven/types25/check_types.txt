@@ -1,0 +1,3 @@
+bound and recursions passed for 12,231 interior fractions through denominator 200
+largest observed f(t) 146956408/327168747 at 113/177
+merge and quantitative lower bound passed for 562,475 pairs through common denominator 150

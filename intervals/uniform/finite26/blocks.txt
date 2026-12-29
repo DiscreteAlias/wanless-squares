@@ -1,0 +1,2 @@
+By sign of L and indicator of negative delta [((-1, 0), 5), ((-1, 1), 5), ((0, 0), 30), ((0, 1), 10), ((1, 0), 40), ((1, 1), 10)]
+PASS 100 binary block examples

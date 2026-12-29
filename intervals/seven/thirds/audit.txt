@@ -1,0 +1,3 @@
+PASS 2^20 draws, 1053 orbit sizes, 2576 degree, 125 transpose, 536 cap, 88 edge, 13 rectangle events
+high 4212 strict orbit tests, floor(10^12 * score gap) 2165608
+low 2106 strict orbit tests, floor(10^12 * score gap) 4680568

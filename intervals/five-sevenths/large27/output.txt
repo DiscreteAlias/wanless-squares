@@ -1,0 +1,12 @@
+Uniform X: quadratic costs p>0, p=0 12.065756632 18.160900000
+Outer: growth lower, size bound, p margin, p>0 cost 0.144462790 0.004450001 0.135104276 12.065903198
+Simple: p=0 cost, e margin, I margin 17.966700000 0.017000000 0.011899982
+Outer: growth lower, size bound, p margin, p>0 cost 0.141057860 0.008280001 0.130889109 12.238853958
+Wider: c, maximal e^2 coefficient 0.000000000 13.754319940
+Wider: c, maximal e^2 coefficient 0.247000000 13.784289428
+Wider: c, maximal e^2 coefficient 0.893000000 11.192759153
+Wider: mixed, I^2 coefficients 17.270191304 6.763356522
+Wider: eta, saving, e margin, I margin 0.001000000 0.145000000 0.001510204 0.036799993
+Wider: eta, saving, e margin, I margin 0.001300000 0.150000000 0.002310204 0.023839993
+Wider: eta, saving, e margin, I margin 0.001800000 0.160000000 0.005310204 0.002239993
+All exact rational inequalities passed.

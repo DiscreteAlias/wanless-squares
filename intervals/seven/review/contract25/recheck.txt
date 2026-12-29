@@ -1,0 +1,4 @@
+Score floor and cost ceiling 0.25659983557182237 0.4434001644281776
+Score floor and cost ceiling 0.06872129612808328 0.35985113244334527
+Growth floor 0.00346679130854904
+PASS 5490 arithmetic cases

@@ -1,0 +1,5 @@
+PASS strict degree, transpose and edge identities 11/8 117/20000 1069/1024 1043876333629/1000000000000
+score floor times 10^12 1043979075195 rectangle ratio floor 1043955331858
+PASS all 536 unit caps and 13 target inequalities
+empty pattern ratio floor 1043991510153 different from global score
+gap to cut floor times 10^12 102741566

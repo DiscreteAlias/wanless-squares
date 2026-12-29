@@ -1,0 +1,2 @@
+high 4212 strict orbit tests, floor(10^12 * score gap) 2165608
+low 2106 strict orbit tests, floor(10^12 * score gap) 4680568

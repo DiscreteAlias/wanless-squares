@@ -1,0 +1,5 @@
+PASS all residual kernels and cheapest edge locations at m = 1, 2, 4
+PASS 756 connected cycles including all 84 residual edge types
+PASS m = 1 q = 2, j = 1, 2940 residual edits, minimum excess = -1
+PASS m = 2 q = 2, j = 1, 47040 residual edits, minimum excess = 0
+PASS m >= 10000 q gives pair correction below 0.103 j m^2 and net excess above 0.896 j m^2

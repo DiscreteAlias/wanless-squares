@@ -80,6 +80,10 @@ python3 -m venv .venv
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
 
+## Interval computations for review
+
+The [interval checks](intervals/README.md) reproduce 58 numerical records, including two exact tests of a limitation at $3/8$. Run `make intervals` with Python 3.11+ and g++ for the full suite, or `make interval-law` for the two tests alone. These computations leave the graph reductions and earlier certificates to be reviewed separately. The Lean theorem above is specific to degree six.
+
 ## Scope and attribution
 
 Lunars Research developed the arguments with AI assistance. OpenAI models contributed to mathematical derivation, formalization, adversarial testing and writing. A separate Claude reconstruction contributed to the degree-six investigation. The formal statement, code and verification steps are available here for scrutiny. Internal checks do not establish priority or independent peer review.
