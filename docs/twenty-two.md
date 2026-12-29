@@ -236,4 +236,4 @@ The nonempty remainder has side at least one, forcing $m=2$. It is connected sin
 
 ## Reproduction and limits
 
-Run `make variable-shortfall` for the exact rational replay and [direct walk controls](../checks/rectangle_controls.py). The scalar checks apply throughout the stated interval. The small matrix controls test particular inequalities only. This is a mathematical proof for review. At $s=3$ it reduces the outstanding calculation to $d<66$. The proof gives no sharp estimate for the best connected graph, and its comparison constants need further improvement to reach larger values of $s/d$.
+Run `make variable-shortfall` for the exact rational replay and [direct walk controls](../checks/rectangle_controls.py). The scalar checks apply throughout the stated interval. The small matrix controls test particular inequalities only. This is a mathematical proof for review. At $s=3$ it reduces the [finite calculation](shortfall-three.md) to $d<66$. The proof gives no sharp estimate for the best connected graph, and its comparison constants need further improvement to reach larger values of $s/d$.

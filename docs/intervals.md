@@ -43,6 +43,8 @@ The [one-below proof](one-below.md) gives the maximum and all equality cases at 
 
 For $s=2$, the [two-deletion comparison](two-below.md) excludes quotient six. The [shortfall-two theorem](shortfall-two.md) gives $b=2d-2$ and the unique optimizer at every degree $d\ge3$. This uses the near-one argument, two implementations of the finite comparison, and the one-third theorem. It is independent of the missing historical interval certificates.
 
+For $s=3$ the [three-below theorem](shortfall-three.md) gives $b=2d-3$ and classifies all equality cases for $d\ge4$. At $5\le d\le65$ the proof uses 549 pairs of degree and residual quotient. This is an integer shortfall result. Scaling both parameters also scales the shortfall.
+
 ## Three exact ratios with fresh certificates
 
 At [three eighths](three-eighths.md), a conditional column inequality gives a way around the obstruction on p. 24 of Five Sevenths. A new [sharp terminal comparison](thirds-terminal.md) recovers the [two-thirds](earlier/Wanless-Peeling.pdf) classification. These proofs use the analytic removal and grouping arguments, with all required numerical witnesses [here](../intervals/three-eighths/). The original historical PDFs remain unchanged. The new two-thirds computation covers that exact ratio, leaving the neighboring interval dependencies below in place.
