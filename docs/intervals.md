@@ -21,6 +21,10 @@ $$
 
 The equality statement matters. Finding a construction with that score does not rule out other optimizers. At each subsequent step the new remainder must be checked anew.
 
+## A continuous interval from zero through 51/100
+
+The [combined proof](coupled-cuts.md) covers $q\ge2$, $0\le x\le51/100$. At positive remainder it gives $b=d+r$ and the full equality statement above. At zero all $q$ components are complete. The [dependency table](coupled-cuts.md#8-assembly-and-limits) specifies where each result is used. It does not require the missing Bridge or Path computations. The historical table below describes the separate route proposed in the earlier drafts.
+
 ## All remainders at large order
 
 The [common-neighbor proof](component-deficit.md) bounds the entire part outside complete components at every remainder. It forces at least one complete component when $n\ge9d^5/[80(d-1)^2]$ for $d\ge2$. On its own this does not force $q-1$ complete components. It also gives the exact cost of prescribing the number of components at divisible side. The counting argument is independent of the interval estimates. Its last corollary combines with the paired proof to bound the cost throughout both intervals.
@@ -103,7 +107,7 @@ Each row identifies the source of a proposed step in the combined interval. Poss
 | $[7/10,5/7]$ | [Five sevenths, pp. 1–17](Wanless-Five-Sevenths.pdf) | Later witnesses and checks included |
 | $[5/7,8/11]$ | [Paired proof](paired-transfer.md) | All required numerical witnesses included |
 
-The intervals meet at their endpoints. The [new interval around one half](half-cut.md) supplies a separate proof on the part $[197/400,51/100]$ of the Bridge row. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. The [one-third argument](Wanless-Third.pdf) gives a separate range starting at zero. The open intervals $(1/3,7499/20000)$ and $(8/11,21/22)$ also remain without full uniform coverage.
+The intervals meet at their endpoints. The [new interval around one half](half-cut.md) supplies a separate proof on the part $[197/400,51/100]$ of the Bridge row. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. With the [combined proof through $51/100$](coupled-cuts.md), the two intervals still lacking full uniform coverage by these assembled, replayable arguments are $(51/100,5/7)$ and $(8/11,21/22)$. Separate results apply at particular ratios and orders within them.
 
 ## Two ways to test the interpretation
 

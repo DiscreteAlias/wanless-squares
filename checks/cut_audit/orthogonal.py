@@ -118,26 +118,27 @@ def coefficients(a,b,offset,cost):
         r=[sum(p[k]*Q(comb(j,k),comb(9,k)) for k in range(min(j+1,len(p)))) for p in pieces]
         d=lcm(*[v.denominator for v in r])
         yield d,[int(v*d) for v in r]
-for name,lo,hi,e0,e1,zs,expected in [
-    ('high',45,51,0,395,[105],17608270561),('middle',45,51,30,395,[0,105],247640630),
-    ('near',45,50,6,30,[0],341160211),('early',50,51,6,10,[0],19567392),('late',50,51,10,30,[0],147908341)]:
-    grid=read(name)
-    xs=[Q(x) for x,_ in grid]
-    assert xs[0]==Q(lo,100) and xs[-1]==Q(hi,100) and xs==sorted(set(xs)) and Q(1,2) in xs
-    minimum=None;count=0
-    for ie,e in enumerate([e0,e1]):
-        for iz,z in enumerate(zs):
-            E=Q(e,1000);Z=Q(z,1000)
-            cost= E/4 if name=='high' else Q(221,100)*E*Z if name=='middle' else 2*E**2+Q(16,3)*E**3
-            arr=[aggregate(raw,len(zs),ie,iz,e,z) for _,raw in grid]
-            for ix,(a,b) in enumerate(zip(xs,xs[1:])):
-                vals=[[10**12*size[i],10**12*score[i],*arr[ix][i],*arr[ix+1][i]] for i in range(len(orbits))]
-                for j,(den,r) in enumerate(coefficients(a,b,2 if name=='high' else 1,cost)):
-                    for i,v in enumerate(vals):
-                        p=sum(x*y for x,y in zip(v,r))
-                        assert p>0
-                        cur=(p//(size[i]*den),e,z,str(a),str(b),j,i)
-                        if minimum is None or cur<minimum:minimum=cur
-                        count+=1
-    print(name,count,minimum)
-    assert expected==minimum[0]
+if __name__ == '__main__':
+    for name,lo,hi,e0,e1,zs,expected in [
+        ('high',45,51,0,395,[105],17608270561),('middle',45,51,30,395,[0,105],247640630),
+        ('near',45,50,6,30,[0],341160211),('early',50,51,6,10,[0],19567392),('late',50,51,10,30,[0],147908341)]:
+        grid=read(name)
+        xs=[Q(x) for x,_ in grid]
+        assert xs[0]==Q(lo,100) and xs[-1]==Q(hi,100) and xs==sorted(set(xs)) and Q(1,2) in xs
+        minimum=None;count=0
+        for ie,e in enumerate([e0,e1]):
+            for iz,z in enumerate(zs):
+                E=Q(e,1000);Z=Q(z,1000)
+                cost= E/4 if name=='high' else Q(221,100)*E*Z if name=='middle' else 2*E**2+Q(16,3)*E**3
+                arr=[aggregate(raw,len(zs),ie,iz,e,z) for _,raw in grid]
+                for ix,(a,b) in enumerate(zip(xs,xs[1:])):
+                    vals=[[10**12*size[i],10**12*score[i],*arr[ix][i],*arr[ix+1][i]] for i in range(len(orbits))]
+                    for j,(den,r) in enumerate(coefficients(a,b,2 if name=='high' else 1,cost)):
+                        for i,v in enumerate(vals):
+                            p=sum(x*y for x,y in zip(v,r))
+                            assert p>0
+                            cur=(p//(size[i]*den),e,z,str(a),str(b),j,i)
+                            if minimum is None or cur<minimum:minimum=cur
+                            count+=1
+        print(name,count,minimum)
+        assert expected==minimum[0]

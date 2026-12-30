@@ -42,6 +42,8 @@ cut-audit: coverage
 	build/diagonal-audit
 	$(PYTHON) -I -B checks/cut_audit/cut_descent_audit.py
 	$(PYTHON) -I -B checks/cut_audit/orthogonal.py
+	$(PYTHON) -I -B checks/cut_audit/interiors.py
+	$(PYTHON) -I -B checks/cut_audit/slope_alt.py
 	$(PYTHON) -I -B checks/cut_audit/scalar.py
 
 supplier-loss: coverage
