@@ -1,0 +1,4 @@
+d=2 m=1 matrices=3 first=10 pairs=30 K<d-1=0 and tight=0 h<0=0 x!=y=20 fractional z=0 x*y>0=10 x+y=0=0 least terminal slack=0 least first slack=0
+d=3 m=1 matrices=69 first=709 pairs=2729 K<d-1=15 and tight=15 h<0=1596 x!=y=978 fractional z=1088 x*y>0=2519 x+y=0=0 least terminal slack=0 least first slack=0
+d=3 m=2 matrices=491 first=6311 pairs=48078 K<d-1=0 and tight=0 h<0=1912 x!=y=30952 fractional z=16658 x*y>0=47020 x+y=0=0 least terminal slack=0 least first slack=0
+d=4 m=1 matrices=86955 first=1145537 pairs=4294289 K<d-1=260 and tight=120 h<0=4217100 x!=y=2620179 fractional z=3252029 x*y>0=4293645 x+y=0=0 least terminal slack=0 least first slack=0

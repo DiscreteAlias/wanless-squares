@@ -1,6 +1,6 @@
 # Four below a multiple of the degree
 
-[First calculation](../checks/shortfall_four.cpp) · [Second calculation](../checks/four_replay.cpp) · [Direct controls](../checks/shortfall_four_graphs.py) · [Verification](verification.md)
+[First calculation](../checks/shortfall_four.cpp) · [Second calculation](../checks/four_replay.cpp) · [Direct controls](../checks/shortfall_four_graphs.py) · [Independent checks](four-audit.md) · [Verification](verification.md)
 
 **Computer-assisted theorem for review.** Let $d\ge5$, $q\ge1$, $m=d-4$ and $n=qd+m$, all integers. For simple $d$-regular bipartite graphs on $n$ vertices per shore,
 $$

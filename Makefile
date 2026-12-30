@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit
 
 check:
 	$(PYTHON) -B verify.py
@@ -22,7 +22,19 @@ replay:
 	$(MAKE) variable-shortfall
 	$(MAKE) shortfall-three
 	$(MAKE) joint-deficiency
-	$(MAKE) shortfall-four
+	$(MAKE) four-audit
+
+four-audit: shortfall-four
+	$(PYTHON) -I -B checks/four_audit/small_cases.py
+	$(PYTHON) -I -B checks/four_audit/unsaturated.py
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/four_audit/paired.cpp -o build/audit-paired
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/four_audit/moved.cpp -o build/audit-moved
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/four_audit/tail.cpp -o build/audit-tail
+	build/audit-paired > build/audit-paired.txt
+	cmp checks/four_audit/paired.txt build/audit-paired.txt
+	build/audit-moved > build/audit-moved.txt
+	build/audit-tail < build/audit-moved.txt > build/audit-tail.txt
+	cmp build/four-profiles.txt build/audit-tail.txt
 
 shortfall-four: coverage
 	$(PYTHON) -I -B checks/shortfall_four_graphs.py
