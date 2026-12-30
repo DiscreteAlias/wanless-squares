@@ -1,6 +1,6 @@
 # What earlier deletions pay for a concentrated shortage
 
-[Bound for every prefix](deficiency-growth.md) · [Repair](indirect-repair.md) · [Matrix tests](../checks/supplier_loss.py)
+[Concentration theorem](concentration.md) · [Bound for every prefix](deficiency-growth.md) · [Repair](indirect-repair.md) · [Matrix tests](../checks/supplier_loss.py)
 
 **Theorem for review.** A line that loses edges to several earlier groups pays a trace cost determined by the common neighbors of its suppliers. The bound below works at every quotient, for any matched cut and any subdivision of its first side. In particular the first side may contain the entire history before the last deletion. The calculation has no error proportional to the number of deletions.
 

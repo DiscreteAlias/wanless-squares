@@ -23,7 +23,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | How robust are the five- and six-below comparisons? | [Quarter cutoff, direct matrix tests and alternative estimates](docs/five-six-audit.md) | `make five-six-review` |
 | How much trace can earlier deletions remove? | [Uniform score and residual degree bounds](docs/deficiency-growth.md) | `make deficiency-growth` |
 | Seven below a multiple | [Maximum, equality, mixed walks and removal of two lines](docs/shortfall-seven.md) | `make shortfall-seven` · `make shortfall-seven-audit` |
-| What does it cost to concentrate shortages? | [Supplier overlap and the cost across all earlier groups](docs/supplier-loss.md) | `make supplier-loss` |
+| What does it cost to concentrate shortages? | [Supplier overlap](docs/supplier-loss.md) · [Concentration and small cuts](docs/concentration.md) | `make supplier-loss` |
 | Which deficiencies can survive regularization? | [Direct and indirect repair using both shores](docs/indirect-repair.md) | `make indirect-repair` |
 | Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
 | All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
