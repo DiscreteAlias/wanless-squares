@@ -1,6 +1,6 @@
 # Three below a multiple of the degree
 
-[Finite proof](../checks/shortfall_three.cpp) · [Second implementation](../checks/three_replay.cpp) · [Verification](verification.md) · [Uniform range](twenty-two.md)
+[Finite proof](../checks/shortfall_common.hpp) · [Second implementation](../checks/shortfall_replay_common.hpp) · [Verification](verification.md) · [Uniform range](twenty-two.md)
 
 **Computer-assisted theorem for review.** Let $d\ge4$, $q\ge1$, $m=d-3$ and $n=qd+m$, all integers. In a simple $d$-regular bipartite graph on $n$ vertices per shore the largest possible number of four-cycles is
 

@@ -47,6 +47,8 @@ For $s=3$ the [three-below theorem](shortfall-three.md) gives $b=2d-3$ and class
 
 At $(d,s)=(9,4)$ the [joint deficiency argument](joint-deficiency.md) gives $b=14$ and every equality case for all quotients. It avoids the missing interval certificates. This calculation does not extend automatically to multiples of degree nine.
 
+The [shortfall-four theorem](shortfall-four.md) extends the conclusion to $b=2d-4$ and classifies all equality cases for $d\ge5$, with no dependence on the missing historical certificates. The outer calculation covers degrees 7 through 87. The complementary calculation uses four additional quotient-two comparisons.
+
 ## Three exact ratios with fresh certificates
 
 At [three eighths](three-eighths.md), a conditional column inequality gives a way around the obstruction on p. 24 of Five Sevenths. A new [sharp terminal comparison](thirds-terminal.md) recovers the [two-thirds](earlier/Wanless-Peeling.pdf) classification. These proofs use the analytic removal and grouping arguments, with all required numerical witnesses [here](../intervals/three-eighths/). The original historical PDFs remain unchanged. The new two-thirds computation covers that exact ratio, leaving the neighboring interval dependencies below in place.
