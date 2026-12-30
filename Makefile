@@ -222,7 +222,8 @@ interval-checks: coverage
 	$(PYTHON) -B verify.py --coverage
 
 coupled: coverage
-	$(PYTHON) -I -B intervals/coupled/prove.py top
+	$(PYTHON) -I -B intervals/coupled/prove.py
+	$(PYTHON) -I -B intervals/coupled/interpolate.py
 
 three-eighths: coverage
 	$(PYTHON) -I -B intervals/three-eighths/reconstruct.py

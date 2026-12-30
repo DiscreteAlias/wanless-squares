@@ -24,7 +24,7 @@ The optional `make shortfall-seven-audit` uses four processes and C++17. It can 
 
 Run `make half-cut` for the [interval around one half](half-cut.md). This uses only the Python standard library. Expect 2,700 nonnegative scalar coefficients, 131 of them zero, then 268,800 strictly positive coefficients on 64 segments. The second program for the interval must reproduce all five scaled minimum values in the proof by interpolation. Both programs read the same [integer witnesses](../intervals/half-cut/). This target runs as part of `make intervals`. The accompanying small-cut checks run under `make supplier-loss`. The grouping, order comparison, repair, removal and graph interpretation require mathematical review.
 
-Run `make coupled` for the [deletion comparisons](coupled-cuts.md). The first comparison uses 483,840 strict Bernstein coefficients. This runs under `make intervals`.
+Run `make coupled` for the [deletion comparisons](coupled-cuts.md). Two implementations verify 1,102,080 strict Bernstein coefficients for the cut with a charge for moving lines. This runs under `make intervals`.
 
 Run `make hole-slope` with SymPy for the [sharper signed removal bound](hole-slope.md). Expect 118 accepted patches of the scalar inequality. The integrated crossing estimate and use of the support sizes require mathematical review. This target runs under `make replay`.
 
