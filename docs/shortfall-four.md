@@ -176,6 +176,8 @@ The 17 outer survivors were at degrees 11, 12 and 13 with counts 10, 3 and 4. Th
 
 Run `make shortfall-four`. The summary and detailed tables are compared byte for byte. The two calculations share the mathematical estimates. The second uses the alternative first-step and moving-group arithmetic from the [shortfall-three replay](../checks/shortfall_replay_common.hpp), scanning every integral hole difference through degree 23. At larger degrees it uses the vertices of the feasible polygon, forming the two cut inequalities directly. The [small controls](../checks/shortfall_four_graphs.py) check (1) on 74,088 binary block pairs with the required row domination and count the squares in 168 constructions.
 
+The [direct terminal census](../checks/shortfall_four.cpp) also checks both the coarse and the priced estimates on 245,821 labeled matrices with $d=3,\ m=2$, a heaviest leading square and at least one hole in that square. This test extends beyond the quarter hypothesis. If $\lceil e/d\rceil=d$, swapping forces $x=y=0$ and only the $00$ corner can have weight. The code treats this case explicitly. A [regular example on side 23](joint-deficiency.md#a-graph-with-the-same-hole-counts) separates realization of the hole counts from attainment of the old upper scores.
+
 ## 6. Equality and scope
 
 At $Q=1$ the remaining side $d+m<2d$ forces connectedness, since each component needs at least $d$ vertices on each shore. Complement it to degree $m$ on side $2m+4$.

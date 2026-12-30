@@ -29,6 +29,7 @@ shortfall-four: coverage
 	mkdir -p build
 	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/shortfall_four.cpp -o build/shortfall-four
 	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/four_replay.cpp -o build/four-replay
+	build/shortfall-four --controls
 	build/shortfall-four build/four-profiles.txt > build/four-scores.txt
 	build/four-replay build/four-profiles-r.txt > build/four-replay.txt
 	cmp build/four-scores.txt build/four-replay.txt

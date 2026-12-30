@@ -128,4 +128,10 @@ For the stored obstruction the old first score $260$ falls to $117$, so $117+493
 
 Consequently $Q=1$. Complementing on side 14 now forces the stated equality case, and $T=4C_4+nd(2d-1)$ gives the count.
 
+### A graph with the same hole counts
+
+The [direct control](../checks/shortfall_four.cpp) gives a degree-nine graph on side 23 in `witness()`. Each integer is one row, with bit zero denoting column zero. Delete the first nine rows and columns twice. The two chosen squares have 13 and 17 holes. They are heaviest, as checked by enumerating every nine-column set at both steps and taking the nine largest row counts against each set. The final five-square has ten holes. Thus $c=13,\ e=h=17,\ f=10$ really can occur.
+
+The actual scores are $-1491,-1483$ and the final trace loss is 530. The resulting trace is 3,764 below the target, a difference of 941 four-cycles. The original $+93$ belongs to the relaxed score calculation. This graph realizes the hole counts only.
+
 The joint inequalities hold for variable parameters. The finite exclusion here uses $(9,4)$ specifically. Neither general shortfall four nor uniform disconnection follows. The [subsequent shortfall-four argument](shortfall-four.md) uses the support constraint even for $h<e$ and closes that family at all degrees. Propagating the full prefix constraints across multiple deletions is still open.

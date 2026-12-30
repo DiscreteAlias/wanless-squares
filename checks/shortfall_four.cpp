@@ -35,6 +35,8 @@ struct Four : Comparison {
 
     // Relax to a common maximum for the two single-active corners.
     I basic(I e,I h,I f) {
+        // Outside quarter removal the census can have no possible crossing.
+        if (ceildiv(e,d)==d) check(h==-e);
         auto key=std::make_pair(e,min(m,f));
         auto it=cache.find(key);
         if (it==cache.end()) {
@@ -51,6 +53,7 @@ struct Four : Comparison {
                 v1=max(v1,v+max(X,Y));
                 v2=max(v2,v+X+Y-4*a*b);
             }
+            if (ceildiv(e,d)==d) v1=v2=0; // Only the 00 corner has weight.
             check(min({v0,v1,v2})>=0);
             it=cache.emplace(key,Triple{v0,v1,v2}).first;
         }
@@ -194,10 +197,133 @@ struct Four : Comparison {
         else std::cout<<worst<<"\n";
     }
 };
+
+// Direct controls. A bit in position j denotes a neighbor in column j.
+using Matrix = std::vector<unsigned>;
+I weight(unsigned x) {
+    I result=0;
+    for (;x;x&=x-1) ++result;
+    return result;
+}
+I trace(const Matrix& a) {
+    I sum=0;
+    for (unsigned x : a) for (unsigned y : a) sum+=sq(weight(x&y));
+    return sum;
+}
+
+// For every set of d columns, choose the d heaviest rows against it.
+// Use complements of the neighborhoods only implicitly in the bit masks.
+I fewest_holes(const Matrix& a,I d) {
+    const I n=a.size();
+    check(0<d && d<n && n<=23);
+    I best=0;
+    std::vector<I> counts(n);
+    auto select=[&](auto&& self,I i,I left,unsigned columns)->void {
+        if (left) {
+            for (;i<=n-left;++i) self(self,i+1,left-1,columns|(1u<<i));
+            return;
+        }
+        for (I j=0;j<n;++j) counts[j]=weight(a[j]&columns);
+        std::sort(counts.rbegin(),counts.rend());
+        I total=0;
+        for (I j=0;j<d;++j) total+=counts[j];
+        best=max(best,total);
+    };
+    select(select,0,d,0);
+    return d*d-best;
+}
+
+void witness() {
+    const Matrix graph{
+        786940,4719097,3146227,4456935,4194799,262623,524735,1048959,2097407,
+        1046528,3404288,5498368,6540800,1023488,998912,3309056,5307904,2227712,
+        7365161,6595666,5031046,2038020,3872792
+    };
+    for (unsigned x : graph) check(weight(x)==9 && !(x>>23));
+    for (I j=0;j<23;++j) {
+        I count=0;
+        for (unsigned x : graph) count+=(x>>j)&1u;
+        check(count==9);
+    }
+    Matrix middle,tail;
+    for (I i=9;i<23;++i) middle.push_back(graph[i]>>9);
+    for (I i=9;i<14;++i) tail.push_back(middle[i]>>9);
+    auto holes=[](const Matrix& a) {
+        I e=81;
+        for (I i=0;i<9;++i) e-=weight(a[i]&511);
+        return e;
+    };
+    check(holes(graph)==13 && fewest_holes(graph,9)==13);
+    check(holes(middle)==17 && fewest_holes(middle,9)==17);
+    I c=126,f=25;
+    for (unsigned x : middle) c-=weight(x);
+    for (unsigned x : tail) f-=weight(x);
+    check(c==13 && f==10 && 20+f-c==17);
+    check(trace(graph)-trace(middle)-6561==-1491);
+    check(trace(middle)-trace(tail)-6561==-1483);
+    check(625-trace(tail)==530 && trace(graph)-2*6561-885==-3764);
+    Four test(9,4);
+    check(test.conditioned(c,8)==403 && test.conditioned(c,5)==65);
+    check(test.terminal(c,17,17,f)==294);
+    std::cerr<<"Regular (13,17) profile, trace gap -3764\n";
+}
+
+void census() {
+    Four test(3,1);
+    I total=0,greedy=0,saturated=0;
+    std::map<std::array<I,3>,I> bounds;
+    Matrix v(5);
+    auto visit=[&](auto&& self,I i)->void {
+        if (i<5) {
+            for (unsigned row=0;row<32;++row) if (weight(row)<=3) {
+                v[i]=row;
+                self(self,i+1);
+            }
+            return;
+        }
+        for (I j=0;j<5;++j) {
+            I count=0;
+            for (unsigned x : v) count+=(x>>j)&1u;
+            if (count>3) return;
+        }
+        ++total;
+        const I top=weight(v[0]&7)+weight(v[1]&7)+weight(v[2]&7);
+        if (top==9) return;
+        for (unsigned cols=1;cols<32;++cols) if (weight(cols)==3) {
+            I a=0,b=0,c=0;
+            for (unsigned row : v) {
+                I x=weight(cols&row);
+                if (x>a) std::swap(a,x);
+                if (x>b) std::swap(b,x);
+                c=max(c,x);
+            }
+            if (a+b+c>top) return;
+        }
+        ++greedy;
+        const Matrix tail{v[3]>>3,v[4]>>3};
+        I c=15;
+        for (unsigned row : v) c-=weight(row);
+        const I e=9-top,f=4-weight(tail[0])-weight(tail[1]),h=f+2-c;
+        if (h==e) ++saturated;
+        std::array<I,3> key{e,c,h};
+        if (!bounds.count(key))
+            bounds[key]=min(test.basic(e,h,f),test.terminal(c,e,h,f));
+        check(trace(v)-trace(tail)-81<=bounds.at(key));
+    };
+    visit(visit,0);
+    check(total==6474726 && greedy==245821 && saturated==4896 && bounds.size()==111);
+    std::cerr<<"Terminal matrices "<<greedy<<", saturated "<<saturated
+             <<", profiles "<<bounds.size()<<"\n";
+}
 }
 
 int main(int argc,char** argv) {
     check(argc==2);
+    if (std::string(argv[1])=="--controls") {
+        witness();
+        census();
+        return 0;
+    }
     std::ofstream out(argv[1]);
     check(bool(out));
     for (I d=7;d<=87;++d) {
