@@ -125,3 +125,59 @@ $$
 Indeed the new outgoing edges are counted by $p$ less the moved row shortages and the common rectangle. The moved column shortages count the outgoing edges that cease to cross.
 
 Estimate (3) allows movement, whereas the target $d^2/1000$ concerns a fixed-size cut. To return to fixed size we next compare $G(x)$ with $G(v)$ and use optimality. The argument does not require every deletion history in a general subregular matrix to meet the target.
+
+## 4. Returning to the prescribed size
+
+**Cut lemma.** For $1/3\le x\le.45$, suppose a maximizer satisfies (3). If for every grid increment $0<p<.02$ we have
+$$
+ G(x)-G(x-p)>p^3, \tag{4}
+$$
+then the minimizing cut has $p=c=0$.
+
+Here is the extension of [the small-cut calculation](concentration.md#5-no-small-nonzero-cut-near-one-half). Use its notation and equations (2)–(5), with the first choice of charges, so $B=0$ there. The cut has $p<.02$, $47/150<v\le.45$. Hence $L=1-v-v^2\ge.3475$, $\omega=1-v/2<.844$. If $p$ or $c$ is positive then $d\ge3$ by integrality. Otherwise we are done.
+
+Write $F=\max f,H=\max g$ on the second side at the minimizing cut and $a=\max\alpha,b=\max\beta$ on the first side. Swapping lines gives $a+F,b+H\le1$. Growing the first side by one row and column gives $F+H\le1.30$, since $v>0$. If $p>0$, shrinking gives $a+b\le.70$. In either move the common edge only helps. Set $\gamma=1.10$.
+
+For the preliminary estimate use the paired exterior caps
+$\max(a/2,\omega H),\max(b/2,\omega F)$.
+For $p>0$ we may also use $\max(a,\omega H),\max(b,\omega F)$ in the final charge. In both cases the sum is at most $\gamma$ by the four choices of active arguments and the swap and move bounds. Each is at most $.844$. Raise them to sum $\gamma$ within $[.256,.844]$. On an edge use $y+z\le M+yz/M$ for charges in $[0,M]$. Products on each orientation integrate to at most $\omega c^2/2$ preliminarily and $\omega c^2$ for the full charge. For instance $\int_X\alpha g\le c^2$ by dropping the edge indicator. The reciprocal sum of the caps is at most $1/.256+1/.844$. The two error coefficients are thus at most $2.16$ and $4.30$ respectively.
+
+Equation (2) of the cited proof gives the first-square deficit
+$$
+ C\le p+4(1.10-.3475+4.66c)c\le p+3.13c<.02.
+$$
+The last step uses (3). Its grouping now gives internal crossing mass $I$ with $s=c+I\le C$.
+
+* For $p>0$ the internal brackets are at most $.85$ by preference and the shrinking bound. Their product contribution is at most $s^2/.85$ since each bracket is bounded by the line's total outgoing degree. With the full exterior caps, (4) here and equation (4) there yield
+  $$
+  .2475c+.15I < [1.10(p+s)+.5I+s/.85]s+6.80c^2\le .119s,
+  $$
+  impossible even if $s=0$.
+* For $p=0$ we have $v=x\ge1/3$. Use $\rho=.82,\xi=.14$ in [the integer-side estimate](concentration.md#integer-first-side-p0). The two charge bounds $u,u'$ sum to at most $\gamma$ by $F+H\le1.30$ and $.14+.844<\gamma$. Thus $A_r,A_c\ge.256$ and $A_r+A_c\ge1.10$. Their reciprocal sum is at most $1/.256+1/.844<5.10$. Suppose $c>0$, put $j=I/c\in[0,2.13]$ and $U=5.10+2.44j$. Since $J_r\le c/A_r+I/.82$ and likewise for columns, $J_r+J_c\le cU$ and $J_rJ_c\le c^2U^2/4$. Equations (4) and (5) there would force
+  $$
+  .2475+.18j\le .006\big[(2.17(.82)+1.10)(1+j)^2+.5j^2+2.5
+  +(.8528(1+j)+.844)U+.82U^2/4\big].
+  $$
+  At $0$ and $2.13$ the left exceeds the right by more than $.085$. Convexity of the right side excludes the whole interval.
+
+This proves the lemma. The [rational checks](../intervals/coupled/charges.py) also enumerate 11,970 pairs of sorted lists on small grids for the move in Section 3.
+
+At $p=c=0$ trace is additive. The side $k$ has trace at most $k$, with equality precisely for complete units by the singular value cap, or by pairwise row overlaps being zero or one. Optimality forces equality here and an optimum on the remaining side $1+x$, which cannot split. Thus there are exactly $q-1$ complete components. Complementation on the remainder gives the converse and the exact recurrence
+$$
+ \mathcal M(n,d)=qd^4-r^4+\mathcal M(d+r,r).
+$$
+
+## 5. Where a smaller complete component suffices
+
+Write $v=x-p$. If some degree-$vd$ optimizer at side $d+vd$ has a complete component, then $G(v)=\mathcal M(d,vd)/d^4$. The [fixed-side extension](cut-descent.md#3-a-fixed-side-comparison) gives $G(x)-G(v)\ge4v^2p^2+p^4>p^3$ since $v>47/150$.
+
+First, this excludes **both** new intervals from the least degree of a counterexample to $b<3d$ taken over all ratios. Indeed $d+vd>3vd$, so at smaller degree $vd$ there must be a complete component. The same conclusion holds for a least-degree counterexample to full disconnection. For an unconditional interval theorem one must also handle cases where the child's ratio lies outside the interval being proved.
+
+**Reduction of $[2/5,9/20]$ to $J$.** Assuming the conclusion on $J$, induct on $d$ for $[2/5,9/20]$. If $v\ge.4$, the child has quotient three with remainder ratio $1/v-2$ in $[2/9,1/2]$. Apply the [one-third theorem](Wanless-Third.pdf), the conclusion on $J$, the [paired theorem](paired-transfer.md) on $[3/8,2/5]$, the induction hypothesis at the smaller degree on $[2/5,9/20]$, or the [half theorem](half-cut.md) as appropriate. There is no induction on the ratio.
+
+If $v<.4$, then $.38<v<.4$. The [bridge calculation](paired-transfer.md#3-paying-for-movement-on-y) on the child at $z=1/v-2$ gives a heaviest $v$-square with missing mass below $.018v^2$. Its proof of that bound depends only on $v\in[3/8,2/5]$. The enlargement to $x$ remains legal since $v(1-x)-.018v^2>x^2$, even using $v\ge3/8$, $v\le2/5$ and $x\le.45$ separately. The same integral packing gives
+$$
+ \frac{G(x)-G(v)}p\ge
+ \frac{4v^2}{1-v}\left[(1-2v)(3v-1)-.018(5v^2+x^2+(1-v)(x+v))\right]>.0051 .
+$$
+Indeed the bracket increases in $v$ by its derivative $5-12v-.018(8v+1-x)>0$ and decreases in $x$. Evaluate at $3/8,.45$. This proves (4) in this case. If $v\le1/3$ in the lower interval, the child has quotient four and remainder ratio $1/v-3<9/47$, so the one-third result suffices. This leaves only $1/3<v<3/8$ for the lower interval.

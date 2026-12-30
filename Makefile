@@ -222,6 +222,7 @@ interval-checks: coverage
 	$(PYTHON) -B verify.py --coverage
 
 coupled: coverage
+	$(PYTHON) -I -B intervals/coupled/charges.py
 	$(PYTHON) -I -B intervals/coupled/prove.py
 	$(PYTHON) -I -B intervals/coupled/interpolate.py
 
