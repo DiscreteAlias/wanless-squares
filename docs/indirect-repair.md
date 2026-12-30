@@ -95,7 +95,7 @@ W\le c(G+L),\qquad c\le(d+m)(G+L)/2\le4d^2/75.
 $$
 Dividing the left side of (4) by $cd^2$ gives at most $2/15+24/75+16(4/75)^2/3<12/25$, impossible. Also **$c>3d/25$**. Otherwise $W\le2c^2$ and the left side divided by $c$ is at most $12d^2/25+12d/25+48/625<4\phi+8m-1$. For $Q=2$, $c$ is exactly the number of holes in the first heaviest square.
 
-These are necessary conditions. For $Q\ge3$ they restrict the shortages accumulated before the last square. They do not exclude every such history. The next problem is to charge the compulsory concentration in (4) against the prior score when the shortage comes from several preceding blocks.
+These are necessary conditions. For $Q\ge3$ they restrict the shortages accumulated before the last square. They do not exclude every such history. The [supplier loss](supplier-loss.md) charges this concentration against the prior score. The [descent argument](cut-descent.md) shows when it forces a smaller counterexample.
 
 ## 4. Direct controls
 

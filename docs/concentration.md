@@ -1,6 +1,6 @@
 # Concentration from one group and the cost of moving lines
 
-[Supplier inequality](supplier-loss.md) · [Grouping argument](earlier/Wanless-Bands.pdf#page=7) · [Arithmetic](../checks/concentration.py)
+[Supplier inequality](supplier-loss.md) · [Descent to smaller degree](cut-descent.md) · [Grouping argument](earlier/Wanless-Bands.pdf#page=7) · [Arithmetic](../checks/concentration.py)
 
 **Results for review.** Give each vertex mass $1/d$ and let $A$ be a degree-one optimizer of side $q+x$ in these units, with integer $q\ge2$ and $0<x<1$. Use whole vertices for cuts. Write $k=q-1$. Take a cut of sizes $k,1+x$ minimizing the crossing mass $c$ in one direction. Write $P$ for the first square.
 

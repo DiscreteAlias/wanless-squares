@@ -33,6 +33,8 @@ The [eventual recurrence](connected-period.md) is also independent of the interv
 
 The [score and order comparison](deficiency-growth.md) bounds the trace removed over arbitrarily many deletions and gives a test for concentrated deficiencies. The [seven-below proof](shortfall-seven.md) gives $b=2d-7$ for every $d\ge8$ at remainder $d-7$ and classifies the residual component. The finite proof runs in `make shortfall-seven`, included in `make intervals`. These arguments leave general disconnection open.
 
+The [cut descent](cut-descent.md) forces a smaller counterexample to full disconnection if a counterexample on $[1/3,3/5]$ has a matched cut with at most $d^2/1000$ crossing edges each way at the prescribed sizes. For the weaker $b<3d$ target, the same descent works up to $1/2$. Finding a cut this small remains an additional problem.
+
 ## An interval around one half
 
 The [small-cut proof and certificates](half-cut.md) give $b=d+r$ and the recursive equality statement throughout $[9/20,51/100]$ at every quotient. The [supplier bound](supplier-loss.md) measures the overlap of earlier groups and gives a [separate necessary concentration](concentration.md) on $[1/3,3/5]$ for sufficiently small positive cuts. The proof at one half uses the change of cut and two new exact replays, independent of the missing Bridge and Path certificates. Use `make half-cut supplier-loss`.

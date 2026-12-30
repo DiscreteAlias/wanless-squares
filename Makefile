@@ -32,6 +32,7 @@ replay:
 supplier-loss: coverage
 	$(PYTHON) -I -B checks/supplier_loss.py
 	$(PYTHON) -I -B checks/concentration.py
+	$(PYTHON) -I -B checks/cut_descent.py
 
 indirect-repair: coverage
 	mkdir -p build
