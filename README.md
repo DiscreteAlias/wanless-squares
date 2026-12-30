@@ -4,7 +4,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 
 [Degree-six proof](docs/degree-six.md) · [Lean source and checks](degree-six/README.md) · [One-third manuscript](docs/Wanless-Third.pdf) · [Interval papers](docs/intervals.md) · [Verification](docs/verification.md) · [Related work](docs/related-work.md)
 
-**Status · 29 December 2026.** The result for degree six is proved in Lean 4.19.0. The general-degree work consists of a one-third manuscript and computer-assisted arguments for additional ranges. The proposed interval from $2/5$ to $5/7$ relies on earlier certificates outside the current replay. External mathematical review is pending. The unrestricted problem remains open.
+**Status · 30 December 2026.** The result for degree six is proved in Lean 4.19.0. The general-degree work consists of a one-third manuscript and computer-assisted arguments for additional ranges. The proposed interval from $2/5$ to $5/7$ relies on earlier certificates outside the current replay. External mathematical review is pending. The unrestricted problem remains open.
 
 | Question | Where to start | Reproduction |
 |---|---|---|
@@ -12,7 +12,8 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | All orders one below a multiple of $d$ | [Exact maximum and all equality cases](docs/one-below.md) · [Removal lemma](docs/quarter-removal.md) · [Fixed shortfalls](docs/near-multiples.md) | `make one-below` |
 | Every quotient near the next multiple | [Uniform proof for $21/22\le r/d<1$](docs/twenty-two.md) | `make variable-shortfall` · `make outer` |
 | Two below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-two.md) · [Quotient six](docs/two-below.md) | `make shortfall-two` · `make two-below` |
-| Three below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-three.md) · [Limit at shortfall four](docs/shortfall-three.md#8-what-still-fails-for-varying-shortfall) | `make shortfall-three` |
+| Three below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-three.md) · [Old shortfall-four obstruction](docs/shortfall-three.md#8-what-still-fails-for-varying-shortfall) | `make shortfall-three` |
+| How do two successive deletions constrain one another? | [Joint deficiencies and every order $n=9q+5$ at degree nine](docs/joint-deficiency.md) | `make joint-deficiency` |
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
 | Connected maximum and fixed component counts at large orders | [Recurrence and equality](docs/connected-period.md) · [Block tests](checks/connected_period.py) | `make connected-period` |
