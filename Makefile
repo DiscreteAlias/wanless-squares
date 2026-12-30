@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review
 
 check:
 	$(PYTHON) -B verify.py
@@ -24,6 +24,15 @@ replay:
 	$(MAKE) joint-deficiency
 	$(MAKE) four-audit
 	$(MAKE) -j3 shortfall-five shortfall-six shortfall-six-audit
+	$(MAKE) five-six-review
+
+five-six-review: coverage
+	$(PYTHON) -I -B checks/quarter_audit.py
+	$(PYTHON) -I -B checks/small_closure.py
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/intermediate_graphs.cpp -o build/intermediate-graphs
+	build/intermediate-graphs
+	$(PYTHON) -I -B checks/check_five_six.py checks
 
 shortfall-six-audit: coverage
 	mkdir -p build

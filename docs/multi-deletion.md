@@ -159,7 +159,7 @@ If an upper score $S'$ for the preceding deletions is strictly below $B(c,e)$, t
 
 ## 5. Finite comparison
 
-Run `make shortfall-five`. The [summary](../checks/five-scores.txt) covers $Q=2$ separately and $3\le Q\le18$ as a group. There are 209 rows for 1,841 inputs counting multiplicities. The inner and outer lists both contain $(d,s,Q)=(10,5,2)$. The following tests are necessary for a surviving maximizer.
+Run `make shortfall-five`. The [summary](../checks/five-scores.txt) covers $Q=2$ separately and $3\le Q\le18$ as a group. There are 209 rows for 1,739 inputs counting multiplicities, or 1,738 distinct triples. The inner and outer lists both contain $(d,s,Q)=(10,5,2)$. The following tests are necessary for a surviving maximizer.
 
 1. At each allowed starting quotient initialize the first step with $j=t$ using the minimum of $L(t,t)$ and the two [first-step evaluations](shortfall-three.md#2-deletion-states). Keep the largest upper score for each $(k,c)$. A larger upper score can only expand the allowed transitions. For the intermediate steps at $d\le29$, enumerate all $t,j$ of Section 2 and add the least of $L(t,j)$, (4) and (5), initially with $K=d$. Save the states just before the penultimate step. At $d\ge30$ use the cheaper [common-slope propagation](shortfall-four.md#2-earlier-deletions-at-a-common-slope), adding $L(U,j)$ for $\max(-U,2-2c,-c)\le j\le U$.
 2. Follow the [four-below terminal comparison](shortfall-four.md#5-integer-certificate) through its coarse test. In detail, enumerate $h\ge\max(-U,H-c)$ through $U$, $0\le f=c+h-H\le m^2$, with
