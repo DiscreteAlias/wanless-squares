@@ -29,6 +29,10 @@ The [two-block proof](uniform-components.md) lowers the general order bound to $
 
 The [eventual recurrence](connected-period.md) is also independent of the interval arguments. It describes the best connected score, or the best score at any prescribed number of components, relative to the score one step smaller. It includes an [open question about connected loss](connected-period.md#4-a-sharper-question-for-small-orders).
 
+## Bounds for several deletions
+
+The [score and order comparison](deficiency-growth.md) bounds the trace removed over arbitrarily many deletions and gives a test for concentrated deficiencies. The [seven-below proof](shortfall-seven.md) gives $b=2d-7$ for every $d\ge8$ at remainder $d-7$ and classifies the residual component. The finite proof runs in `make shortfall-seven`, included in `make intervals`. These arguments leave general disconnection open.
+
 ## An interval adjacent to one
 
 The [strongest current uniform bound near one](twenty-two.md) is $b=2d-s$ for $d\ge22s$, equivalently $21/22\le r/d<1$. Fractional rectangle selection followed by integral rounding gives the first partition. Counting ordered pairs of opposite crossing edges retains a saving through the final comparison. This argument uses pp. 2–5 and 8–9 of the one-third paper. The two proofs below retain alternative starting arguments.

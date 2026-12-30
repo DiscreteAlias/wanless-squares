@@ -1,6 +1,6 @@
 #pragma once
 #include <utility>
-// Linked estimates shared by the five- and six-below proofs.
+// Linked estimates shared by the five-, six- and seven-below proofs.
 #include "shortfall_walks.hpp"
 
 namespace {
@@ -90,14 +90,17 @@ struct MultiDeletion : Walks {
                     v=max(v,(2*(d-a)+a-price)*g+2*min(a*(d-g),d*d-e)-2*a*pos(g-b));
                 return v;
             };
-            for (I nu : {0LL,d,3*d/2,2*d,4*d,6*d}) {
-                I v=none;
-                for (I a=1;a<=K;++a) for (I b=1;b<=min(a,c+1-a);++b) {
-                    I b0=2*d*(a+b)-4*a*b+min(a*b,c);
-                    v=max(v,b0+row(a,b)+row(b,a)-4*a*b-nu/a-nu/b);
-                }
-                best=min(best,c*(-4*d*d+6*c+v)+2*price*packed(c,G)+2*nu*d);
+            // The two row maxima do not depend on the reciprocal charge.
+            const std::array<I,6> charges{0,d,3*d/2,2*d,4*d,6*d};
+            std::array<I,6> v;
+            v.fill(none);
+            for (I a=1;a<=K;++a) for (I b=1;b<=min(a,c+1-a);++b) {
+                I w=2*d*(a+b)-8*a*b+min(a*b,c)+row(a,b)+row(b,a);
+                for (std::size_t i=0;i<v.size();++i)
+                    v[i]=max(v[i],w-charges[i]/a-charges[i]/b);
             }
+            for (std::size_t i=0;i<v.size();++i)
+                best=min(best,c*(-4*d*d+6*c+v[i])+2*price*packed(c,G)+2*charges[i]*d);
         }
         return best;
     }
@@ -200,9 +203,32 @@ struct MultiDeletion : Walks {
         }
     }
 
-    void run(I start,I end,std::ostream& out,bool control=false,bool six=false) {
+    // Emit the pre-comparison data for the separate seven-below check.
+    // Recompute the two-deletion support or the next-square bound first.
+    void retain(const States& before,I start,I c,I prior_score,I need,std::ostream& out) {
+        for (auto [e,h,f,x,A,B,gap] : unresolved) {
+            I revised=prior_score;
+            if (start==2) {
+                revised=min(revised,linked(c,e,h,f,e+h-x));
+                ++repriced;
+            } else if (d>=26) {
+                I threshold=d*d/6;
+                check(e>=threshold && !before.empty());
+                if (strengthened.empty()) strengthened=advance(before,2,d,false,threshold);
+                revised=min(revised,strengthened.at(c));
+                ++transferred;
+            }
+            out<<d<<" "<<s<<" "<<start<<" "<<c<<" "<<e<<" "<<h<<" "<<f<<" "
+               <<x<<" "<<A<<" "<<B<<" "<<prior_score<<" "<<gap<<" "<<need<<" "
+               <<revised<<" "<<gap+revised-prior_score<<"\n";
+        }
+        unresolved.clear();
+    }
+
+    void run(I start,I end,std::ostream& out,bool control=false,bool six=false,bool collect=false) {
+        check(!collect || (six && !control));
         States before;
-        const bool multi=start>2 && d<(six ? 37 : 30);
+        const bool multi=start>2 && d<(collect ? 45 : six ? 37 : 30);
         if (multi) for (I k=end;k>=3;--k) before=advance(before,k,d,true);
         States states=multi ? advance(before,2,d,false) : prior(start,end);
         if (multi) histories[d]=states;
@@ -260,7 +286,10 @@ struct MultiDeletion : Walks {
                         I A=min({d-ceildiv(y,m),m+e-x,e});
                         I B=min({d-ceildiv(x,m),m+e-y,e});
                         terminal_boxes(e,h,f,x,v,A,v,B,need-upper);
-                        if (six && !unresolved.empty()) retry(before,start,c,upper,need,out);
+                        if (six && !unresolved.empty()) {
+                            if (collect) retain(before,start,c,upper,need,out);
+                            else retry(before,start,c,upper,need,out);
+                        }
                     }
                 };
                 visit(visit,lo,hi);

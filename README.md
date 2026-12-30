@@ -22,6 +22,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Six below a multiple and all degrees through sixteen | [Maximum, optimizers and intermediate deletion bound](docs/shortfall-six.md) · [213 retained comparisons](checks/six-below-detail.txt) | `make shortfall-six shortfall-six-audit` |
 | How robust are the five- and six-below comparisons? | [Quarter cutoff, direct matrix tests and alternative estimates](docs/five-six-audit.md) | `make five-six-review` |
 | How much trace can earlier deletions remove? | [Uniform score and residual degree bounds](docs/deficiency-growth.md) | `make deficiency-growth` |
+| Seven below a multiple | [Maximum, equality, mixed walks and removal of two lines](docs/shortfall-seven.md) | `make shortfall-seven` |
 | Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
 | All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
 | Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
@@ -108,6 +109,8 @@ The [verification guide](docs/verification.md) explains the four transcripts, th
 ## Six below a multiple
 
 At $n=(q+1)d-6$ with $d\ge7$ and $q\ge1$, the [six-below argument](docs/shortfall-six.md) gives $q-1$ complete components and one component of side $2d-6$, unique up to permutations of each shore. A bound on crossing walks uses the density of the next square even after earlier deletions have left missing degrees. Run `make shortfall-six` to reproduce the finite calculation and a second check on all 213 comparisons that need the extra estimates. Run `make shortfall-six-audit` to regenerate the list independently.
+
+For $n=(q+1)d-7$, $d\ge8$, $q\ge1$, the [seven-below proof](docs/shortfall-seven.md) gives $b=2d-7$ and a unique optimizer up to permutations. The argument counts missing mixed walks on both sides of the last cut. In the concentrated case it compares against an optimizer of smaller order. A separate [bound on the accumulated score](docs/deficiency-growth.md) holds uniformly through any number of deletions preceding the last square.
 
 Combining the first six positive shortfalls with the one-third result and fourteen additional degree-remainder pairs gives [all orders for every degree through sixteen](docs/shortfall-six.md#4-equality-and-the-small-degrees). This computer-assisted result awaits external mathematical review. The [degree-six Lean proof](docs/degree-six.md) has its own target `make six`.
 
