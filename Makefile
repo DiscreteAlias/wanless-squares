@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks
 
 check:
 	$(PYTHON) -B verify.py
@@ -25,6 +25,10 @@ replay:
 	$(MAKE) four-audit
 	$(MAKE) -j3 shortfall-five shortfall-six shortfall-six-audit
 	$(MAKE) five-six-review
+	$(MAKE) deficiency-growth
+
+deficiency-growth: coverage
+	$(PYTHON) -I -B checks/deficiency_growth.py
 
 five-six-review: coverage
 	$(PYTHON) -I -B checks/quarter_audit.py
@@ -158,6 +162,23 @@ standalone:
 	cd degree-six && lean -j 2 -t 0 -DwarningAsError=true ../build/WanlessSix.lean
 
 intervals: coverage
+	$(MAKE) -j2 interval-checks shortfall-seven
+
+shortfall-seven: coverage
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/shortfall_seven.cpp -o build/below-seven
+	$(PYTHON) -I -B checks/seven_schedule.py
+	$(MAKE) seven-details
+
+seven-details: coverage
+	$(PYTHON) -I -B checks/seven_schedule.py --assemble
+	$(CXX) -std=c++20 -O3 -Wall -Wextra -UNDEBUG checks/seven_detail.cpp -o build/seven-detail
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/mixed_controls.cpp -o build/mixed-controls
+	build/mixed-controls
+	build/seven-detail < build/seven-below-detail.txt
+	$(PYTHON) -I -B checks/seven_walks.py build/seven-below-detail.txt
+
+interval-checks: coverage
 	$(PYTHON) -I -B intervals/replay.py
 	$(MAKE) three-eighths
 	$(MAKE) eight-elevenths
