@@ -170,4 +170,4 @@ $$
 $$
 This fails at both endpoints and hence throughout by convexity of the right side. Therefore $c=p=0$. The integer side achieves trace $k$ by optimality, forcing complete units. This proves the second result.
 
-The [scalar program](../checks/concentration.py) checks the rational endpoint estimates. The arguments use analytic grouping and repair. They do not assume any missing interval witnesses from historical drafts. The remaining task for disconnection on this range is to force the initial small cut.
+The [scalar program](../checks/concentration.py) checks the rational endpoint estimates. The arguments use analytic grouping and repair. They do not assume any missing interval witnesses from historical drafts. The [interval proof](half-cut.md) forces the initial small cut throughout the second range.

@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut
 
 check:
 	$(PYTHON) -B verify.py
@@ -200,6 +200,7 @@ interval-checks: coverage
 	$(MAKE) eight-elevenths
 	$(MAKE) around-three-eighths
 	$(MAKE) paired-transfer
+	$(MAKE) half-cut
 	$(MAKE) connected-small
 	$(PYTHON) -B verify.py --coverage
 
@@ -223,6 +224,11 @@ around-three-eighths: coverage
 	$(PYTHON) -I -B intervals/around-three-eighths/rowproof.py
 	$(PYTHON) -I -B intervals/around-three-eighths/scalars.py
 	$(PYTHON) -I -B intervals/around-three-eighths/examples.py
+
+half-cut: coverage
+	$(PYTHON) -I -B intervals/half-cut/removal.py
+	$(PYTHON) -I -B intervals/half-cut/verify.py
+	$(PYTHON) -I -B intervals/half-cut/replay.py
 
 paired-transfer: coverage
 	$(PYTHON) -I -B intervals/paired-transfer/columns.py

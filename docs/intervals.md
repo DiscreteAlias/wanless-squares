@@ -33,6 +33,10 @@ The [eventual recurrence](connected-period.md) is also independent of the interv
 
 The [score and order comparison](deficiency-growth.md) bounds the trace removed over arbitrarily many deletions and gives a test for concentrated deficiencies. The [seven-below proof](shortfall-seven.md) gives $b=2d-7$ for every $d\ge8$ at remainder $d-7$ and classifies the residual component. The finite proof runs in `make shortfall-seven`, included in `make intervals`. These arguments leave general disconnection open.
 
+## An interval around one half
+
+The [small-cut proof and certificates](half-cut.md) give $b=d+r$ and the recursive equality statement throughout $[9/20,51/100]$ at every quotient. The [supplier bound](supplier-loss.md) measures the overlap of earlier groups and gives a [separate necessary concentration](concentration.md) on $[1/3,3/5]$ for sufficiently small positive cuts. The proof at one half uses the change of cut and two new exact replays, independent of the missing Bridge and Path certificates. Use `make half-cut supplier-loss`.
+
 ## An interval adjacent to one
 
 The [strongest current uniform bound near one](twenty-two.md) is $b=2d-s$ for $d\ge22s$, equivalently $21/22\le r/d<1$. Fractional rectangle selection followed by integral rounding gives the first partition. Counting ordered pairs of opposite crossing edges retains a saving through the final comparison. This argument uses pp. 2–5 and 8–9 of the one-third paper. The two proofs below retain alternative starting arguments.
@@ -97,7 +101,7 @@ Each row identifies the source of a proposed step in the combined interval. Poss
 | $[7/10,5/7]$ | [Five sevenths, pp. 1–17](Wanless-Five-Sevenths.pdf) | Later witnesses and checks included |
 | $[5/7,8/11]$ | [Paired proof](paired-transfer.md) | All required numerical witnesses included |
 
-The intervals meet at their endpoints. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. The [one-third argument](Wanless-Third.pdf) gives a separate range starting at zero. The open intervals $(1/3,7499/20000)$ and $(8/11,1)$ remain without uniform coverage in this approach.
+The intervals meet at their endpoints. The [new interval around one half](half-cut.md) supplies a separate proof on the part $[197/400,51/100]$ of the Bridge row. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. The [one-third argument](Wanless-Third.pdf) gives a separate range starting at zero. The open intervals $(1/3,7499/20000)$ and $(8/11,21/22)$ also remain without full uniform coverage.
 
 ## Two ways to test the interpretation
 
