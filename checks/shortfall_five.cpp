@@ -1,0 +1,234 @@
+// Integer comparison for docs/multi-deletion.md. See also shortfall-four.md.
+#include "shortfall_walks.hpp"
+
+namespace {
+struct Five : Walks {
+    using Walks::Walks;
+    std::map<std::pair<I,I>,Triple> intermediate;
+    std::map<I,States> histories;
+    I windows=0, improved=0, repaired=0, detailed=0, boxes=0, leaves=0, peak=none;
+
+    std::vector<std::array<I,7>> unresolved;
+
+    // One intermediate deletion, with a bound K on each forward degree.
+    I step(I t,I j,I c,I K) {
+        auto key=std::make_pair(t,K);
+        auto it=intermediate.find(key);
+        if (it==intermediate.end()) {
+            I v0=none,v1=none,v2=none;
+            auto side=[&](I a,I b) {
+                I hi=min(d-max(ceildiv(t,d),b),t+1-a);
+                if (!hi) return none/16;
+                I best=none;
+                for (I g : {1LL,min(hi,b),hi})
+                    best=max(best,2*(d-a)*g+(2*d-g)*min(K,a)-2*a*pos(g-b));
+                return best;
+            };
+            for (I a=1;a<=min(t,d);++a) for (I b=1;b<=min(a,t+1-a);++b) {
+                const I v=2*d*(a+b)-4*a*b+min(t,a*b);
+                const I X=side(a,b), Y=side(b,a);
+                v0=max(v0,v);
+                v1=max(v1,v+max(X,Y));
+                v2=max(v2,v+X+Y-4*a*b);
+            }
+            check(min({v0,v1,v2})>=0);
+            it=intermediate.emplace(key,Triple{v0,v1,v2}).first;
+        }
+        const auto [v0,v1,v2]=it->second;
+        const I w=t+j, base=-4*d*d*t+2*t*t;
+        auto twice=[&](I z) {return (z-2*j)*v0+2*(w-z)*v1+z*v2;};
+        const I walk=base+w*w+max(twice(2*pos(j)),twice(w))/2;
+        const I A=min(t,d-(j>0 || t>c));
+        const I kernel=base+t*(2*d*(A+1)-3*A)+(2*(d*d-t)-1)*w;
+        return min({removal(t,j),walk,kernel});
+    }
+
+    // First entries are injected at every possible starting quotient.
+    States advance(const States& states,I k,I K,bool start) {
+        States next;
+        auto keep=[&](I c,I S) {
+            auto [it,added]=next.emplace(c,S);
+            if (!added) it->second=max(it->second,S);
+        };
+        const I area=(k*d+m)*d;
+        if (start) {
+            const I u=D/area;
+            check(4*u<=d*d);
+            for (I t=2;t<=u;++t) keep(t,min(first.at(t),removal(t,t)));
+        }
+        for (auto [c,S] : states) {
+            check(area>c);
+            const I u=(D+S-d*d*c)/(area-c);
+            if (u<2) continue;
+            check(4*u<=d*d);
+            for (I t=2;t<=u;++t) for (I j=max(-t,t-2*c);j<=t;++j)
+                keep(c+j,S+step(t,j,c,K));
+        }
+        return next;
+    }
+
+    // Regular first step when the next deletion is the last.
+    I linked(I c,I e,I h,I f) const {
+        const I K=min({d-1,c,m+e-h});
+        const I G=min(d-ceildiv(c,d),max(min(e-h,d-ceildiv(pos(h),m)),s+f));
+        if (G<1) return none;
+        I best=-none;
+        for (I price : {0LL,d/2,d,2*d}) {
+            auto row=[&](I a,I b) {
+                I v=none;
+                for (I g=1;g<=min({G,d-b,c+1-a});++g)
+                    v=max(v,(2*(d-a)+a-price)*g+2*min(a*(d-g),d*d-e)-2*a*pos(g-b));
+                return v;
+            };
+            for (I nu : {0LL,d,3*d/2,2*d,4*d,6*d}) {
+                I v=none;
+                for (I a=1;a<=K;++a) for (I b=1;b<=min(a,c+1-a);++b) {
+                    I b0=2*d*(a+b)-4*a*b+min(a*b,c);
+                    v=max(v,b0+row(a,b)+row(b,a)-4*a*b-nu/a-nu/b);
+                }
+                best=min(best,c*(-4*d*d+6*c+v)+2*price*packed(c,G)+2*nu*d);
+            }
+        }
+        return best;
+    }
+
+    // Bound the whole range of maxima [a0,A] x [b0,B]. Split only
+    // if no combination of prices certifies the strict comparison.
+    void terminal_boxes(I e,I h,I f,I x,I a0,I A,I b0,I B,I need) {
+        if (a0>A || b0>B || a0+b0>e+1) return;
+        ++boxes;
+        I y=e+h-x;
+        I G=min({d-b0,x,s+f}), L=min({d-a0,y,s+f});
+        if ((x && !G) || (y && !L)) return;
+        const I moments=min(packed(x,G),s*x+G*f)+min(packed(y,L),s*y+L*f);
+        const I fixed=-4*d*d*e+2*e*e+4*x*y;
+        const bool last=a0==A && b0==B;
+        if (last) ++leaves;
+        I upper=-none;
+        for (I nu : {0LL,d,2*d,3*d,4*d,6*d,8*d,12*d}) {
+            if (nu && !last) break;
+            for (I price : {0LL,d/2,d,2*d}) {
+                I v0=none,vx=none,vy=none,v2=none;
+                for (I a=1;a<=A;++a) for (I b=1;b<=min(B,e+1-a);++b) {
+                    I v=2*d*(a+b)-4*a*b+min(a*b,e)-nu/a-nu/b;
+                    I X=line(a,b,x,min({G,e+1-a,d-b}),price);
+                    I Y=line(b,a,y,min({L,e+1-b,d-a}),price);
+                    v0=max(v0,v);
+                    vx=max(vx,v+X);
+                    vy=max(vy,v+Y);
+                    v2=max(v2,v+X+Y-4*a*b);
+                }
+                const I z=v0+v2>vx+vy ? y : pos(h);
+                const I total=(z-h)*v0+(x-z)*vx+(y-z)*vy+z*v2;
+                upper=min(upper,fixed+total+price*moments+2*nu*d);
+                if (upper<need) {
+                    peak=max(peak,upper-need);
+                    return;
+                }
+            }
+        }
+        if (last) {
+            unresolved.push_back({e,h,f,x,A,B,upper-need});
+            return;
+        }
+        if (A-a0>=B-b0) {
+            I j=(A+a0)/2;
+            terminal_boxes(e,h,f,x,a0,j,b0,B,need);
+            terminal_boxes(e,h,f,x,j+1,A,b0,B,need);
+        } else {
+            I j=(B+b0)/2;
+            terminal_boxes(e,h,f,x,a0,A,b0,j,need);
+            terminal_boxes(e,h,f,x,a0,A,j+1,B,need);
+        }
+    }
+
+    void run(I start,I end,std::ostream& out,bool control=false) {
+        States before;
+        const bool multi=start>2 && d<30;
+        if (multi) for (I k=end;k>=3;--k) before=advance(before,k,d,true);
+        States states=multi ? advance(before,2,d,false) : prior(start,end);
+        if (multi) histories[d]=states;
+        for (auto [c,S] : states) {
+            const I edges=(d+m)*d-c;
+            check(edges>0);
+            const I U=(D+S-d*d*c)/edges;
+            if (U<2) continue;
+            check(4*U<=d*d);
+            for (I h=max(-U,H-c);h<=U;++h) {
+                const I f=c+h-H;
+                if (f>m*m) continue;
+                const I lo=max({2LL,std::abs(h),ceildiv(c,end-1)}), hi=min(U,h+2*c);
+                if (lo>hi) continue;
+                auto score=[&](I e) {return min(S,removal(e,c));};
+                auto visit=[&](auto&& self,I l,I u)->void {
+                    if (l*edges>D+score(u)-d*d*c || score(u)+removal(u,h)-loss(f)<R)
+                        return;
+                    ++windows;
+                    if (score(u)+rectangles(c,l,u,f)<R) return;
+                    if (l<u) {
+                        I mid=(l+u)/2;
+                        self(self,l,mid);
+                        self(self,mid+1,u);
+                        return;
+                    }
+                    const I e=l, need=R+loss(f), coarse=basic(e,h,f);
+                    I upper=score(e);
+                    if (upper+coarse<need) return;
+                    ++improved;
+                    if (multi) {
+                        const I K=control ? d : min(d,m+e-h);
+                        if (!histories.count(K)) histories[K]=advance(before,2,K,false);
+                        check(histories.at(K).count(c));
+                        upper=min(upper,histories.at(K).at(c));
+                    } else if (start==2) {
+                        upper=min(upper,linked(c,e,h,f));
+                    }
+                    if (!control) out<<d<<" "<<m<<" "<<start<<" "<<c<<" "<<f<<" "
+                                     <<e<<" "<<score(e)<<" "<<coarse<<" "<<upper<<"\n";
+                    if (upper+coarse<need || e*edges>D+upper-d*d*c) return;
+                    if (c<=d && upper<c*(4*(d-c)+1-4*pos(sq(d-1)-e+2*(c-1)))) {
+                        ++repaired;
+                        return;
+                    }
+                    ++detailed;
+                    I v=ceildiv(e,d);
+                    for (I x=ceildiv(e+h,2);x<=min(e,H+f);++x) {
+                        I y=e+h-x;
+                        if (y<max(0LL,e-c)) continue;
+                        I A=min({d-ceildiv(y,m),m+e-x,e});
+                        I B=min({d-ceildiv(x,m),m+e-y,e});
+                        terminal_boxes(e,h,f,x,v,A,v,B,need-upper);
+                    }
+                };
+                visit(visit,lo,hi);
+            }
+        }
+        if (control) {
+            const std::vector<std::array<I,7>> expected{
+                {39,39,18,39,3,3,33},{39,39,19,39,3,3,76}
+            };
+            check(unresolved==expected);
+            return;
+        }
+        check(unresolved.empty());
+        std::cout<<d<<" "<<s<<" "<<start<<" "<<windows<<" "<<improved<<" "
+                 <<repaired<<" "<<detailed<<" "<<boxes<<" "<<leaves<<" ";
+        if (peak==none) std::cout<<"-";
+        else std::cout<<peak;
+        std::cout<<std::endl;
+    }
+};
+}
+
+int main(int argc,char** argv) {
+    check(argc==2);
+    std::ofstream out(argv[1]);
+    Five(13,5).run(3,18,out,true);
+    for (I d=10;d<=14;++d) Five(d,d-5).run(2,2,out);
+    for (I d=8;d<=109;++d) {
+        Five(d,5).run(2,2,out);
+        Five(d,5).run(3,18,out);
+    }
+    out.close();
+    check(bool(out));
+}

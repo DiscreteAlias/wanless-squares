@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five
 
 check:
 	$(PYTHON) -B verify.py
@@ -23,6 +23,17 @@ replay:
 	$(MAKE) shortfall-three
 	$(MAKE) joint-deficiency
 	$(MAKE) four-audit
+	$(MAKE) shortfall-five
+
+shortfall-five: coverage
+	$(PYTHON) -I -B checks/multi_controls.py
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/shortfall_five.cpp -o build/shortfall-five
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/five_replay.cpp -o build/five-replay
+	build/shortfall-five build/five-profiles.txt > build/five-scores.txt
+	cmp checks/five-scores.txt build/five-scores.txt
+	build/five-replay build/five-replay.txt
+	cmp build/five-profiles.txt build/five-replay.txt
 
 four-audit: shortfall-four
 	$(PYTHON) -I -B checks/four_audit/small_cases.py
