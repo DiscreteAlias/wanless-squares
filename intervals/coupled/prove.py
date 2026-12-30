@@ -21,6 +21,9 @@ CASES = {
 }
 
 
+CHILD = {"lower": 0, "ramp": 1, "lowcap": 2, "hic": 3, "last": 4}
+
+
 class Poly:
     """Ordinary powers of the segment coordinate, degree at most eight."""
     def __init__(self, a):
@@ -66,26 +69,36 @@ class Poly:
 
 def scalars(key, left, right, i, j):
     x = Poly([left, right-left])
-    e, z = CASES[key][0][i], CASES[key][1][j]
-    offset = 2 if key == "top" else 1
-    n = offset+x
-    t = 1-2*x
-    if right <= B:
-        extra = t**4+2*(3*x-1)**4
-    elif right <= D:
-        check(left >= C, "gap")
-        extra = 2*t**4+(5*x-2)**4
+    if key in CHILD:
+        n = 3-x
+        h = Q(".16")*x
+        e = z = [0, h, h+Q(".014"), h+Q(".027"), h+Q(".042"), Q(".125")][CHILD[key]+i]
+        target = 2+(1-x)**4+2*x**4-2*e**2*(1+e)
     else:
-        check(left >= D, "kink")
-        extra = 3*t**4
-    cost = Q("1.70")*e*z if key in ("top", "broad") else 2*e**2+Q(8, 3)*e**3
-    target = offset+2*x**4+extra-cost
+        e, z = CASES[key][0][i], CASES[key][1][j]
+        offset = 2 if key == "top" else 1
+        n = offset+x
+        t = 1-2*x
+        if right <= B:
+            extra = t**4+2*(3*x-1)**4
+        elif right <= D:
+            check(left >= C, "gap")
+            extra = 2*t**4+(5*x-2)**4
+        else:
+            check(left >= D, "kink")
+            extra = 3*t**4
+        cost = Q("1.70")*e*z if key in ("top", "broad") else 2*e**2+Q(8, 3)*e**3
+        target = offset+2*x**4+extra-cost
     # N^4 times (B - F - weighted tests), before multiplying by linear weights.
     factors = [n**4*target, -n**8, -n**4, -n**3, -n**2, (z-1)*n**2, n**4,
                (e-n)*n**2, n**4, target, -n**4]
     if key == "move":
         # Subtract 1.15e - .003 - M2.
         factors.extend([(n-Q("1.15")*e+Q(".003"))*n**4, -2*n**6, n**7])
+    if key == "lower":
+        # Subtract F - t - 2 M2 for the outside square in the growth proof.
+        t = n-(2*n+Q("4.25"))*e-Q(".002")
+        factors.extend([(t+2*n)*n**4, -4*n**6, 2*n**7, -n**8])
     parts = [f.homogeneous() for f in factors]
     den = lcm(*(t.denominator for part in parts for t in part))
     return den, [[int(t*den) for t in row] for row in zip(*parts)]
@@ -98,27 +111,29 @@ def nodes(key, start, stop):
             weights = {}
             for a, v in pairs:
                 check(type(a) is type(v) is int and a not in weights and
-                      0 <= a < stop+6+(key == "move"), "index")
+                      0 <= a < stop+6+(key in ("move", "lower")), "index")
                 check(v > 0 or (start <= a < stop and v < 0), "multiplier")
                 weights[a] = v
             grid.append((Q(x), weights))
     xs = [x for x, _ in grid]
     check(xs == sorted(set(xs)), "order")
+    if key in CHILD:
+        check((xs[0], xs[-1]) == (Q(1, 22), A), "child interval")
+        return grid
     check((xs[0], xs[-1]) == (A, E) and {B, C, D} <= set(xs), "range")
     check(xs[xs.index(B)+1] == C, "unused knot")
     return grid
 
 
 def check_box(key, one, square, tables, bits):
-    es, zs = CASES[key]
-    nz = len(zs)
+    nz = 1 if key in CHILD else len(CASES[key][1])
     path = 852*nz
-    edge = path+204
+    edge = path+(102 if key in CHILD else 204)
     rect = edge+26*nz
     grid = nodes(key, edge, rect)
     minimum, count = None, 0
     for i, j in product(range(2), range(nz)):
-        offsets = (426*(i+2*j), path+102*i, edge+26*j, rect)
+        offsets = (426*(i+2*j), path if key in CHILD else path+102*i, edge+26*j, rect)
         last = None
         for x, weights in grid:
             columns = [[SCALE*arr[r] for r in range(192)] for arr in (one, square)]
@@ -130,9 +145,10 @@ def check_box(key, one, square, tables, bits):
                             for r, value in col.items():
                                 row[r] += weights[a]*value
                     columns.append(row)
-            if key == "move":
+            if key in ("move", "lower"):
+                observables = (one, *bits, square) if key == "lower" else (one, *bits)
                 columns.extend([[weights.get(rect+6, 0)*col[r] for r in range(192)]
-                                for col in (one, *bits)])
+                                for col in observables])
             now = list(zip(*columns))
             if last is not None and (last, x) != (B, C):
                 den, polys = scalars(key, last, x, i, j)
@@ -153,4 +169,4 @@ if __name__ == "__main__":
     ids = classify()
     bits = [Counter(ids[m] for m in range(65536) if m & mask == mask) for mask in (1, 17)]
     data = columns()
-    print("Strictly positive:", sum(check_box(key, *data, bits) for key in (sys.argv[1:] or CASES)))
+    print("Strictly positive:", sum(check_box(key, *data, bits) for key in (sys.argv[1:] or [*CASES, *CHILD])))

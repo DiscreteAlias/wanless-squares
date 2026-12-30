@@ -1,6 +1,10 @@
-# Coupling the last two deletions through the line shortages
+# Complete components through a remainder ratio of 51/100
 
 [Signed removal](hole-slope.md) · [Sampling law](half-cut.md#4-the-exact-comparisons) · [Exact witnesses](../intervals/coupled/)
+
+**Computer-assisted theorem for review.** Let $n=qd+r$ with $qge2$, $d>0$ and $0<r/dle51/100$. Every simple $d$-regular bipartite graph maximizing the number of four-cycles among graphs with $n$ vertices per shore consists of exactly $q-1$ complete components $K_{d,d}$ and the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Every such choice works. At $r=0$ there are $q$ complete components.
+
+The new arguments cover $[1/3,3/8]$ and $[2/5,9/20]$. The [assembly](#8-assembly-and-limits) lists the other inputs. The key is to use the same squared line shortages in both the trace comparison and the choice of a cheaper cut. A second use of this statistic at smaller degree pays for changing the size of the cut. This is a mathematical argument with exact numerical certificates. External review and a general Lean formalization remain open.
 
 **Setting.** Write $n=qd+r$, $x=r/d$, with $q\ge2$, $d>0$. We consider a four-cycle maximizer among simple $d$-regular bipartite graphs with $n$ vertices per shore. Give each vertex mass $1/d$. Write $T$ for the fourth trace divided by $d^4$. On a square of side mass $N$ put $e=N-|M|$, where $|M|$ is edge mass, and $K=MM^\top M$ with all products integrated. Put $1+G(y)$ equal to the best normalized trace at degree one on side $1+y$ on the original grid. By complementation $G(y)=\mathcal M(d+yd,yd)/d^4-y^4$. All decimals are rational.
 
@@ -20,7 +24,7 @@ $$
  3(1-2x)^4& x\in K_2.
 \end{cases}
 $$
-Then $T\ge q+G(x)\ge q+\ell(x)$. Take $q-1$ complete units and the optimal remainder. For the last inequality, the [Euclidean construction](paired-transfer.md#1-the-comparison-score) for $G(x)$ starts with the lengths $1,x$. Add the fourth power of the shorter length and subtract it from the longer, then reorder and continue. Here the subtraction concerns the lengths. This follows by removing a complete block at the smaller degree and complementing on the remaining side when needed. The first two terms are $x^4$ each. With lengths $x,1-2x$ the displayed terms follow by continuing and dropping nonnegative terms. Let $D=x-\ell(x)$. Then $D\le.38$ and $D/(3+x)<.108$, since $x-2x^4$ and $.892x-2x^4$ increase up to $.45$.
+Then $T\ge q+G(x)\ge q+\ell(x)$. Take $q-1$ complete units and the optimal remainder. For the last inequality, the [Euclidean construction](paired-transfer.md#1-the-comparison-score) for $G(x)$ starts with the lengths $1,x$. Add the fourth power of the shorter length to the score, subtract the shorter length from the longer one, then reorder and continue. This follows by removing a complete block at the smaller degree and complementing on the remaining side when needed. The first two terms are $x^4$ each. With lengths $x,1-2x$ the displayed terms follow by continuing and dropping nonnegative terms. Let $D=x-\ell(x)$. Then $D\le.38$ and $D/(3+x)<.108$, since $x-2x^4$ and $.892x-2x^4$ increase up to $.45$.
 
 Delete $q-2$ heaviest whole units successively, keeping the complementary square each time. In each prefix write $Z$ for the largest missing mass $t$ of the deleted units and $S$ for the total trace removed beyond one per deletion, both initially zero. We have
 $$
@@ -93,15 +97,14 @@ Use (1) with the same layout, a single $z$ coordinate for the last two cases, an
 
 Use `make coupled`. The [second implementation](../intervals/coupled/interpolate.py) classifies all 65,536 labeled words, scores the fresh draws and inverts a rational evaluation matrix on ten nodes to check the same coefficients and minima. The arithmetic can be reproduced without the optimizer used to find the witnesses. Both implementations rely on the interpretation of the conditional tests above.
 
-**Apply the bounds.** At $z=Z$ the first excludes $e\ge.04$. For $e<.04$ we have $S\le P(e)$. Indeed let $V$ be the sum of the magnitudes of negative increments. By the two signed prices $S\le1.70Ze-1.45V$, so if $V\ge.05$ the result follows. Otherwise every intermediate deficiency is at most $.09$. For consecutive deficiencies $b,c$, the old shortages on the deleted lines sum to $t-(c-b)\le2b$. Thus $t\le b+c$. For increases use $1.70t\le2(b+c)(1+b+c)$ and
+**Apply the bounds.** At $z=Z$ the first excludes $e\ge.04$. We also have the following history estimate for every prefix here.
 $$
- P(c)-P(b)-2(b+c)(1+b+c)(c-b)=2(c-b)^3/3.
+ S\le1.70e^2\le P(e).
 $$
-For decreases use $P'(.09)<2(1-t)$. Sum over all steps. The chords dominate $P$ by convexity. The other two comparisons now imply
+Indeed for consecutive deficiencies $b,c$ the old shortages on the deleted lines sum to $t-(c-b)\le2b$. Thus $t\le b+c$. On increases $E\le1.70t(c-b)\le1.70(c^2-b^2)$. On decreases $2(1-t)\ge1.784>1.70(b+c)$ since both deficiencies are at most $.38$, so the second signed estimate gives the same bound. Sum over all steps. The chords dominate $P$ by convexity. The other two comparisons now imply
 $$
- e<.021,\qquad e\ge.006\quad\Longrightarrow\quad W>2.30e-.006
+ e<.021,\qquad \text{and if } e\ge.006 \text{ then } W>2.30e-.006 .
 $$
-where $e<.021$ holds unconditionally.
 
 ## 3. The cut with a charge for moving lines
 
@@ -171,7 +174,7 @@ $$
 
 Write $v=x-p$. If some degree-$vd$ optimizer at side $d+vd$ has a complete component, then $G(v)=\mathcal M(d,vd)/d^4$. The [fixed-side extension](cut-descent.md#3-a-fixed-side-comparison) gives $G(x)-G(v)\ge4v^2p^2+p^4>p^3$ since $v>47/150$.
 
-First, this excludes **both** new intervals from the least degree of a counterexample to $b<3d$ taken over all ratios. Indeed $d+vd>3vd$, so at smaller degree $vd$ there must be a complete component. The same conclusion holds for a least-degree counterexample to full disconnection. For an unconditional interval theorem one must also handle cases where the child's ratio lies outside the interval being proved.
+Let $b_{\rm out}$ count the vertices on one shore outside complete components. First, this excludes **both** new intervals from the least degree of a counterexample to $b_{\rm out}<3d$ taken over all ratios. Indeed $d+vd>3vd$, so at smaller degree $vd$ there must be a complete component. The same conclusion holds for a least-degree counterexample to full disconnection. For an unconditional interval theorem one must also handle cases where the child's ratio lies outside the interval being proved.
 
 **Reduction of $[2/5,9/20]$ to $J$.** Assuming the conclusion on $J$, induct on $d$ for $[2/5,9/20]$. If $v\ge.4$, the child has quotient three with remainder ratio $1/v-2$ in $[2/9,1/2]$. Apply the [one-third theorem](Wanless-Third.pdf), the conclusion on $J$, the [paired theorem](paired-transfer.md) on $[3/8,2/5]$, the induction hypothesis at the smaller degree on $[2/5,9/20]$, or the [half theorem](half-cut.md) as appropriate. There is no induction on the ratio.
 
@@ -181,3 +184,100 @@ $$
  \frac{4v^2}{1-v}\left[(1-2v)(3v-1)-.018(5v^2+x^2+(1-v)(x+v))\right]>.0051 .
 $$
 Indeed the bracket increases in $v$ by its derivative $5-12v-.018(8v+1-x)>0$ and decreases in $x$. Evaluate at $3/8,.45$. This proves (4) in this case. If $v\le1/3$ in the lower interval, the child has quotient four and remainder ratio $1/v-3<9/47$, so the one-third result suffices. This leaves only $1/3<v<3/8$ for the lower interval.
+
+## 6. A smaller comparison with the same shortage statistic
+
+Take $x\in J$ and $1/3<v=x-p<3/8$ with $0<p<.02$. Scale the degree-$vd$ problem on $d+vd$ lines per shore so its degree is one. Write
+$$
+ m=1/v,\quad w=3-m,\quad b=p/v,\quad a=1+b.
+$$
+The side is $1+m=4-w$, the ratio is $1-w$ and $0<b<.06$. If $w\le1/22$ use the [near-one result](twenty-two.md) and Section 5. Otherwise $1/22<w<1/3$.
+
+Take an optimum $M$ in these units. Write $u$ for the missing mass in a heaviest whole unit. The construction with lengths $1,1-w$ gives
+$$
+ T(M)\ge3+(1-w)^4+2w^4>\tfrac78(4-w).
+$$
+Indeed with $y=1-w$ even $3+y^4+(1-y)^4-7(3+y)/8$ is increasing on $[2/3,1]$ with minimum $1/648$. Thus $u<1/8$ by the kernel cap. Delete this unit. On the outside square $A$ of side $m$,
+$$
+ e=u,\qquad K_A\le1-u,\qquad
+ T(A)\ge B_0=2+(1-w)^4+2w^4-2u^2(1+u)
+$$
+by [the removal bound through one eighth](half-cut.md#2-a-signed-estimate-for-removal). In particular the cap applies to all pairs, including nonedges.
+
+**Claim.** These conditions imply
+$$
+ \boxed{T(A)<m-(2m+4.25)u-.002+W(A).} \tag{5}
+$$
+Set $h=.16w$. Use the comparison (1) now with $N=m$ and $e=z=u$. At each fixed $w$, let $B$ be the chord of $B_0$ in $u$ on each row of the following table. Since $2u^2(1+u)$ is convex for $u\ge0$, $T(A)\ge B$ throughout.
+
+| Case | Range of $u$ | Segments | Positive coefficients | Floor in units of $10^{-12}$ |
+|---|---|---:|---:|---:|
+| lower | $[0,h]$ | 71 | 272,640 | 1,910,932,230 |
+| ramp | $[h,h+.014]$ | 277 | 1,063,680 | 3,116,720,793 |
+| lowcap | $[h+.014,h+.027]$ | 211 | 810,240 | 1,131,224,634 |
+| hic | $[h+.027,h+.042]$ | 154 | 591,360 | 1,173,349,691 |
+| last | $[h+.042,.125]$ | 117 | 449,280 | 672,521,826 |
+
+The last four rows give contradictions to $T(A)\ge B$ with no extra hypothesis. For `lower` put $t=m-(2m+4.25)u-.002$. Under the negation of (5), the additional test $F-t-2M_2$ has nonnegative expectation. This gives the contradiction also in the first row. The square observable and the two fresh columns in $M_2$ need not be independent of one another. Their individual expectations suffice.
+
+Each row uses knots in $w$ from $1/22$ through $1/3$. The 426 degree weights are given at each of the two $u$ endpoints in increasing order. Both parameters now vary together, so use a **single** shared block of 102 kernel weights, 26 signed edge weights and six rectangle weights. The first row appends a shared nonnegative weight at index 986 for the new test. The weights use denominator $10^{10}$ as before. Thus the residual (1) is affine in $u$ for fixed $w$ on each piece, including the interpolated degree weights. At each endpoint $u$ is affine in $w$, so before the final interpolation of weights the cleared degree in $w$ is at most eight. The same two integer calculations verify every degree-nine coefficient. Using a single upper range in exploratory optimization did not give a certificate. Such a search failure does not establish impossibility.
+
+## 7. Enlarging the child on the original grid
+
+We prove (4) by enlarging $M$ to degree $a$. All steps use vertices of mass $1/(vd)$, so the new lines on each shore number exactly $pd$. Add them to the heaviest unit, filling all new pairs within it. Call the new matrix $U$. Counting spoiled rectangles gives
+$$
+ T(U)-T(M)\ge a^4-1-4(a^2-1)u.
+$$
+In fact each old hole spoils at most $a^2-1$ rectangles involving a new line for each of its four positions. Every old line outside this unit still needs increment $b$.
+
+Write $f,g$ for the shortages in $A$. As $\int f=\int g=u$,
+$$
+ \int K_A=\int_A(1-f)(1-g)
+ \ge m-u-(u-\int f^2)-(u-\int g^2)=m-3u+W(A).
+$$
+This is why the same $W$ in (5) is useful. It cancels without a bound on the largest individual shortage.
+
+On zeros of $A$ use fractional entries $b/(m-1)$. The total weight at prices $K_A+a^2$ is
+$$
+ \frac{b}{m-1}\left[\int K_A-T(A)+a^2(m^2-m+u)\right].
+$$
+Trim rows and then columns to capacities $b$, losing at most $bu/(m-1)$ in each pass, at prices at most $1+a^2$. The integral bipartite flow theorem gives a packing of at least the trimmed weight with whole edges and line increments at most $b$.
+
+Fill remaining row and column demands in pairs. If the pair is absent, add it. Otherwise there is an edge between the two opposite sets of nonneighbors in the outside square. Each such set has mass at least $m-a$. One set sends at least $m-a-u>a^2$ edge mass inside that square since the original shortages summed to $u$ and degrees have only increased. At most $a^2$ fits outside the other set. Delete the edge between the sets and insert the two absent edges. This preserves the intermediate degrees and fills the selected pair of demands.
+
+Let $V$ be the **signed** change from $U$ due to packing and filling. For the fixed kernel $K_U$ we have $K_A\le K_U\le a^2$ on the outside square. If the packing mass is $l$, the deletion budget is $a^2(bm-l)$. Hence the tangent gain is at least the packing weight less $bma^2$, giving
+$$
+ \langle K_U,V\rangle\ge
+ \frac{b}{m-1}\,[m-3u+W(A)-T(A)-(2+a^2)u].
+$$
+
+The following identity retains curvature even for signed changes. Norms use integrated squares.
+$$
+ T(U+V)-T(U)-4\langle K_U,V\rangle
+ =2\|U^\top V\|_F^2+\|UV^\top+VU^\top+VV^\top\|_F^2.
+$$
+It follows by expanding the squared norm of the row Gram matrix. The integral of $U^\top V$ on pairs of outside columns equals $b(m-u)$ by the outside row increments. Its squared norm is therefore at least $b^2(1-u/m)^2$. This works for one new line as well as for many.
+
+Now $G(v)/v^4=T(M)-1$ and $G(x)/v^4\ge T(U+V)-a^4$. Combining the estimates and (5),
+$$
+ \frac{G(x)-G(v)}{v^4}>
+ \frac{4b}{m-1}\left[.002+\left(.25-(m+1)b-b^2\right)u\right]
+ +2b^2(1-u/m)^2 .
+$$
+The coefficient of $u$ in the bracket is at least $.0064$. The quadratic term alone exceeds $mb^3=p^3/v^4$ since $m\ge8/3$, $u\le1/8$, $mb<.18$. This proves (4).
+
+## 8. Assembly and limits
+
+We can now finish $J$ without an induction hypothesis. For each smaller $v\le1/3$ use Section 5. For $v>1/3$ use the near-one case or Sections 6–7. Thus (4) holds on $J$. With (3) the cut lemma proves the component conclusion there. Section 5 now proves the same conclusion on $[2/5,9/20]$ by induction on the degree, using only smaller degrees in that interval and already established results elsewhere.
+
+| Remainder ratio | Proof used in the union |
+|---|---|
+| $[0,1/3]$ | [One-third theorem](Wanless-Third.pdf) including the divisible case |
+| $[1/3,3/8]$ | Sections 1–7 here |
+| $[3/8,2/5]$ | [Paired transfer](paired-transfer.md) |
+| $[2/5,9/20]$ | Sections 1–5 here after closing $J$ |
+| $[9/20,51/100]$ | [Interval about one half](half-cut.md) |
+
+The new comparisons use 4,289,280 strictly positive coefficients on 1,010 segments counted across the nine cases. The number refers to **one** replay. None of the missing historical Bridge or Path numerical tables enters this route. The `bridge` comparison of [paired transfer](../intervals/paired-transfer/) has its own available data.
+
+The desired matched cut at sizes $(q-1)d,d+r$ therefore exists with **zero** crossings in this union, exceeding the requested accuracy of $d^2/1000$ at $q\ge3$. This concerns a maximizer. It gives no such guarantee for a general subregular matrix. A bound for every ratio remains open. In particular the proof does not decide $b_{\rm out}<3d$, $b_{\rm out}<2d$ or the sharp loss for requiring connectedness at unrestricted remainders.

@@ -10,9 +10,7 @@ def bounds():
     x = Q(".45")
     assert 1-8*x**3 > Q(".108")
     assert x-2*x**4 < min(Q(".38"), Q(".108")*(3+x))
-    assert 2*(1-Q(".108"))-Q("1.70")*Q(".108") >= Q("1.45")
-    assert Q("1.70")*Q(".085")*Q(".04") < Q("1.45")*Q(".05")
-    assert 4*Q(".09")+8*Q(".09")**2 < 2*(1-Q(".085"))
+    assert 2*(1-Q(".108")) > Q("1.70")*(2*Q(".38"))
     fee, c, p = Q(".30"), Q(".006"), Q(".02")
     assert fee*p == c and 2*Q(".021")/(1+fee) < Q(1, 3)
     omega, g, rho = Q(".844"), Q("1.10"), Q(".82")
@@ -41,6 +39,17 @@ def bounds():
     assert 4*(Q(1, 3)-p)**2 > p
 
 
+def child():
+    y = Q(2, 3)
+    assert 3+y**4+(1-y)**4-Q(7, 8)*(3+y) == Q(1, 648)
+    assert 4*y**3-4*(1-y)**3-Q(7, 8) > 0
+    assert Q(".16")/3+Q(".042") < Q(1, 8)
+    b, m, u = Q(".06"), Q(8, 3), Q(1, 8)
+    assert m-(1+b)-u > (1+b)**2
+    assert Q(".25")-4*b-b*b == Q(".0064")
+    assert 2*(1-u/m)**2 > 3*b
+
+
 def sorted_shores():
     """All pairs of sorted line loads on small grids, including non-grid e."""
     count = 0
@@ -58,4 +67,5 @@ def sorted_shores():
 
 if __name__ == "__main__":
     bounds()
+    child()
     sorted_shores()
