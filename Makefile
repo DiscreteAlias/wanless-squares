@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit
 
 check:
 	$(PYTHON) -B verify.py
@@ -28,6 +28,17 @@ replay:
 	$(MAKE) deficiency-growth
 	$(MAKE) indirect-repair
 	$(MAKE) supplier-loss
+	$(MAKE) cut-audit
+
+cut-audit: coverage
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/cut_audit/exhaust.cpp -o build/cut-audit
+	build/cut-audit
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/cut_audit/diagonal.cpp -o build/diagonal-audit
+	build/diagonal-audit
+	$(PYTHON) -I -B checks/cut_audit/cut_descent_audit.py
+	$(PYTHON) -I -B checks/cut_audit/orthogonal.py
+	$(PYTHON) -I -B checks/cut_audit/scalar.py
 
 supplier-loss: coverage
 	$(PYTHON) -I -B checks/supplier_loss.py
