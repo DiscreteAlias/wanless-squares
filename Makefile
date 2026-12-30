@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit
 
 check:
 	$(PYTHON) -B verify.py
@@ -23,7 +23,13 @@ replay:
 	$(MAKE) shortfall-three
 	$(MAKE) joint-deficiency
 	$(MAKE) four-audit
-	$(MAKE) -j2 shortfall-five shortfall-six
+	$(MAKE) -j3 shortfall-five shortfall-six shortfall-six-audit
+
+shortfall-six-audit: coverage
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/six_enumeration.cpp -o build/six-enumeration
+	build/six-enumeration build/six-groups-replay.txt > build/six-candidates.txt
+	$(PYTHON) -I -B checks/check_six_enumeration.py build/six-groups-replay.txt build/six-candidates.txt
 
 shortfall-six: coverage
 	$(PYTHON) -I -B checks/six_below.py
