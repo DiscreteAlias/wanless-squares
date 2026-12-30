@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four
 
 check:
 	$(PYTHON) -B verify.py
@@ -22,6 +22,17 @@ replay:
 	$(MAKE) variable-shortfall
 	$(MAKE) shortfall-three
 	$(MAKE) joint-deficiency
+	$(MAKE) shortfall-four
+
+shortfall-four: coverage
+	$(PYTHON) -I -B checks/shortfall_four_graphs.py
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/shortfall_four.cpp -o build/shortfall-four
+	$(CXX) -std=c++17 -O3 -Wall -Wextra checks/four_replay.cpp -o build/four-replay
+	build/shortfall-four build/four-profiles.txt > build/four-scores.txt
+	build/four-replay build/four-profiles-r.txt > build/four-replay.txt
+	cmp build/four-scores.txt build/four-replay.txt
+	cmp build/four-profiles.txt build/four-profiles-r.txt
 
 joint-deficiency: coverage
 	$(PYTHON) -I -B checks/joint_deficiency.py

@@ -13,6 +13,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Every quotient near the next multiple | [Uniform proof for $21/22\le r/d<1$](docs/twenty-two.md) | `make variable-shortfall` · `make outer` |
 | Two below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-two.md) · [Quotient six](docs/two-below.md) | `make shortfall-two` · `make two-below` |
 | Three below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-three.md) · [Old shortfall-four obstruction](docs/shortfall-three.md#8-what-still-fails-for-varying-shortfall) | `make shortfall-three` |
+| Four below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-four.md) · [Joint support estimate](docs/shortfall-four.md#4-returning-the-final-support-constraint-to-the-first-step) | `make shortfall-four` |
 | How do two successive deletions constrain one another? | [Joint deficiencies and every order $n=9q+5$ at degree nine](docs/joint-deficiency.md) | `make joint-deficiency` |
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
@@ -99,6 +100,10 @@ python3 -m venv .venv
 ```
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
+
+## Four below a multiple
+
+For $n=(q+1)d-4$ with $d\ge5,\ q\ge1$, the [shortfall-four argument](docs/shortfall-four.md) gives $q-1$ complete components and a unique remaining component of side $2d-4$ up to relabeling. The proof uses the deficiencies after the first deletion to constrain the final square. Two calculations check 1,105 detailed profiles. Removing the support constraint leaves 20 profiles unresolved. Run `make shortfall-four`.
 
 ## Three below a multiple
 

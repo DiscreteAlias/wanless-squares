@@ -128,4 +128,4 @@ For the stored obstruction the old first score $260$ falls to $117$, so $117+493
 
 Consequently $Q=1$. Complementing on side 14 now forces the stated equality case, and $T=4C_4+nd(2d-1)$ gives the count.
 
-The joint inequalities hold for variable parameters. The finite exclusion here uses $(9,4)$ specifically. Neither general shortfall four nor uniform disconnection follows. The next test is whether the full prefix constraints can control profiles with $h<e$, where the internal lines can absorb some of the shortage.
+The joint inequalities hold for variable parameters. The finite exclusion here uses $(9,4)$ specifically. Neither general shortfall four nor uniform disconnection follows. The [subsequent shortfall-four argument](shortfall-four.md) uses the support constraint even for $h<e$ and closes that family at all degrees. Propagating the full prefix constraints across multiple deletions is still open.
