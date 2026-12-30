@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six
 
 check:
 	$(PYTHON) -B verify.py
@@ -23,7 +23,17 @@ replay:
 	$(MAKE) shortfall-three
 	$(MAKE) joint-deficiency
 	$(MAKE) four-audit
-	$(MAKE) shortfall-five
+	$(MAKE) -j2 shortfall-five shortfall-six
+
+shortfall-six: coverage
+	$(PYTHON) -I -B checks/six_below.py
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/shortfall_six.cpp -o build/below-six
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/six_detail.cpp -o build/below-six-detail
+	build/below-six build/below-six-detail.txt > build/below-six.txt
+	cmp checks/six-below.txt build/below-six.txt
+	cmp checks/six-below-detail.txt build/below-six-detail.txt
+	build/below-six-detail < build/below-six-detail.txt
 
 shortfall-five: coverage
 	$(PYTHON) -I -B checks/multi_controls.py

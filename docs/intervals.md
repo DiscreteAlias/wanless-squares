@@ -51,6 +51,8 @@ The [shortfall-four theorem](shortfall-four.md) extends the conclusion to $b=2d-
 
 For $s=5$, the [multi-deletion argument](multi-deletion.md) proves $b=2d-5$ with the exact trace and equality for $d\ge6$. It uses the forward degrees of the penultimate block even when deficiencies are present. The finite inputs are degrees 8 through 109 and five complementary comparisons. Combining with $2/5$ from the paired transfer and the preceding shortfalls gives [all orders through degree ten](multi-deletion.md#6-equality-and-scope). This conclusion uses the one-third theorem and avoids the missing interval certificates.
 
+For $s=6$, the [six-below argument](shortfall-six.md) proves $b=2d-6$ and classifies equality for $d\ge7$. The comparison includes fourteen further small degree-remainder pairs. Together the one-third theorem, the first six shortfalls and this small table give every order at degrees 1 through 16. This route does not require the earlier interval certificates. The [detailed check](../checks/six_detail.cpp) recomputes the bounds on every row that survives the preceding estimates.
+
 ## Three exact ratios with fresh certificates
 
 At [three eighths](three-eighths.md), a conditional column inequality gives a way around the obstruction on p. 24 of Five Sevenths. A new [sharp terminal comparison](thirds-terminal.md) recovers the [two-thirds](earlier/Wanless-Peeling.pdf) classification. These proofs use the analytic removal and grouping arguments, with all required numerical witnesses [here](../intervals/three-eighths/). The original historical PDFs remain unchanged. The new two-thirds computation covers that exact ratio, leaving the neighboring interval dependencies below in place.
