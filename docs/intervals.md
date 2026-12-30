@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Numerical checks](../intervals/README.md) · [One-third paper](Wanless-Third.pdf) · [Formal degree-six theorem](degree-six.md)
 
-**Status on 29 December 2026.** These are computer-assisted arguments for review. The present programs reproduce 58 transcripts. Earlier numerical certificates are missing, and the analytic steps require mathematical review. Only the degree-six theorem has been formalized in Lean.
+**Status on 30 December 2026.** These are computer-assisted arguments for review. The present programs reproduce 58 transcripts. Earlier numerical certificates are missing, and the analytic steps require mathematical review. Only the degree-six theorem has been formalized in Lean.
 
 ## What is being maximized?
 
@@ -48,6 +48,8 @@ For $s=3$ the [three-below theorem](shortfall-three.md) gives $b=2d-3$ and class
 At $(d,s)=(9,4)$ the [joint deficiency argument](joint-deficiency.md) gives $b=14$ and every equality case for all quotients. It avoids the missing interval certificates. This calculation does not extend automatically to multiples of degree nine.
 
 The [shortfall-four theorem](shortfall-four.md) extends the conclusion to $b=2d-4$ and classifies all equality cases for $d\ge5$, with no dependence on the missing historical certificates. The outer calculation covers degrees 7 through 87. The complementary calculation uses four additional quotient-two comparisons.
+
+For $s=5$, the [multi-deletion argument](multi-deletion.md) proves $b=2d-5$ with the exact trace and equality for $d\ge6$. It uses the forward degrees of the penultimate block even when deficiencies are present. The finite inputs are degrees 8 through 109 and five complementary comparisons. Combining with $2/5$ from the paired transfer and the preceding shortfalls gives [all orders through degree ten](multi-deletion.md#6-equality-and-scope). This conclusion uses the one-third theorem and avoids the missing interval certificates.
 
 ## Three exact ratios with fresh certificates
 

@@ -18,6 +18,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
 | Connected maximum and fixed component counts at large orders | [Recurrence and equality](docs/connected-period.md) · [Block tests](checks/connected_period.py) | `make connected-period` |
+| Five below a multiple and all degrees through ten | [Exact maximum and equality cases](docs/multi-deletion.md) · [Constraints across multiple deletions](docs/multi-deletion.md#1-exact-constraints-for-several-deletions) | `make shortfall-five` |
 | Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
 | All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
 | Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
@@ -100,6 +101,12 @@ python3 -m venv .venv
 ```
 
 The [verification guide](docs/verification.md) explains the four transcripts, their limits and the PDF build. To report a possible gap, open an issue with the page, equation and the step in question. A small matrix or a failed inequality is especially helpful.
+
+## Five below a multiple
+
+For $n=(q+1)d-5$ with $d\ge6,\ q\ge1$, the [multi-deletion argument](docs/multi-deletion.md) gives $q-1$ complete components and a unique remaining component of side $2d-5$ up to relabeling. The finite checks compare 12,331 rows. At degree 13, removing the penultimate support cap leaves two nonnegative comparisons. Run `make shortfall-five`.
+
+Together with the [one-third theorem](docs/Wanless-Third.pdf), the previous shortfalls and the [paired transfer](docs/paired-transfer.md) at $2/5$, this gives the recursive construction as the unique maximizer up to relabeling for **every order at degrees 1 through 10**. See the [induction](docs/multi-deletion.md#6-equality-and-scope). The general-degree arguments are computer-assisted and await mathematical review.
 
 ## Four below a multiple
 
