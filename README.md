@@ -21,6 +21,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Five below a multiple and all degrees through ten | [Exact maximum and equality cases](docs/multi-deletion.md) · [Constraints across multiple deletions](docs/multi-deletion.md#1-exact-constraints-for-several-deletions) | `make shortfall-five` |
 | Six below a multiple and all degrees through sixteen | [Maximum, optimizers and intermediate deletion bound](docs/shortfall-six.md) · [213 retained comparisons](checks/six-below-detail.txt) | `make shortfall-six shortfall-six-audit` |
 | How robust are the five- and six-below comparisons? | [Quarter cutoff, direct matrix tests and alternative estimates](docs/five-six-audit.md) | `make five-six-review` |
+| How much trace can earlier deletions remove? | [Uniform score and residual degree bounds](docs/deficiency-growth.md) | `make deficiency-growth` |
 | Every order at degree six | [Theorem and equality cases](docs/degree-six.md) | `make six` |
 | All degrees through one third | [Paper](docs/Wanless-Third.pdf) · [Source](docs/Wanless-Third.tex) | `make replay` |
 | Further intervals and connected competitors | [Results and dependencies](docs/intervals.md) · [Five sevenths](docs/Wanless-Five-Sevenths.pdf) | `make intervals` |
