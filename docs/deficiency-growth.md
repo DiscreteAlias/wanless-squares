@@ -101,4 +101,4 @@ $$
 $$
 Use $V\le dL$ to obtain the first part of (2). For the first $k$ lines on each shore let $w=(r_k+t_k)/d$. Then $L\le wkd$, $V\le w^2kd^2$ and $c\le kd$. Hence $2w^2+4w>3/2$, giving the second claim.
 
-The remaining issue for $b<3d$ is to handle histories with at least two prior deletions when the shortages are spread out or when (4) is weak. At small fixed shortfalls one can also evaluate (3) with exact smaller-order optima. The general assertions here depend on the analytic removal and one-third arguments. They require mathematical review.
+The [joint repair inequality](indirect-repair.md) gives a lower bound on the combined second moment of the remaining shortages. The remaining issue for $b<3d$ is to handle histories with at least two prior deletions when the shortages are spread out or when (4) is weak. At small fixed shortfalls one can also evaluate (3) with exact smaller-order optima. The general assertions here depend on the analytic removal and one-third arguments. They require mathematical review.
