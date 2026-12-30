@@ -1,3 +1,5 @@
+// Define ENUMERATE_SEVEN for the shortfall-seven schedule with the same
+// separate arithmetic and search order as the six-below replay.
 // Regenerate the input to six_detail.cpp without reading either reference
 // table. The Python comparison matches the two outputs afterwards.
 #include "multi_replay.hpp"
@@ -107,7 +109,11 @@ void verify(I exterior,I from,I to,std::ostream& counts) {
     }
     memo.clear();
     audit::linecost.clear();
+#ifdef ENUMERATE_SEVEN
+    const bool fine=d<=44 && from==3;
+#else
     const bool fine=d<=36 && from==3;
+#endif
     Table before,final;
     for (I k=to;k>=2;--k) {
         if (k==2) before=final;
@@ -169,6 +175,17 @@ void verify(I exterior,I from,I to,std::ostream& counts) {
 }
 
 int main(int argc,char** argv) {
+#ifdef ENUMERATE_SEVEN
+    check(argc==4 && std::stoll(argv[3])>0);
+    std::ofstream counts(argv[1]);
+    for (d=11;d<=153;++d) {
+        if (d%std::stoll(argv[3])!=std::stoll(argv[2])) continue;
+        if (d>=14 && d<=20) verify(7,2,2,counts);
+        verify(d-7,3,26,counts);
+        verify(d-7,2,2,counts);
+        counts.flush(); std::cout.flush();
+    }
+#else
     check(argc==2);
     std::ofstream counts(argv[1]);
     for (d=10;d<=131;++d) {
@@ -181,6 +198,7 @@ int main(int argc,char** argv) {
             }
         }
     }
+#endif
     counts.close();
     check(bool(counts) && bool(std::cout));
 }
