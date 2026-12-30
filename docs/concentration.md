@@ -16,7 +16,7 @@ The first result tests the distribution of suppliers. The second excludes both d
 
 ## 1. Cut notation and the prior trace
 
-Allow cuts with first side $k+p$ and second side $1+v$ where $p\ge0$, $p+v=x$. Write $c$ for the current crossing mass. Use $P,X,Y,D,\alpha,\beta,f,g,W,\Lambda$ from the [supplier proof](supplier-loss.md). Put
+Allow cuts with first side $k+p$ and second side $1+v$ where $0\le p\le x$, $p+v=x$. Write $c$ for the current crossing mass. Use $P,X,Y,D,\alpha,\beta,f,g,W,\Lambda$ from the [supplier proof](supplier-loss.md). Put
 $$
  L=1-v-v^2,\quad \omega=1-v/2,\quad
  A_1(t)=t-v(t-v)_+/2,\quad C=k+p-T(P).
@@ -142,7 +142,7 @@ For a single increment let $n=d-j,h=d-2j\ge2$. Delete two perfect matchings in a
 $$
  8y^3-8(1-y)(1-2y)^2-8(1-2y)^3>.50 .
 $$
-Summation proves (6) here. If $1/2\le v$, use [the order comparison (4)](deficiency-growth.md#3-a-lower-bound-on-the-cost-of-reducing-the-order) with lower offset $v$. Its complete-block premise follows from [the near-one theorem](twenty-two.md) since $(1-y)/y\ge49/51>21/22$ for $1/2<y\le.51$, or by divisibility at $1/2$. This gives a gain of at least $8p^3/3$. If $v<1/2<x$, the spectral bound $G(v)\le v^3$ follows by bounding each nonconstant squared singular value of the complement by $v^2$ and their sum by $v$. Meanwhile $G(x)\ge x^4+(1-x)^4$. Thus the gain is at least $(1/2-v)/4+3(x-1/2)^2>p^3$.
+Summation proves (6) here. If $1/2\le v$, use [the order comparison (4)](deficiency-growth.md#3-a-lower-bound-on-the-cost-of-reducing-the-order) with lower offset $v$. Its complete-block premise follows from [the near-one theorem](twenty-two.md) since $(1-y)/y\ge49/51>21/22$ for $1/2<y\le.51$, or by divisibility at $1/2$. This gives a gain of at least $8p^3/3$. If $v<1/2<x$, the spectral bound $G(v)\le v^3$ follows by bounding each nonconstant squared singular value of the complement by $v^2$ and their sum by $v$. Meanwhile $G(x)\ge x^4+(1-x)^4$. Thus the gain is at least $(1/2-v)/4+3(x-1/2)^2>p^3$. Indeed for $a=1/2-v$, $b=x-1/2$ we have $(a+b)^3\le4(a^3+b^3)<a/4+3b^2$ since $a+b\le.02$.
 
 ## 5. No small nonzero cut near one half
 

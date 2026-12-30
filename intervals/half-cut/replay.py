@@ -59,6 +59,9 @@ def frequencies():
         key = min(canonical(tuple(sorted(cols))), canonical(tuple(sorted(rows))))
         counts = by_orbit[key]
         counts['mass', 0] += 1
+        # Additional unconditional observables for the coupled comparisons.
+        counts['cell', 0] += cols[0] & 1
+        counts['pair11', 0] += cols[0] & cols[1] & 1
         if cols[0] & cols[1] & 3 == 3:
             counts['trace', 0] += 1
         for w, h in ((3, 4), (2, 4), (3, 3), (2, 2)):

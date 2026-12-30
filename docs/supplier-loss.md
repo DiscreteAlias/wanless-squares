@@ -9,7 +9,7 @@
 Give each vertex mass $1/d$. Integrate over every summed index, so the original degrees are one and $T(A)$ is ordinary fourth trace divided by $d^4$. In a regular bipartite matrix take a matched cut
 $$
  A=\begin{pmatrix}P&X\\Y&D\end{pmatrix},
- \qquad \operatorname{side}(D)=1+v,\quad 0\le v\le1.
+ \qquad \operatorname{side}(D)=1+v,\quad v\ge0.
 $$
 Let $c=|X|=|Y|$ be mass in one direction. For $X$ denote the degrees at the first and second ends by $\alpha_i,g_z$. For $Y$ use the transposed convention with $\beta_j,f_w$. The shortages of $D$ are $f,g$. Write
 $$
@@ -23,7 +23,7 @@ $$
  \Lambda_X=\int_{z,i,i'}X_{iz}X_{i'z}(1-p_{ii'}),\qquad
  \Lambda=\Lambda_X+\Lambda_Y
 $$
-where $\Lambda_Y$ uses the transpose. Pairs are ordered, including equal indices. Direct expansion gives
+where $\Lambda_Y$ uses the transpose. Pairs are ordered, including equal indices. Sections 1 and 2 also apply before the last deletion when $v>1$. Then $A_0(t)=t/2$ for $0\le t\le1$. Direct expansion gives
 $$
  \|P^\top X\|_F^2=\int g^2-\Lambda_X,\qquad
  \Lambda_X\ge\int_X\alpha_i g_z
