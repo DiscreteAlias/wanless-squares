@@ -30,6 +30,8 @@ Run `make half-cut` for the [interval around one half](half-cut.md). This uses o
 
 Use `make packing` with the replay dependencies to verify the [Hall obstruction](quotient-growth.md#6-a-heaviest-square-whose-exterior-cannot-take-a-perfect-matching) and 2,272 one-line growth trials. The constructive test checks every assignment with integer arithmetic. It runs under `make replay`.
 
+Run `make thirds-repair` for the [two complement repair estimates](repair-thirds.md). Expect 6,482,341 matrices, 2,888,672 switches, and 29,439 local states for the interpolated calculation. This runs under `make intervals`.
+
 Run `make thirds-comparisons` for the [two-thirds sampling comparisons](../intervals/connected-thirds/). Three exact checks cover 579,840 positive coefficients on 144 segments, followed by 24 damaged-input rejections. This target runs under `make intervals`.
 
 Run `make five-eighths` for the [proof through five eighths](five-eighths.md). It includes `make eighth-comparisons`, three exact verifications of 618,240 coefficients on 171 segments and eighteen damaged-input rejections. The [layout and minima](../intervals/five-eighths/) specify the witnesses. The target also runs `make upper-growth` for the [general growth argument](upper-growth.md) and checks the cut estimates with rational arithmetic. The signed changes are separately tested by `make coupled-controls`. All run under `make intervals`.
