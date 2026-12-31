@@ -52,8 +52,8 @@ int direct(Matrix a) {
 
 // The outside square is first in this ordering. The change may have either
 // sign at a position but must raise every outside line by the same amount.
-bool outside(Matrix a, Matrix v, Matrix cross, int s, int gap) {
-    int inc = -4, edges = 0, total = 0;
+bool outside(Matrix a, Matrix v, Matrix cross, Matrix diff, int s, int gap) {
+    int inc = -4, edges = 0, total = 0, second = 0;
     for (int i=0; i<3; i++) {
         int row = 0, col = 0;
         for (int j=0; j<3; j++) {
@@ -61,6 +61,7 @@ bool outside(Matrix a, Matrix v, Matrix cross, int s, int gap) {
             if (i<s && j<s) {
                 edges += a.v[i][j];
                 total += cross.v[i][j];
+                second += diff.v[i][j];
             }
             row += v.v[i][j];
             col += v.v[j][i];
@@ -72,7 +73,8 @@ bool outside(Matrix a, Matrix v, Matrix cross, int s, int gap) {
     }
     if (inc<=0) return false;
     assert(total == inc*edges);
-    assert(s*s*gap >= 2*inc*inc*edges*edges);
+    assert(second == 2*inc*edges + s*inc*inc);
+    assert(s*s*gap >= 2*total*total + second*second);
     return true;
 }
 
@@ -86,7 +88,7 @@ int main() {
         assert(gap == 2*inner(cross,cross)+inner(diff,diff));
         all++;
         if ((u & ~m) && (m & ~u)) mixed++;
-        for (int s=1; s<=3; s++) changes += outside(a,v,cross,s,gap);
+        for (int s=1; s<=3; s++) changes += outside(a,v,cross,diff,s,gap);
     }
     assert(all==262144 && mixed==223290 && changes==1127);
     std::cout << all << " pairs, " << mixed << " with both signs, "
