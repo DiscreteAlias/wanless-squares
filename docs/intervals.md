@@ -21,9 +21,9 @@ $$
 
 The equality statement matters. Finding a construction with that score does not rule out other optimizers. At each subsequent step the new remainder must be checked anew.
 
-## A continuous interval from zero through 51/100
+## A continuous interval from zero through three fifths
 
-The [combined proof](coupled-cuts.md) covers $q\ge2$, $0\le x\le51/100$. At positive remainder it gives $b=d+r$ and the full equality statement above. At zero all $q$ components are complete. The [dependency table](coupled-cuts.md#8-assembly-and-limits) specifies where each result is used. It does not require the missing Bridge or Path computations. The historical table below describes the separate route proposed in the earlier drafts.
+The [combined proof](three-fifths.md) covers $q\ge2$, $0\le x\le3/5$. At positive remainder it gives $b=d+r$ and the full equality statement above. At zero all $q$ components are complete. The [dependency table](coupled-cuts.md#8-assembly-and-limits) gives the inputs through $51/100$. The extension uses [growth at quotient two](quotient-growth.md), a [signed deletion bound through one eighth](hole-slope.md#extension-through-one-eighth) and [ten exact comparisons](../intervals/quotient-two/). Use `make quotient-two hole-slope`. The union does not require the missing Bridge or Path computations. The historical table below describes the separate route proposed in the earlier drafts.
 
 ## All remainders at large order
 
@@ -37,7 +37,7 @@ The [eventual recurrence](connected-period.md) is also independent of the interv
 
 The [score and order comparison](deficiency-growth.md) bounds the trace removed over arbitrarily many deletions and gives a test for concentrated deficiencies. The [seven-below proof](shortfall-seven.md) gives $b=2d-7$ for every $d\ge8$ at remainder $d-7$ and classifies the residual component. The finite proof runs in `make shortfall-seven`, included in `make intervals`. These arguments leave general disconnection open.
 
-The [cut descent](cut-descent.md) forces a smaller counterexample to full disconnection if a counterexample on $[1/3,3/5]$ has a matched cut with at most $d^2/1000$ crossing edges each way at the prescribed sizes. For the weaker $b<3d$ target, the same descent works up to $1/2$. The [coupled comparisons](coupled-cuts.md) exclude both $[1/3,3/8]$ and $[2/5,9/20]$ from the least degree of a counterexample to either assertion. They use the squared shortages and a charge for changing the cut size. The general fixed-size cut bound remains open.
+The [cut descent](cut-descent.md) gives a conditional route from a cut with at most $d^2/1000$ edges each way to a smaller counterexample on $[1/3,3/5]$. The [proof through three fifths](three-fifths.md) now gives a cut with zero crossing edges throughout that interval directly. A uniform cut bound for unrestricted remainders remains open.
 
 ## An interval around one half
 

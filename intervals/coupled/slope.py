@@ -4,11 +4,9 @@ from math import comb
 from sympy import Poly, QQ, Rational as Q, symbols
 
 u, v, w = symbols("u v w")
-t = Q(27, 250)*w
-cuts = [0, t, Q(2, 5), Q(1, 2), Q(2, 3), 1]
 
 
-def pay(a, b, i, j):
+def pay(a, b, i, j, t):
     m = t if j == 0 else b
     if i < 2 and j <= 2:
         return [1-a-(1-Q(5, 2)*a)*(1-m)-a*b, Q(1, 2)-a/4]
@@ -54,22 +52,25 @@ def prove(nets, path=""):
     return sum(prove(n, path+str(i)) for i, n in enumerate(children))
 
 
-def main():
+def check(limit, rate):
+    t = limit*w
+    cuts = [0, t, Q(2, 5), Q(1, 2), Q(2, 3), 1]
     leaves = 0
     for i, j, s in product(range(5), range(5), range(2)):
         a = cuts[i]+u*(cuts[i+1]-cuts[i])
         b = cuts[j]+v*(cuts[j+1]-cuts[j])
         ca = 1 if i <= 2 else 1-a
         cb = 1 if j <= 2 else 1-b
-        for ra, rb in product(pay(a, b, i, j), pay(b, a, j, i) if s else [0]):
+        for ra, rb in product(pay(a, b, i, j, t), pay(b, a, j, i, t) if s else [0]):
             diff = (2*(1-a)*(1-b)+2*a*b + 2*ca*(ra-2*t+s*a*b)
-                    + 2*s*cb*(rb-2*t+a*b) - (2-Q(37, 10)*t)*s)
+                    + 2*s*cb*(rb-2*t+a*b) - (2-(2+rate)*t)*s)
             beta = Q(11, 40)
             # Either bound on the minimum suffices, independently on each patch.
             leaves += prove([coefficients(a*b*(diff-cap)-beta*t*(2*a*b-t*(a+b)))
                              for cap in (t, a*b)])
-    print("PASS deletion slope 17/10 through 27/250,", leaves, "patches")
+    print(f"PASS deletion slope {rate} through {limit}, {leaves} patches")
 
 
 if __name__ == "__main__":
-    main()
+    check(Q(27, 250), Q(17, 10))
+    check(Q(1, 8), Q(7, 4))

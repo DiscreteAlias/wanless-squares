@@ -52,3 +52,27 @@ For completeness, the following finite rational certificate specifies the scalar
 3. Accept a box when either polynomial has all coefficients nonnegative. Otherwise subdivide at the midpoint by repeated averaging of adjacent coefficients, cycling through $u,v,w$. This preserves coverage. The check terminates with **118 accepted patches**.
 
 Run `make hole-slope` with the replay dependencies. No sampling weights, fitted constants from a run, or numerical tolerances enter this certificate. A separate comparison is needed to force a small cut from the lower deletion cost.
+
+## Extension through one eighth
+
+The same hypotheses give a second pair of bounds
+$$
+ 0\le t\le 1/8\quad\Longrightarrow\quad
+ E\le \tfrac74 t h,\qquad E\le 2(1-t)h .
+$$
+In the scalar proof replace $27w/250$ by $w/8$ and $3.70$ by $3.75$, leaving $11/40$ fixed. At the omitted corner the right side is at most $-2+4.30t<0$. The second run of `make hole-slope` checks **101 patches**. For a separate interpolation check of both rates at degrees $(3,3,5)$, including all four ratio corners, run `python3 -I -B checks/cut_audit/slope_alt.py` with NumPy.
+
+**Application to the next interval.** Let $q\ge2$, $.51\le x=r/d\le.60$ and start at a regular maximizer on side $q+x$. Put
+$$
+ \ell=x^4+(1-x)^4+2(2x-1)^4,\qquad D=x-\ell .
+$$
+The [subtraction construction](coupled-cuts.md#1-forcing-a-nearly-complete-unit-on-side-2x) gives $T\ge q+\ell$. Indeed after the first two terms the lengths are $1-x,2x-1$ with $1-x\ge2(2x-1)$. We have $D\le.4416$ and $D/(3+x)<1/8$, by evaluating $D$ and $D-(3+x)/8$ at $.60$ since $\ell'$ increases to $.736$.
+
+Delete $q-2$ successive heaviest whole units. For each prefix let $Z$ be the maximum missing mass so far (initially zero), $S$ the trace removed beyond one per step in total, and $e$ the current deficiency. Then
+$$
+ Z\le1/8,\quad S\le\tfrac74 Ze,\quad S\le\tfrac74e^2,\quad e\le D,\quad K\le1-Z .
+$$
+Indeed before a deletion at side $N\ge3+x$ we have by induction
+$N-D-\tfrac74Ze\le T\le(1-t)(N-e)$, so $t\le D/N$ since $1-\tfrac74Z>D/N$. Reprice every increment at $\tfrac74$ times the new maximum, using the second bound for negative changes. Telescope and retain the kernel cap under restriction. On the resulting side $N'$ this gives $(1-\tfrac{11}4 Z)e\le D-N'Z$ and hence $e\le D$ since even $1+x>\tfrac{11}4D$. For consecutive deficiencies $b,c$, the sum of old shortages on removed lines is $t-(c-b)\le2b$. On increases use $t\le b+c$ and on decreases use $2(1-t)\ge1.75\ge1.75(b+c)$. Either way $E\le\tfrac74(c^2-b^2)$, giving the quadratic bound.
+
+All these prefix conclusions extend to one more deletion **if** its missing mass is at most $1/8$. The prefix argument alone does not force this last condition or prove disconnection.
