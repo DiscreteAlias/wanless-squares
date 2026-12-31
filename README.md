@@ -4,7 +4,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 
 [Degree-six proof](docs/degree-six.md) · [Lean source and checks](degree-six/README.md) · [One-third manuscript](docs/Wanless-Third.pdf) · [Interval papers](docs/intervals.md) · [Verification](docs/verification.md) · [Related work](docs/related-work.md)
 
-**Status · 30 December 2026.** The result for degree six is proved in Lean 4.19.0. For general degree the [assembled proof through $51/100$](docs/coupled-cuts.md) covers every quotient $q\ge2$ and every remainder $0\le r/d\le51/100$. It is a computer-assisted argument for review. The proposed interval from $2/5$ to $5/7$ relies on earlier certificates outside the current replay. External mathematical review is pending. The unrestricted problem remains open.
+**Status · 30 December 2026.** The result for degree six is proved in Lean 4.19.0. For general degree the [assembled proof through three fifths](docs/three-fifths.md) covers every quotient $q\ge2$ and every remainder $0\le r/d\le3/5$. This is a computer-assisted argument for review. The historical proposal through $5/7$ relies on additional certificates outside the current replay. External mathematical review is pending. The unrestricted problem remains open.
 
 | Question | Where to start | Reproduction |
 |---|---|---|
@@ -23,6 +23,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | How robust are the five- and six-below comparisons? | [Quarter cutoff, direct matrix tests and alternative estimates](docs/five-six-audit.md) | `make five-six-review` |
 | How much trace can earlier deletions remove? | [Uniform score and residual degree bounds](docs/deficiency-growth.md) | `make deficiency-growth` |
 | Seven below a multiple | [Maximum, equality, mixed walks and removal of two lines](docs/shortfall-seven.md) | `make shortfall-seven` · `make shortfall-seven-audit` |
+| Every quotient through $r/d=3/5$ | [Three fifths](docs/three-fifths.md) · [Growth at quotient two](docs/quotient-growth.md) · [Exact comparisons](intervals/quotient-two/) | `make quotient-two hole-slope` |
 | Every quotient through $r/d=51/100$ | [Proof and dependencies](docs/coupled-cuts.md) · [Removal cost](docs/hole-slope.md) · [Exact witnesses](intervals/coupled/) | `make coupled hole-slope cut-audit` |
 | Every quotient for $9/20\le r/d\le51/100$ | [Disconnection and all equality cases](docs/half-cut.md) · [Two exact replays](intervals/half-cut/) | `make half-cut supplier-loss` |
 | Can a small cut persist in a least-degree counterexample? | [Descent to a smaller degree on $[1/3,3/5]$](docs/cut-descent.md) | `make supplier-loss` |
@@ -61,15 +62,15 @@ make six
 
 The [verification guide](degree-six/README.md) also gives a one-file check. The proof imports only Lean's bundled `Init` library. No numerical experiment is a premise.
 
-## A zero cut through 51/100
+## A zero cut through three fifths
 
-For $q\ge2$ and $0<r/d\le51/100$ the [assembled proof](docs/coupled-cuts.md) gives exactly $q-1$ complete components in **every** maximizer. The remainder is the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Thus
+For $q\ge2$ and $0<r/d\le3/5$ the [assembled proof](docs/three-fifths.md) gives exactly $q-1$ complete components in **every** maximizer. The remainder is the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Thus
 $$
  \mathcal M(qd+r,d)=qd^4-r^4+\mathcal M(d+r,r)
 $$
 for the maximum ordinary fourth trace. At $r=0$ all $q$ components are complete. This gives a cut with zero crossings at sizes $(q-1)d,d+r$. A further recursive step still requires checking its own ratio.
 
-The new proof covers $[1/3,3/8]$ and $[2/5,9/20]$. It measures the squared line shortages in the same sample as the trace. If a remainder has appreciable deficiency, that deficiency must be sufficiently concentrated for a change of cut to pay. A comparison at a smaller degree then forces the prescribed sizes. The [dependency table](docs/coupled-cuts.md#8-assembly-and-limits) links the three other inputs to the union.
+The [earlier assembly](docs/coupled-cuts.md#8-assembly-and-limits) reaches $51/100$. The extension to $3/5$ compares the smaller problem before and after removing a dense square. The remaining matrix has side below two in units of its degree. [A repair using up to two deletions](docs/quotient-growth.md#3-packing-and-a-repair-with-at-most-two-deletions) makes it possible to increase that degree even when a single switch cannot fill the selected pair of demands. The resulting growth inequality excludes a change of cut size in a maximizer.
 
 ## Complete components through one third
 

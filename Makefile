@@ -229,8 +229,10 @@ quotient-repair: coverage
 	$(PYTHON) -I -B intervals/quotient-two/repair.py
 
 quotient-two: coverage quotient-repair
+	$(PYTHON) -I -B intervals/quotient-two/charges.py
 	$(PYTHON) -I -B intervals/quotient-two/expand.py
 	$(PYTHON) -I -B intervals/quotient-two/interpolate.py
+	$(PYTHON) -I -B intervals/quotient-two/negative.py
 
 coupled-controls: coverage
 	mkdir -p build
