@@ -4,6 +4,8 @@
 
 Consider any simple $d$-regular bipartite graph maximizing four-cycles. Sizes here always count vertices **per shore**. Discard complete $K_{d,d}$ components and let $b$ be the remaining size. Call a remaining component **small** if its size is below $2d$ and **large** otherwise.
 
+The [later argument using the five-eighths theorem](component-pairs.md) strengthens the count to two. The proofs below retain their weaker hypotheses.
+
 **Results for review.** There are [at most four noncomplete components](#4-a-bound-independent-of-degree-on-how-many-components-remain) in total. The small components together have size strictly below $3d$. There are at most two. For any nonempty collection of large components, write the individual sizes as $(k_i-u_i)d$ with integer $k_i$ and $0<u_i<1$. Then
 
 $$\sum_i u_i<2/3.$$

@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths component-pairs
 
 check:
 	$(PYTHON) -B verify.py
@@ -15,6 +15,7 @@ replay:
 	$(MAKE) connected-period
 	$(MAKE) uniform-components
 	$(MAKE) remainder-budgets
+	$(MAKE) component-pairs
 	$(MAKE) one-below
 	$(MAKE) two-below
 	$(MAKE) outer
@@ -156,6 +157,9 @@ two-below: coverage
 
 one-below: coverage
 	$(PYTHON) -I -B checks/one_below.py
+
+component-pairs: coverage
+	$(PYTHON) -I -B checks/component_pairs.py
 
 remainder-budgets: coverage
 	$(PYTHON) -I -B checks/remainder_budgets.py

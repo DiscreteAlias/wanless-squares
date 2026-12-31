@@ -6,6 +6,8 @@ The [degree-six guide](../degree-six/README.md) covers the machine-checked resul
 
 Run `make uniform-components` for the [quadratic bound](uniform-components.md). This checks the two-block edits, neighborhood counts and scalar constants. It is part of `make replay`.
 
+Use `make component-pairs` for the [two-component theorem](component-pairs.md). It checks scalar bounds for the two deletion prices and a rational covering of the triangle by 293 accepted rectangles, skipping seven outside the domain. It runs in `make replay`. The theorem also relies on the five-eighths argument whose comparisons run in `make intervals`.
+
 Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.
 
 Run `make variable-shortfall` to reproduce two arguments. For the [21/22 theorem](twenty-two.md), the checks cover the fractional selection constants, ten successive improvements, the strict final comparison and 8,674 grid examples. The [direct counts](../checks/rectangle_controls.py) test 292 crossing patterns and 375 local configurations, including 27 with a strict correction when both offsets are negative.
