@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two
 
 check:
 	$(PYTHON) -B verify.py
@@ -221,8 +221,13 @@ interval-checks: coverage
 	$(MAKE) half-cut
 	$(MAKE) coupled
 	$(MAKE) coupled-controls
+	$(MAKE) quotient-two
 	$(MAKE) connected-small
 	$(PYTHON) -B verify.py --coverage
+
+quotient-two: coverage
+	$(PYTHON) -I -B intervals/quotient-two/expand.py
+	$(PYTHON) -I -B intervals/quotient-two/interpolate.py
 
 coupled-controls: coverage
 	mkdir -p build
