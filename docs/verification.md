@@ -6,6 +6,10 @@ The [degree-six guide](../degree-six/README.md) covers the machine-checked resul
 
 Run `make uniform-components` for the [quadratic bound](uniform-components.md). This checks the two-block edits, neighborhood counts and scalar constants. It is part of `make replay`.
 
+Use `make mixed-pair` to check [the mixed-pair proof](mixed-pair.md). It runs in `make intervals`. Expect 7,462 nonedge trims, a final gap of $57123/800000000$ and three matching checks of 322,560 positive coefficients. These are additional to the eight cases for the five-eighths result.
+
+Use `make component-pairs` for the [two-component theorem](component-pairs.md). It checks scalar bounds for the two deletion prices and a rational covering of the triangle by 293 accepted rectangles, skipping seven outside the domain. It runs in `make replay`. The theorem also relies on the five-eighths argument whose comparisons run in `make intervals`.
+
 Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.
 
 Run `make variable-shortfall` to reproduce two arguments. For the [21/22 theorem](twenty-two.md), the checks cover the fractional selection constants, ten successive improvements, the strict final comparison and 8,674 grid examples. The [direct counts](../checks/rectangle_controls.py) test 292 crossing patterns and 375 local configurations, including 27 with a strict correction when both offsets are negative.
@@ -25,6 +29,10 @@ The optional `make shortfall-seven-audit` uses four processes and C++17. It can 
 Run `make half-cut` for the [interval around one half](half-cut.md). This uses only the Python standard library. Expect 2,700 nonnegative scalar coefficients, 131 of them zero, then 268,800 strictly positive coefficients on 64 segments. The second program for the interval must reproduce all five scaled minimum values in the proof by interpolation. Both programs read the same [integer witnesses](../intervals/half-cut/). This target runs as part of `make intervals`. The accompanying small-cut checks run under `make supplier-loss`. The grouping, order comparison, repair, removal and graph interpretation require mathematical review.
 
 Use `make packing` with the replay dependencies to verify the [Hall obstruction](quotient-growth.md#6-a-heaviest-square-whose-exterior-cannot-take-a-perfect-matching) and 2,272 one-line growth trials. The constructive test checks every assignment with integer arithmetic. It runs under `make replay`.
+
+Run `make five-eighths` for the [proof through five eighths](five-eighths.md). It includes `make eighth-comparisons`, three exact verifications of 618,240 coefficients on 171 segments and eighteen damaged-input rejections. The [layout and minima](../intervals/five-eighths/) specify the witnesses. The target also runs `make upper-growth` for the [general growth argument](upper-growth.md) and checks the cut estimates with rational arithmetic. The signed changes are separately tested by `make coupled-controls`. All run under `make intervals`.
+
+Run `make review-three-fifths` for the [independent internal replay](three-fifths-review.md) of both deletion prices and all ten comparisons. It uses the Python standard library and runs in `make intervals`.
 
 Use `make quotient-two` for the [extension to three fifths](three-fifths.md). Two programs check the same 1,706,880 strict coefficients on 506 segments. See the [ten minima and all parameters](../intervals/quotient-two/). The local checks include 115,184 subregular complement expansions, a repair that needs two deletions for the chosen demands and 11,970 pairs of sorted shores. Both checkers must reject six deliberately damaged witnesses, for 12 rejections. The controls use temporary copies. This target uses the standard library and runs under `make intervals`. Its analytic inputs include [growth at quotient two](quotient-growth.md), grouping and the signed deletion bound below.
 

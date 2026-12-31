@@ -4,7 +4,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 
 [Degree-six proof](docs/degree-six.md) · [Lean source and checks](degree-six/README.md) · [One-third manuscript](docs/Wanless-Third.pdf) · [Interval papers](docs/intervals.md) · [Verification](docs/verification.md) · [Related work](docs/related-work.md)
 
-**Status · 30 December 2026.** The result for degree six is proved in Lean 4.19.0. For general degree the [assembled proof through three fifths](docs/three-fifths.md) covers every quotient $q\ge2$ and every remainder $0\le r/d\le3/5$. This is a computer-assisted argument for review. The historical proposal through $5/7$ relies on additional certificates outside the current replay. External mathematical review is pending. The unrestricted problem remains open.
+**Status · 30 December 2026.** The result for degree six is proved in Lean 4.19.0. For general degree the [assembled proof through five eighths](docs/five-eighths.md) covers every quotient $q\ge2$ and every remainder $0\le r/d\le5/8$. The [component count](docs/component-pairs.md) also gives at most two noncomplete components at **every** remainder. These are computer-assisted arguments for review. The historical proposal through $5/7$ relies on additional certificates outside the current replay. External mathematical review is pending. The unrestricted problem remains open.
 
 | Question | Where to start | Reproduction |
 |---|---|---|
@@ -15,6 +15,8 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Three below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-three.md) · [Old shortfall-four obstruction](docs/shortfall-three.md#8-what-still-fails-for-varying-shortfall) | `make shortfall-three` |
 | Four below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-four.md) · [Joint support estimate](docs/shortfall-four.md#4-returning-the-final-support-constraint-to-the-first-step) · [Independent checks](docs/four-audit.md) | `make four-audit` |
 | How do two successive deletions constrain one another? | [Joint deficiencies and every order $n=9q+5$ at degree nine](docs/joint-deficiency.md) | `make joint-deficiency` |
+| What could accompany a large component? | [Order comparison and necessary size below $1.045d$](docs/mixed-pair.md) | `make mixed-pair` |
+| How many noncomplete components can coexist? | [At most one below $2d$ and at most one above](docs/component-pairs.md) · [Exact enclosures](checks/component_pairs.py) | `make component-pairs` |
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
 | Connected maximum and fixed component counts at large orders | [Recurrence and equality](docs/connected-period.md) · [Block tests](checks/connected_period.py) | `make connected-period` |
@@ -23,6 +25,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | How robust are the five- and six-below comparisons? | [Quarter cutoff, direct matrix tests and alternative estimates](docs/five-six-audit.md) | `make five-six-review` |
 | How much trace can earlier deletions remove? | [Uniform score and residual degree bounds](docs/deficiency-growth.md) | `make deficiency-growth` |
 | Seven below a multiple | [Maximum, equality, mixed walks and removal of two lines](docs/shortfall-seven.md) | `make shortfall-seven` · `make shortfall-seven-audit` |
+| Every quotient through $r/d=5/8$ | [Five eighths](docs/five-eighths.md) · [Growth on the upper half](docs/upper-growth.md) · [Exact comparisons](intervals/five-eighths/) | `make five-eighths` |
 | Every quotient through $r/d=3/5$ | [Three fifths](docs/three-fifths.md) · [Growth at quotient two](docs/quotient-growth.md) · [Exact comparisons](intervals/quotient-two/) | `make quotient-two hole-slope` |
 | Every quotient through $r/d=51/100$ | [Proof and dependencies](docs/coupled-cuts.md) · [Removal cost](docs/hole-slope.md) · [Exact witnesses](intervals/coupled/) | `make coupled hole-slope cut-audit` |
 | Every quotient for $9/20\le r/d\le51/100$ | [Disconnection and all equality cases](docs/half-cut.md) · [Two exact replays](intervals/half-cut/) | `make half-cut supplier-loss` |
@@ -62,13 +65,15 @@ make six
 
 The [verification guide](degree-six/README.md) also gives a one-file check. The proof imports only Lean's bundled `Init` library. No numerical experiment is a premise.
 
-## A zero cut through three fifths
+## A zero cut through five eighths
 
-For $q\ge2$ and $0<r/d\le3/5$ the [assembled proof](docs/three-fifths.md) gives exactly $q-1$ complete components in **every** maximizer. The remainder is the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Thus
+For $q\ge2$ and $0<r/d\le5/8$ the [assembled proof](docs/five-eighths.md) gives exactly $q-1$ complete components in **every** maximizer. The remainder is the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Thus
 $$
  \mathcal M(qd+r,d)=qd^4-r^4+\mathcal M(d+r,r)
 $$
 for the maximum ordinary fourth trace. At $r=0$ all $q$ components are complete. This gives a cut with zero crossings at sizes $(q-1)d,d+r$. A further recursive step still requires checking its own ratio.
+
+The [argument from $3/5$ to $5/8$](docs/five-eighths.md) crosses the sign change of $1-x-x^2$ by bounding the two orientations of crossing edges together. It uses [strict growth for every increment in the upper half](docs/upper-growth.md) and [eight exact comparisons](intervals/five-eighths/).
 
 The [earlier assembly](docs/coupled-cuts.md#8-assembly-and-limits) reaches $51/100$. The extension to $3/5$ compares the smaller problem before and after removing a dense square. The remaining matrix has side below two in units of its degree. [A repair using up to two deletions](docs/quotient-growth.md#3-packing-and-a-repair-with-at-most-two-deletions) makes it possible to increase that degree even when a single switch cannot fill the selected pair of demands. The resulting growth inequality excludes a change of cut size in a maximizer.
 
@@ -174,7 +179,7 @@ For every degree and remainder the [two-block argument](docs/uniform-components.
 
 For an integer shortfall $s=d-r$ with $0<r<d$, the [fixed-shortfall bound](docs/near-multiples.md) gives $b\le(4s-1)d-s$. For example, at $r=d-2$ this reduces the problem to residual quotients at most six in every degree. The argument uses the signed removal lemma together with the two-block argument. At $r=d-2$ a [two-deletion comparison](docs/two-below.md) excludes quotient six. The [terminal estimate](docs/shortfall-two.md) completes this family.
 
-In a maximizer [at most four components](docs/remainder-budgets.md#4-a-bound-independent-of-degree-on-how-many-components-remain) lie outside copies of $K_{d,d}$. The components of sizes strictly between $d$ and $2d$ [together have size below $3d$](docs/remainder-budgets.md). Hence any violation of $b<3d$ requires a connected component larger than $7d/3$ which is optimal at its own order.
+In a maximizer [at most two components](docs/component-pairs.md) lie outside copies of $K_{d,d}$. At most one has side below $2d$ and at most one has side at least $2d$. The latter would have side strictly greater than $21d/8$ and be optimal at its own order. Its [only possible companion](docs/mixed-pair.md) has side strictly between $d$ and $1.045d$. Thus to prove full disconnection it suffices to exclude a connected optimizer on side at least $2d$. A single large component or a mixed pair could still violate $b<3d$.
 
 The [common-neighbor argument](docs/component-deficit.md) shows that every maximizing graph of degree $d\ge2$ has fewer than $9d^5/[80(d-1)^2]$ vertices per shore outside complete components. It forces a complete component at sufficiently large side, with an explicit threshold for every degree. It leaves smaller orders to be resolved.
 

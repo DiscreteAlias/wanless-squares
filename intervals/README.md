@@ -21,6 +21,8 @@ The first target uses only Make and Python and checks the two records at $3/8$. 
 | [uniform](uniform/) | 19 | Two checks of 979,290 coefficients on 27 pieces, a separate 10,530 tests at $2/5$, and repair and transfer calculations |
 | [five-sevenths](five-sevenths/) | 16 | Two checks of 1,058,265 coefficients on 27 pieces, damage tests, previous inputs, the connected comparison and the limitation at $3/8$ |
 
+The [five-eighths comparisons](five-eighths/) give density and shortage bounds used in the [growth argument](../docs/upper-growth.md) and the [proof through five eighths](../docs/five-eighths.md). Use `make five-eighths`. This is included in `make intervals`.
+
 The [comparisons at quotient two](quotient-two/) and the [parent argument](../docs/three-fifths.md) extend the continuous range through three fifths. Use `make quotient-two` for the ten comparisons, repair checks, cut constants and damaged-witness controls. They also run in `make intervals`. The deletion price additionally needs `make hole-slope`.
 
 The [coupled comparisons](coupled/) are additional exact certificates, also run by `make intervals`. Use `make coupled` for these alone. The [proof](../docs/coupled-cuts.md) gives the layout of the concatenated JSON files, the extra moment tests and the nine expected minima. The companion `make hole-slope` and `make cut-audit` targets use the numerical dependencies of `make replay`.

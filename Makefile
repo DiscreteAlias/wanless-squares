@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths component-pairs mixed-pair
 
 check:
 	$(PYTHON) -B verify.py
@@ -15,6 +15,7 @@ replay:
 	$(MAKE) connected-period
 	$(MAKE) uniform-components
 	$(MAKE) remainder-budgets
+	$(MAKE) component-pairs
 	$(MAKE) one-below
 	$(MAKE) two-below
 	$(MAKE) outer
@@ -157,6 +158,9 @@ two-below: coverage
 one-below: coverage
 	$(PYTHON) -I -B checks/one_below.py
 
+component-pairs: coverage
+	$(PYTHON) -I -B checks/component_pairs.py
+
 remainder-budgets: coverage
 	$(PYTHON) -I -B checks/remainder_budgets.py
 
@@ -226,8 +230,33 @@ interval-checks: coverage
 	$(MAKE) coupled
 	$(MAKE) coupled-controls
 	$(MAKE) quotient-two
+	$(MAKE) review-three-fifths
+	$(MAKE) five-eighths
+	$(MAKE) mixed-pair
 	$(MAKE) connected-small
 	$(PYTHON) -B verify.py --coverage
+
+mixed-pair: coverage
+	$(PYTHON) -I -B checks/mixed_pair.py
+	$(PYTHON) -I -B intervals/five-eighths/expand.py mixed
+	$(PYTHON) -I -B intervals/five-eighths/interpolate.py mixed
+	$(PYTHON) -I -B checks/cut_audit/newton.py mixed
+
+five-eighths: eighth-comparisons upper-growth
+	$(PYTHON) -I -B intervals/five-eighths/cut.py
+
+upper-growth: coverage
+	$(PYTHON) -I -B intervals/five-eighths/growth.py
+
+eighth-comparisons: coverage
+	$(PYTHON) -I -B intervals/five-eighths/expand.py
+	$(PYTHON) -I -B intervals/five-eighths/interpolate.py
+	$(PYTHON) -I -B checks/cut_audit/newton.py
+	$(PYTHON) -I -B intervals/five-eighths/negative.py
+
+review-three-fifths: coverage
+	$(PYTHON) -I -B checks/cut_audit/homogeneous.py
+	$(PYTHON) -I -B checks/cut_audit/sampling.py
 
 quotient-repair: coverage
 	$(PYTHON) -I -B intervals/quotient-two/repair.py
