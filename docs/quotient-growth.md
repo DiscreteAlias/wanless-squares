@@ -111,3 +111,21 @@ The bracket has positive derivative for $y\ge2/3$ and equals $.060352$ at $2/3$.
 ## 5. A test in which the short switch fails
 
 Run `make quotient-repair` for the [rational constants and local controls](../intervals/quotient-two/repair.py). The program checks the complement identity, the open-walk estimates and (3) on 115,184 choices of matrix and degree parameter through side four. A second test takes the vertex mass to be $1/25$, the outside side $42/25$, $b=1/25$ and $u=17/625<.14w$. The chosen row and column need one edge each. Their common pair is present and their opposite nonneighbor sets have no edge between them. The test finds 408 possible middle holes, carries out the five-edge edit, then completes every remaining demand. This tests a local repair state. It does not assert that such a state must arise from an optimal packing or from an extremal graph.
+
+## 6. A heaviest square whose exterior cannot take a perfect matching
+
+The example of Section 5 concerns a prescribed pair of demands. Here is a different obstruction. Even if the chosen square is uniquely heaviest and satisfies (2), **no packing of added edges alone** need fill the exterior.
+
+Take $d=45$, $vd=26$ and $pd=1$, so $v=26/45$ and $v+p=3/5$. Start with a unit of 26 rows and columns. Split the 45 outside rows into $R,S$ of sizes $26,19$ and columns into $C,V$ of sizes $20,25$. Fill $R\times C$ and $S\times V$, leave $S\times C$ empty, and join row $i$ of $R$ to the six columns $i,\ldots,i+5$ modulo 25 in $V$, starting at zero. Every row of $S$ and the last 19 columns of $V$ lack one edge. Delete 19 diagonal positions in the unit. Use two matchings across the cut to fill the 19 shortages on each shore and restore all degree sums to 26.
+
+The unit has 657 edges. For a competing square with $i$ outside rows and $j$ outside columns and $0<i+j<52$ the edge count is at most
+$$
+ (26-i)(26-j)+ij+\min(i,26-j)+\min(j,26-i)\le651 .
+$$
+For a wholly outside square let $i$ count its rows in $R$ and $j$ its columns in $C$. In $R\times V$ each column has at most seven neighbors. Thus for $7\le i\le26$, $1\le j\le20$ the edge count is at most
+$$
+ ij+(26-i)(26-j)+\min(6i,7(26-j))\le562 .
+$$
+Both small integer maxima are checked directly. Hence the chosen unit is uniquely heaviest and $u=19/26^2<.14(7/26)=.14w$. Yet all zeros incident to $R$ lie in $V$, just 25 columns for 26 rows. Hall's condition fails. In fact one can add 44 disjoint edges and complete the last pair by one deletion. This shows why an argument based only on density and maximality needs to allow more than direct additions. It asserts no counterexample among maximizers.
+
+Run `make packing` with the replay dependencies. The [constructive checks](../checks/cut_audit/packing.py) verify this example and 2,272 synthetic enlargements with $25\le vd\le50$ and $pd=1$. The latter start with subtraction constructions or regular circulant matrices, with crossing switches to vary the holes, including 1,704 trials at positive missing mass. SciPy proposes an assignment. The program checks the packing price, final degree sums, tangent estimate and actual trace gain in integer arithmetic. It compares each enlarged matrix to its own input, without assuming optimality. These tests are supplementary to the proof.
