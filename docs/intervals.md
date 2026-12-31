@@ -21,9 +21,9 @@ $$
 
 The equality statement matters. Finding a construction with that score does not rule out other optimizers. At each subsequent step the new remainder must be checked anew.
 
-## A continuous interval from zero through three fifths
+## A continuous interval from zero through five eighths
 
-The [combined proof](three-fifths.md) covers $q\ge2$, $0\le x\le3/5$. At positive remainder it gives $b=d+r$ and the full equality statement above. At zero all $q$ components are complete. The [dependency table](coupled-cuts.md#8-assembly-and-limits) gives the inputs through $51/100$. The extension uses [growth at quotient two](quotient-growth.md), a [signed deletion bound through one eighth](hole-slope.md#extension-through-one-eighth) and [ten exact comparisons](../intervals/quotient-two/). Use `make quotient-two hole-slope`. The union does not require the missing Bridge or Path computations. The historical table below describes the separate route proposed in the earlier drafts.
+The [combined proof](five-eighths.md) covers $q\ge2$, $0\le x\le5/8$. At positive remainder it gives $b=d+r$ and the full equality statement above. At zero all $q$ components are complete. The [dependency table](coupled-cuts.md#8-assembly-and-limits) gives the inputs through $51/100$. The [extension to three fifths](three-fifths.md) uses [growth at quotient two](quotient-growth.md), a [signed deletion bound through one eighth](hole-slope.md#extension-through-one-eighth) and [ten exact comparisons](../intervals/quotient-two/). Use `make quotient-two hole-slope`. The next step uses [growth across the upper half](upper-growth.md) and [eight comparisons](../intervals/five-eighths/) to control movement and concentration across the sign change of $1-x-x^2$. Use `make five-eighths`. The union does not require the missing Bridge or Path computations. The historical table below describes the separate route proposed in the earlier drafts.
 
 ## All remainders at large order
 
@@ -107,7 +107,7 @@ Each row identifies the source of a proposed step in the combined interval. Poss
 | $[7/10,5/7]$ | [Five sevenths, pp. 1–17](Wanless-Five-Sevenths.pdf) | Later witnesses and checks included |
 | $[5/7,8/11]$ | [Paired proof](paired-transfer.md) | All required numerical witnesses included |
 
-The intervals meet at their endpoints. The [new interval around one half](half-cut.md) supplies a separate proof on the part $[197/400,51/100]$ of the Bridge row. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. With the [combined proof through $51/100$](coupled-cuts.md), the two intervals still lacking full uniform coverage by these assembled, replayable arguments are $(51/100,5/7)$ and $(8/11,21/22)$. Separate results apply at particular ratios and orders within them.
+The intervals meet at their endpoints. The [new interval around one half](half-cut.md) supplies a separate proof on the part $[197/400,51/100]$ of the Bridge row. The combined argument for $[2/5,5/7]$ cannot yet be replayed end to end. With the [combined proof through $5/8$](five-eighths.md), the two intervals still lacking full uniform coverage by these assembled, replayable arguments are $(5/8,5/7)$ and $(8/11,21/22)$. Separate results apply at particular ratios and orders within them.
 
 ## Two ways to test the interpretation
 
