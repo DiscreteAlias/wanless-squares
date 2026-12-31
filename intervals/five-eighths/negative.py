@@ -1,0 +1,82 @@
+"""Damaged copies must fail in both implementations. Standard library only."""
+import json
+import sys
+from collections import Counter
+from fractions import Fraction as Q
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+import interpolate
+import expand
+
+
+def damage(key, defect, folder):
+    changed = 0
+    for file in sorted(ROOT.glob(key+"-*.json")):
+        kept = []
+        for x, pairs in json.loads(file.read_bytes()):
+            if ((defect == "first" and Q(x) == Q(1, 3)) or
+                    (defect == "endpoint" and Q(x) == Q(2, 5))):
+                changed += 1
+                continue
+            if defect == "sign" and not changed:
+                next(v for v in pairs if v[0] < 426)[1] *= -1
+                changed += 1
+            if defect in ("omit", "double"):
+                term = next(v for v in pairs if v[0] == 1088)
+                if defect == "omit":
+                    pairs.remove(term)
+                else:
+                    term[1] *= 2
+                changed += 1
+            if defect == "zero" and not changed:
+                pairs.clear()
+                changed += 1
+            kept.append([x, pairs])
+        (folder/file.name).write_text(json.dumps(kept), encoding="ascii")
+    if not changed:
+        raise AssertionError("Ineffective mutation")
+
+
+def main():
+    tables = expand.columns()
+    ids = expand.classify()
+    bits = [Counter(ids[m] for m in range(65536) if m & mask == mask) for mask in (1, 17)]
+    groups, inverse = interpolate.frequencies(), interpolate.interpolation()
+    tests = [("whole", "first"), ("outside", "endpoint"), ("fixed", "zero"),
+             ("broad", "sign"), ("move", "omit"), ("move", "double")]
+    for key, defect in tests:
+        with TemporaryDirectory() as work:
+            folder = Path(work)
+            damage(key, defect, folder)
+            expand.ROOT = interpolate.HERE = folder
+            try:
+                expand.check_box(key, *tables, bits)
+            except ValueError as error:
+                reason = error.args[0]
+                if defect in ("first", "endpoint"):
+                    if reason != "child interval":
+                        raise
+                elif defect == "sign":
+                    if reason != "multiplier":
+                        raise
+                elif not isinstance(reason, tuple) or reason[0] != key:
+                    raise
+            else:
+                raise AssertionError(("expansion accepted", key, defect))
+            try:
+                args = (interpolate.CASES | interpolate.CHILD)[key]
+                interpolate.replay(key, args, groups, inverse)
+            except ArithmeticError as error:
+                if str(error) != "invalid certificate":
+                    raise
+            else:
+                raise AssertionError(("interpolation accepted", key, defect))
+            print("Both rejected", key, defect, flush=True)
+    print(2*len(tests), "negative controls passed")
+
+
+if __name__ == "__main__":
+    main()
