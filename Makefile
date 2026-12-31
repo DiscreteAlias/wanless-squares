@@ -244,6 +244,7 @@ upper-growth: coverage
 eighth-comparisons: coverage
 	$(PYTHON) -I -B intervals/five-eighths/expand.py
 	$(PYTHON) -I -B intervals/five-eighths/interpolate.py
+	$(PYTHON) -I -B checks/cut_audit/newton.py
 	$(PYTHON) -I -B intervals/five-eighths/negative.py
 
 review-three-fifths: coverage

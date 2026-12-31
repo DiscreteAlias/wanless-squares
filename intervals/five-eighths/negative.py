@@ -1,4 +1,4 @@
-"""Damaged copies must fail in both implementations. Standard library only."""
+"""Damaged copies must fail in all three implementations. Standard library only."""
 import json
 import sys
 from collections import Counter
@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import interpolate
 import expand
+sys.path.insert(0, str(ROOT.parents[1]/"checks"/"cut_audit"))
+import newton
 
 
 def damage(key, defect, folder):
@@ -45,6 +47,7 @@ def main():
     ids = expand.classify()
     bits = [Counter(ids[m] for m in range(65536) if m & mask == mask) for mask in (1, 17)]
     groups, inverse = interpolate.frequencies(), interpolate.interpolation()
+    audit = (*newton.observations(), newton.inverse())
     tests = [("whole", "first"), ("outside", "endpoint"), ("fixed", "zero"),
              ("broad", "sign"), ("move", "omit"), ("move", "double")]
     for key, defect in tests:
@@ -74,8 +77,14 @@ def main():
                     raise
             else:
                 raise AssertionError(("interpolation accepted", key, defect))
-            print("Both rejected", key, defect, flush=True)
-    print(2*len(tests), "negative controls passed")
+            try:
+                newton.verify(key, *audit, folder=folder)
+            except AssertionError:
+                pass
+            else:
+                raise AssertionError(("finite differences accepted", key, defect))
+            print("All three rejected", key, defect, flush=True)
+    print(3*len(tests), "negative controls passed")
 
 
 if __name__ == "__main__":
