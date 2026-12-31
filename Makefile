@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths component-pairs mixed-pair thirds-comparisons thirds-repair connected-thirds joint-comparisons
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths component-pairs mixed-pair thirds-comparisons thirds-repair connected-thirds joint-comparisons joint-seven
 
 check:
 	$(PYTHON) -B verify.py
@@ -222,7 +222,6 @@ seven-details: coverage
 	$(PYTHON) -I -B checks/seven_walks.py build/seven-below-detail.txt
 
 interval-checks: coverage
-	$(PYTHON) -I -B checks/joint_seven_tenths.py
 	$(PYTHON) -I -B intervals/replay.py
 	$(MAKE) three-eighths
 	$(MAKE) eight-elevenths
@@ -235,10 +234,15 @@ interval-checks: coverage
 	$(MAKE) review-three-fifths
 	$(MAKE) five-eighths
 	$(MAKE) connected-thirds
-	$(MAKE) joint-comparisons
+	$(MAKE) joint-seven
 	$(MAKE) mixed-pair
 	$(MAKE) connected-small
 	$(PYTHON) -B verify.py --coverage
+
+joint-seven: joint-comparisons
+	$(PYTHON) -I -B checks/joint_seven_tenths.py
+	$(PYTHON) -I -B intervals/joint-seven/cut.py
+	$(PYTHON) -I -B intervals/joint-seven/endpoint.py
 
 joint-comparisons: coverage
 	$(PYTHON) -I -B intervals/joint-seven/prefix.py

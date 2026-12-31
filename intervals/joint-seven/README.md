@@ -63,3 +63,7 @@ $$
  <.55(.04)(.205-.04)\le.55z(.205-z)\le.55zb .
 $$
 Here $\ell$ increases and the quadratic in $z$ increases through .07. See [the rational checks](prefix.py). The padding argument uses a history of heaviest deletions. It makes no assertion about every deficient matrix on side $1+x$.
+
+## Application
+
+The [interval proof](../../docs/eight-elevenths-range.md) uses these comparisons with the [repair](../../docs/joint-seven-tenths.md). Run `make joint-seven` to include the [remaining scalar checks](cut.py) and [construction tests](endpoint.py). The latter count four-cycles and overlaps in examples. Optimality and the characterization of ties use the proof.

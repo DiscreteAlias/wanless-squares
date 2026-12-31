@@ -2,7 +2,7 @@
 
 [Two earlier prices](repair-thirds.md) · [Marked insertions, pp. 10–13](Wanless-Five-Sevenths.pdf#page=10) · [Scalar replay](../checks/joint_seven_tenths.py)
 
-**Lemma for review.** Use a finite grid of mass $\lambda=1/d$ per vertex, integrating over every repeated index. Let $D$ be binary on matched shores of mass $m=1+v$, degrees at most one, with shortages $f,g$, $c=\int f=\int g$, $W=\int f^2+\int g^2$. Put $Q=J-D$. Write $1+G(v)$ for the maximum regular degree-one fourth trace $T$ on this grid and side. For either of the following rows we have
+**Lemma for review.** Use a finite grid of mass $\lambda=1/d$ per vertex, integrating over every repeated index. Let $D$ be binary on matched shores of mass $m=1+v$, degrees at most one, with shortages $f,g$, $c=\int f=\int g$, $W=\int f^2+\int g^2$. Put $Q=J-D$. Write $1+G(v)$ for the maximum regular degree-one fourth trace $T$ on this grid and side. For either of the following rows, and for [the six rows of A](#5-extension-down-to-665), we have
 $$
 \begin{aligned}
  [T(Q)-v^4-G(v)]/4&\le (2v^2-\sigma)c+2.09c^2+\int_Q fg-.065W,\\
@@ -108,8 +108,44 @@ $$
 $$
 On row $k$ the initial off-block edges either survive outside the marked set or are erased. Hence $c_k\le R_k+L+h_k$, where $R_k$ counts the final unmarked crossings there and $h_k$ the unrestricted insertions there. Indeed this row was neutral in $U$, so each erasure has a matching insertion on it. The same holds on columns. Integrate over the within-block insertions of line load at most $L$, dropping nonnegative kernel values on the others. This gives
 $$
- \int_{\rm restricted}K_U\ge [l(2l-1)-2uL_0-4\eta](r-D_1)-2uL_1 R-2uL_0 h .
+ \int_{\rm restricted}K_U\ge [l(2l-1)-2uL_0-4\eta]\,(r-D_1)-2uL_1 R-2uL_0 h .
 $$
 The coefficient of $r-D_1$ is at least $\sigma$, as is $l(l-\eta/\tau)-.30\eta/\tau-2uL_0$. Adding (5) proves (3), hence (1).
 
 Run `python3 -I -B checks/joint_seven_tenths.py` for the exact scalar inequalities. The earlier orbit tables replay under `make intervals`. These computations check numerical premises of a mathematical proof, with external review pending.
+
+## 5. Extension down to .665
+
+The following six rows together constitute band A for the parent argument. In each, (1) holds with $\eta=.0021,\ \tau=.013,\ L_0=.046,\ L_1=.033$.
+
+| Lower endpoint $l$ | Upper endpoint $u$ | $\sigma$ |
+|---:|---:|---:|
+| .665 | .670 | .064 |
+| .670 | .675 | .076 |
+| .675 | .680 | .088 |
+| .680 | .685 | .100 |
+| .685 | .690 | .112 |
+| .690 | $9/13$ | .117 |
+
+Only the cut data of Section 3 need a new argument. Set
+$$
+ Y_0=1/l-1,\quad T_0=.003,\quad \mu=2-Y_0-Y_0^2-.90-13T_0,\qquad M=.90,\quad w_0=.86 .
+$$
+Under $\Delta<\sigma c$ the normalized graph of Section 3 has $y\in[4/9,.505]$ and $4\Delta/v^4<.006$. Its trace exceeds $2+y^4+\min(y,1-y)^4-.006$ by the subtraction construction. Apply [`whole` or `above`](../intervals/joint-seven/) at $x=y$. Hence a heaviest whole unit has missing mass $u_0<.125$, since an entry with kernel greater than $.875$ gives such a unit.
+
+Delete this unit. The increase of deficiency is $u_0$ by regularity. By [the hole estimate](hole-slope.md) its trace loss beyond one is at most $1.75u_0^2$. If $u_0\ge.016$, the corresponding `child` or `offset` test gives squared-shortage sum greater than $2.11u_0-.016$ on side $1+y$. Sort the shortages on each shore and move the common prefix where their sum exceeds $1.11$ as in [the two-thirds proof](connected-thirds.md#1-a-small-cut-with-a-charge-for-moving-lines). Its mass is at most $2u_0/1.11<y$. If $u_0<.016$, take the unit unchanged. Thus in the **regular** graph a global minimizer satisfies $t+.11p<.016$.
+
+In particular $p<.146$, $.298<s=y-p\le.505$. Write $a,b,F,H$ for the maxima of $\alpha,\beta,f',g'$ at this cut. The usual swaps give $a+F,b+H\le1$, $F+H\le1.11$, and $a+b\le.89$ when $p>0$. Enlarging is possible since $s>0$. Thus $w\le7/9+p/2<.86$ and
+$$
+ A_s(z)+w(1-z)\le A_s(1)=1-s(1-s)/2<.90 .
+$$
+We show $\mathcal R\le\gamma t+9t^2$ where $\gamma=.90+.555p$.
+
+* For $p>0$ the caps $\max(A_s(a),wH)$ and $\max(A_s(b),wF)$ sum to at most $\gamma$. Use the two mixed bounds, $a+b\le.89$ and $1.11w\le\gamma$. Each is at most $m_0=.80+.50p$ since $A_y(.89)<.80$ by checking the endpoints and $A_{y-p}(.89)$ grows at rate at most .50 in $p$. Raise them to sum $\gamma$ within $[\gamma-m_0,m_0]$. Pair the charges as in Section 4. The product coefficient is at most $w(1/m_0+1/(\gamma-m_0))<9$, since the two terms are less than 1 and 8.
+* If $p=0$, use the unit's holes as in [Five Sevenths, p. 12](Wanless-Five-Sevenths.pdf#page=12). Explicitly put $A=\gamma-wF,B=\gamma-wH$, $k=\gamma-wF-wH\ge0$. Use weights $h_i=\min(1,\alpha_i/A)$ and $h'_j=\min(1,\beta_j/B)$ with integrals $J,J'$. On $X$, $A_s(\alpha_i)\le Ah_i$ by the mixed bound and $wg'_j\le wH(1-h_i)+wg'_jh_i$. Transpose on $Y$. Integrate $h_i+h'_j\le1+h_i h'_j$ over the holes to get $\mathcal R\le\gamma t+kJJ'+wt(J+J')$. Since $AB\ge\gamma k$, $A,B\ge\gamma-w$ and $A+B\ge\gamma$, the product coefficient is at most $1/\gamma+w(1/(\gamma-w)+1/w)<9$ using $w\le7/9$.
+
+Substitute in (4) and use $2s>.555$ to get
+$$
+ \Delta/v^4\ge (2-Y_0-Y_0^2-.90-13t)t .
+$$
+At both $.003$ and $.016$ the right side exceeds $\sigma\eta/l^4$ in each row. Concavity forces $t<.003$, giving $\Delta/v^4\ge\mu t$. Sections 1, 2 and 4 now apply with the listed parameters. The [cut checks](../intervals/joint-seven/cut.py) verify these bounds and run the same marking test for all six rows.
