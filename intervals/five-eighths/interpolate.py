@@ -35,7 +35,14 @@ EXPECTED = {
 
 
 def basis(case, offset, x, e, z):
-    if case in CHILD:
+    if case == "mixed":
+        n = 2-x
+        e, z = F(e, 100), F(z, 100)
+        h = min(F(1, 50), x/5)
+        v = n-1-h
+        bound = 1+h+v**4+(1-v)**4+3*h-6*h*h+3*h**3-66*e*z/25
+        bound -= max(0, 400*x-121)*F(3, 8000)
+    elif case in CHILD:
         n = offset-x
         if offset == 3:
             e, z = F(0), F(1, 8)
@@ -95,7 +102,9 @@ def replay(case, args, groups, inverse):
             nodes.append((F(x), dict(pairs)))
     xs = [x for x, _ in nodes]
     require(xs and xs == sorted(set(xs)))
-    if case in CHILD:
+    if case == "mixed":
+        require(22*xs[0] == 1 and 8*xs[-1] == 3 and F(1, 10) in xs and F(".3025") in xs)
+    elif case in CHILD:
         require(3*xs[0] == 1 and 5*xs[-1] == 2)
     else:
         require(5*xs[0] == 3 and 8*xs[-1] == 5)
@@ -118,11 +127,13 @@ def replay(case, args, groups, inverse):
                             best = min(best, 10**12*c//(9*scale*low[0]*den))
                 prev, left = now, right
     print(case, "interpolated floor", best, flush=True)
-    require((len(xs)-1, best) == EXPECTED[case])
+    want = (42, 3770171047) if case == "mixed" else EXPECTED[case]
+    require((len(xs)-1, best) == want)
 
 
 if __name__ == "__main__":
     groups, inverse = frequencies(), interpolation()
     CASES.update(CHILD)
     for key in sys.argv[1:] or CASES:
-        replay(key, CASES[key], groups, inverse)
+        args = (2, (0, 41), (0, 16)) if key == "mixed" else CASES[key]
+        replay(key, args, groups, inverse)

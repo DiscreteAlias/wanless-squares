@@ -71,11 +71,11 @@ Accept if this exceeds $11/10000$, else bisect the longer side, splitting the fi
 
 ## 4. What a failure would require
 
-Discard all complete units. If a large component remains, write its side as $k-p$, $k\ge3$, $1/22<p<3/8$. The only possible companion is one small component of side $1+t$. In a mixed pair there are just two possibilities.
+Discard all complete units. If a large component remains, write its side as $k-p$, $k\ge3$, $1/22<p<3/8$. The only possible companion is one small component of side $1+t$. The following argument gives two possibilities for a mixed pair. The [subsequent trimming and trace comparison](mixed-pair.md) excludes the second and sharpens the first to $t<.045$.
 
 * If $t<p$, the union has remainder $1-p+t$, so $p-t>1/22$. In fact **$t<.17$**. Put $v=1-p$. Singular value concentration gives deficit at least $v-v^2$ on the large component and $t-t^3$ on the small one. The union has deficit at most $v+t-(v+t)^4$. Thus $(v+t)^4-t^3\le v^2$. For $t\ge.17$ the difference of the two sides increases with both $v$ and $t$ since $4(v+t)^3>2$ and $t<3/8$. It is already positive at $v=5/8,t=.17$.
 * If $t\ge p$, the union has remainder $t-p>5/8$ by divisibility and the interval theorem. Now $0<1-t<3/8-p$. Section 3 forces **$1-t<1/22$**.
 
-In particular, full disconnection at all degrees and orders is equivalent to excluding a connected optimum of side at least two. One direction is immediate. For the other, Section 1 leaves at most one small component, and every larger component is itself optimal at its own order. This reduction does not settle the connected case. Either mixed case would also violate the proposed bound $b<3d$ for the total number of vertices per shore outside complete components.
+In particular, full disconnection at all degrees and orders is equivalent to excluding a connected optimum of side at least two. One direction is immediate. For the other, Section 1 leaves at most one small component, and every larger component is itself optimal at its own order. This reduction does not settle the connected case. A surviving mixed pair would also violate the proposed bound $b<3d$ for the total number of vertices per shore outside complete components.
 
 Run `make component-pairs` for the enclosures and scalar checks. The earlier removal and rounding inputs have their own [checks](verification.md). All these are arguments for review.

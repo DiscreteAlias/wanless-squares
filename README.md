@@ -15,6 +15,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | Three below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-three.md) · [Old shortfall-four obstruction](docs/shortfall-three.md#8-what-still-fails-for-varying-shortfall) | `make shortfall-three` |
 | Four below a multiple of $d$ | [Exact maximum and all equality cases](docs/shortfall-four.md) · [Joint support estimate](docs/shortfall-four.md#4-returning-the-final-support-constraint-to-the-first-step) · [Independent checks](docs/four-audit.md) | `make four-audit` |
 | How do two successive deletions constrain one another? | [Joint deficiencies and every order $n=9q+5$ at degree nine](docs/joint-deficiency.md) | `make joint-deficiency` |
+| What could accompany a large component? | [Order comparison and necessary size below $1.045d$](docs/mixed-pair.md) | `make mixed-pair` |
 | How many noncomplete components can coexist? | [At most one below $2d$ and at most one above](docs/component-pairs.md) · [Exact enclosures](checks/component_pairs.py) | `make component-pairs` |
 | Can components below $2d$ account for $b\ge3d$? | [Size comparisons and remainders](docs/remainder-budgets.md) · [Deletion tests](checks/remainder_budgets.py) | `make remainder-budgets` |
 | Every remainder, and the exact cost of connectedness when $d$ divides $n$ | [Common-neighbor bound and all equality cases](docs/component-deficit.md) · [Enumeration](checks/component_deficit.py) | `make component-deficit` |
@@ -178,7 +179,7 @@ For every degree and remainder the [two-block argument](docs/uniform-components.
 
 For an integer shortfall $s=d-r$ with $0<r<d$, the [fixed-shortfall bound](docs/near-multiples.md) gives $b\le(4s-1)d-s$. For example, at $r=d-2$ this reduces the problem to residual quotients at most six in every degree. The argument uses the signed removal lemma together with the two-block argument. At $r=d-2$ a [two-deletion comparison](docs/two-below.md) excludes quotient six. The [terminal estimate](docs/shortfall-two.md) completes this family.
 
-In a maximizer [at most two components](docs/component-pairs.md) lie outside copies of $K_{d,d}$. At most one has side below $2d$ and at most one has side at least $2d$. The latter would have side strictly greater than $21d/8$ and be optimal at its own order. Thus to prove full disconnection it suffices to exclude a connected optimizer on side at least $2d$. A single large component or a mixed pair could still violate $b<3d$.
+In a maximizer [at most two components](docs/component-pairs.md) lie outside copies of $K_{d,d}$. At most one has side below $2d$ and at most one has side at least $2d$. The latter would have side strictly greater than $21d/8$ and be optimal at its own order. Its [only possible companion](docs/mixed-pair.md) has side strictly between $d$ and $1.045d$. Thus to prove full disconnection it suffices to exclude a connected optimizer on side at least $2d$. A single large component or a mixed pair could still violate $b<3d$.
 
 The [common-neighbor argument](docs/component-deficit.md) shows that every maximizing graph of degree $d\ge2$ has fewer than $9d^5/[80(d-1)^2]$ vertices per shore outside complete components. It forces a complete component at sufficiently large side, with an explicit threshold for every degree. It leaves smaller orders to be resolved.
 

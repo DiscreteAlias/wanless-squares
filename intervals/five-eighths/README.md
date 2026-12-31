@@ -64,3 +64,15 @@ Two fresh internal reviewers examined the child and parent proofs separately. Ea
 The third program combines those checks in a single finite-difference implementation. It generates all 192 orbits from adjacent column swaps and transposition and counts the 65,536 labeled outcomes. It rechecks the old and fresh draw positions, block offsets, endpoints, and all 42,178 nonzero weights including 1,708 negative edge multipliers. It imports no earlier verification code.
 
 Specifically, for segment coordinate $s$, write $P(s)$ for the orbit mean of the cleared residual. Calculate $(1+t)^9P(t/(1+t))$ at the ten integers from zero through nine. Its coefficient of $t^j$ is $\binom9j$ times the Bernstein coefficient of $P$ at index $j$. The Newton difference matrix is verified on all ten monomials. This gives 99,840 positive child coefficients and 518,400 positive parent coefficients. The three checks use the same witnesses. All three reject all six modifications.
+
+## Mixed pair
+
+The separate [comparison for a potential companion](../../docs/mixed-pair.md) also uses this sampling law. It is not needed for the proof through five eighths. Run `make mixed-pair`.
+
+For $1/22\le p\le3/8$ let $N=2-p$, $h=\min(p/5,.02)$, $a=p+h$, $0\le e\le.41$ and $0\le z\le.16$. The case `mixed` proves
+$$
+ T<1+h+(1-a)^4+a^4+3h(1-h)^2-.15(p-.3025)_+-2.64ez .
+$$
+As above the line degrees are bounded by one, deficiency is $e$, and the kernel on all pairs is bounded by $1-z$. The extra linear term uses slack on the last part of the interval. Both $.10$ and $.3025$ must be knots. The expression is separately affine in $e,z$, with the kernel weights independent of $z$ and the edge weights independent of $e$. Use the corner order of `broad`, with no moment term. At each knot the available indices are 0–1703 for degree, 1704–1907 for kernel, 1908–1959 for edge and 1960–1965 for rectangle tests.
+
+The files `mixed-*.json` contain 11,644 nonzero weights, including 381 negative edge prices. The three programs check the same 322,560 strictly positive coefficients on 42 segments with scaled minimum floor 3,770,171,047. The edge price is the only type that may be negative. Omitting the kernel dependence while charging the full linear deletion cost did not give the desired margin in the initial search. This failure was specific to that relaxation and target.

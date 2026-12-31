@@ -1,4 +1,4 @@
-"""Third verification of the eight comparisons through five eighths.
+"""Third verification of the five-eighths and mixed-pair comparisons.
 
 Generate orbits by adjacent column swaps and transpose. Count the labeled
 observations for the signed tests. Recover coefficients by finite differences
@@ -10,6 +10,7 @@ from itertools import product
 from json import loads
 from math import comb, factorial, lcm
 from pathlib import Path
+import sys
 
 if not __debug__:
     raise RuntimeError("Assertions required")
@@ -134,6 +135,17 @@ def inverse():
 def sample(key, E, x, i, j):
     # E is the common denominator. All returned factors are scaled by E^8.
     e, z = E*i//10000, E*j//8
+    if key == "mixed":
+        assert x % 5 == E % 2500 == 0
+        e, z = i*E//100, j*E//100
+        n = 2*E-x
+        h = min(E//50, x//5)
+        a = x+h
+        bonus = 3*max(0, 400*x-121*E)
+        assert bonus % 8000 == 0
+        B = (E+h-bonus//8000)*E**3 + (E-a)**4 + a**4 + 3*h*(E-h)**2*E - 66*e*z*E**2//25
+        return B*n**4, n**8, [n**2*E**6, n**3*E**5, n**4*E**4,
+                               z*n**2*E**5, e*n**2*E**5, B*E**4]
     if key in CHILD:
         side = 3 if key == "whole" else 2
         if key == "outside":
@@ -156,7 +168,10 @@ def sample(key, E, x, i, j):
 
 
 def verify(key, totals, basis, inv, folder=ROOT/"five-eighths"):
-    es, zs, segments, minimum = CASES[key]
+    if key == "mixed":
+        es, zs, segments, minimum = (0, 41), (0, 16), 42, 3770171047
+    else:
+        es, zs, segments, minimum = CASES[key]
     kernel = 426*len(es)*len(zs)
     edge = kernel+102*(1 if key in CHILD else len(es))
     rect = edge+26*len(zs)
@@ -173,6 +188,9 @@ def verify(key, totals, basis, inv, folder=ROOT/"five-eighths"):
                 negative += g < 0
             nodes.append((Q(s), dict(rel)))
     lo, hi = (Q(1, 3), Q(2, 5)) if key in CHILD else (Q(3, 5), Q(5, 8))
+    if key == "mixed":
+        lo, hi = Q(1, 22), Q(3, 8)
+        assert {Q(1, 10), Q(121, 400)} <= {p for p, _ in nodes}
     assert len(nodes) == segments+1 and nodes[0][0] == lo and nodes[-1][0] == hi
     count, best = 0, 10**50
     for a, b in product(range(len(es)), range(len(zs))):
@@ -215,6 +233,11 @@ def verify(key, totals, basis, inv, folder=ROOT/"five-eighths"):
 
 if __name__ == "__main__":
     args = (*observations(), inverse())
+    if sys.argv[1:] == ["mixed"]:
+        assert verify("mixed", *args) == (42, 322560, 11644, 381)
+        sys.exit(0)
+    if sys.argv[1:]:
+        raise ValueError("Use the single option mixed or no options")
     result = tuple(map(sum, zip(*(verify(key, *args) for key in CASES))))
     print("Segments, positive coefficients, prices, negative edge prices", result)
     assert result == (171, 618240, 42178, 1708)

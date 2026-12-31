@@ -6,6 +6,8 @@ The [degree-six guide](../degree-six/README.md) covers the machine-checked resul
 
 Run `make uniform-components` for the [quadratic bound](uniform-components.md). This checks the two-block edits, neighborhood counts and scalar constants. It is part of `make replay`.
 
+Use `make mixed-pair` to check [the mixed-pair proof](mixed-pair.md). It runs in `make intervals`. Expect 7,462 nonedge trims, a final gap of $57123/800000000$ and three matching checks of 322,560 positive coefficients. These are additional to the eight cases for the five-eighths result.
+
 Use `make component-pairs` for the [two-component theorem](component-pairs.md). It checks scalar bounds for the two deletion prices and a rational covering of the triangle by 293 accepted rectangles, skipping seven outside the domain. It runs in `make replay`. The theorem also relies on the five-eighths argument whose comparisons run in `make intervals`.
 
 Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.

@@ -27,7 +27,18 @@ CHILD = ("whole", "outside")
 
 def scalars(key, left, right, i, j):
     x = Poly([left, right-left])
-    if key in CHILD:
+    if key == "mixed":
+        check(right <= Q(".1") or left >= Q(".1"), "straddling a change of formula")
+        h = x*Q(1, 5) if right <= Q(".1") else Poly(Q(".02"))
+        n = 2-x
+        e, z = Q(".41")*i, Q(".16")*j
+        a = x+h
+        target = n-(1-a)+(1-a)**4+a**4+3*h*(1-h)**2-Q("2.64")*e*z
+        if left >= Q(121, 400):
+            target -= Q(".15")*(x-Q(121, 400))
+        else:
+            check(right <= Q(121, 400), "straddling the last change")
+    elif key in CHILD:
         n = (3 if key == "whole" else 2)-x
         e = 0 if key == "whole" else (Q(1, 8) if i else Q(1, 10)*x)
         z = Q(1, 8) if key == "whole" else e
@@ -62,7 +73,10 @@ def nodes(key, start, stop):
             grid.append((Q(x), weights))
     xs = [x for x, _ in grid]
     check(xs and xs == sorted(set(xs)), "order")
-    if key in CHILD:
+    if key == "mixed":
+        check((xs[0], xs[-1]) == (Q(1, 22), Q(3, 8)) and {Q(".1"), Q(121, 400)} <= set(xs),
+              "mixed interval")
+    elif key in CHILD:
         check((xs[0], xs[-1]) == (Q(1, 3), Q(2, 5)), "child interval")
     else:
         check((xs[0], xs[-1]) == (Q(3, 5), Q(5, 8)), "parent interval")
@@ -71,7 +85,7 @@ def nodes(key, start, stop):
 
 def check_box(key, one, square, tables, bits):
     ne = 1 if key == "whole" else 2
-    nz = 1 if key in CHILD else len(CASES[key][1])
+    nz = 2 if key == "mixed" else (1 if key in CHILD else len(CASES[key][1]))
     path = 426*ne*nz
     edge = path+(102 if key in CHILD else 204)
     rect = edge+26*nz
@@ -106,6 +120,8 @@ def check_box(key, one, square, tables, bits):
                         count += 1
             last, prev = x, now
     print(key, count//(1920*ne*nz), "segments,", count, "coefficients, floor", minimum, flush=True)
+    if key == "mixed":
+        check((count, minimum) == (322560, 3770171047), "mixed margin")
     return count
 
 
