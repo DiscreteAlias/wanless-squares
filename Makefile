@@ -160,6 +160,7 @@ one-below: coverage
 
 component-pairs: coverage
 	$(PYTHON) -I -B checks/component_pairs.py
+	$(PYTHON) -I -B checks/component_triangle.py
 
 remainder-budgets: coverage
 	$(PYTHON) -I -B checks/remainder_budgets.py
