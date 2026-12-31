@@ -21,6 +21,8 @@ The first target uses only Make and Python and checks the two records at $3/8$. 
 | [uniform](uniform/) | 19 | Two checks of 979,290 coefficients on 27 pieces, a separate 10,530 tests at $2/5$, and repair and transfer calculations |
 | [five-sevenths](five-sevenths/) | 16 | Two checks of 1,058,265 coefficients on 27 pieces, damage tests, previous inputs, the connected comparison and the limitation at $3/8$ |
 
+The [joint repair comparisons](joint-seven/) add 14 tests and a padding argument at the preceding deletion. Run `make joint-comparisons` for three coefficient checks, their negative controls and the prefix arithmetic.
+
 The [two-thirds comparisons](connected-thirds/) control a cut with a charge of $.23$ per moved unit. Use `make connected-thirds` for these comparisons, [repair checks](../docs/repair-thirds.md) and the [cut argument](../docs/connected-thirds.md). This is included in `make intervals`.
 
 The [five-eighths comparisons](five-eighths/) give density and shortage bounds used in the [growth argument](../docs/upper-growth.md) and the [proof through five eighths](../docs/five-eighths.md). Use `make five-eighths`. This is included in `make intervals`.

@@ -4,7 +4,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 
 [Degree-six proof](docs/degree-six.md) · [Lean source and checks](degree-six/README.md) · [One-third manuscript](docs/Wanless-Third.pdf) · [Interval papers](docs/intervals.md) · [Verification](docs/verification.md) · [Related work](docs/related-work.md)
 
-**Status · 30 December 2026.** The result for degree six is proved in Lean 4.19.0. For general degree the [assembled proof through two thirds](docs/connected-thirds.md) covers every quotient $q\ge2$ and every remainder $0\le r/d\le2/3$. The [component count](docs/component-pairs.md) also gives at most two noncomplete components at **every** remainder. These are computer-assisted arguments for review. The historical proposal through $5/7$ relies on additional certificates outside the current replay. External mathematical review is pending. The unrestricted problem remains open.
+**Status · 30 December 2026.** The result for degree six is proved in Lean 4.19.0. For general degree the [assembled proof through eight elevenths](docs/eight-elevenths-range.md) covers every quotient $q\ge2$ and every remainder $0\le r/d\le8/11$. With the shortfall theorems this gives all orders through degree 29. The [component count](docs/component-pairs.md) also gives at most two noncomplete components at **every** remainder. These are computer-assisted arguments for review. The assembled proof avoids the missing historical Bridge and Path computations. External mathematical review is pending. The unrestricted problem remains open.
 
 | Question | Where to start | Reproduction |
 |---|---|---|
@@ -25,6 +25,7 @@ For a simple $d$-regular bipartite graph with $n$ vertices on each side, which g
 | How robust are the five- and six-below comparisons? | [Quarter cutoff, direct matrix tests and alternative estimates](docs/five-six-audit.md) | `make five-six-review` |
 | How much trace can earlier deletions remove? | [Uniform score and residual degree bounds](docs/deficiency-growth.md) | `make deficiency-growth` |
 | Seven below a multiple | [Maximum, equality, mixed walks and removal of two lines](docs/shortfall-seven.md) | `make shortfall-seven` · `make shortfall-seven-audit` |
+| Every quotient through $r/d=8/11$ | [Full interval](docs/eight-elevenths-range.md) · [Joint repair](docs/joint-seven-tenths.md) · [Exact comparisons](intervals/joint-seven/) | `make joint-seven` |
 | Every quotient through $r/d=2/3$ | [Two thirds](docs/connected-thirds.md) · [Complement repair](docs/repair-thirds.md) · [Exact comparisons](intervals/connected-thirds/) | `make connected-thirds` |
 | Every quotient through $r/d=5/8$ | [Five eighths](docs/five-eighths.md) · [Growth on the upper half](docs/upper-growth.md) · [Exact comparisons](intervals/five-eighths/) | `make five-eighths` |
 | Every quotient through $r/d=3/5$ | [Three fifths](docs/three-fifths.md) · [Growth at quotient two](docs/quotient-growth.md) · [Exact comparisons](intervals/quotient-two/) | `make quotient-two hole-slope` |
@@ -66,15 +67,17 @@ make six
 
 The [verification guide](degree-six/README.md) also gives a one-file check. The proof imports only Lean's bundled `Init` library. No numerical experiment is a premise.
 
-## A zero cut through two thirds
+## A zero cut through eight elevenths
 
-For $q\ge2$ and $0<r/d\le2/3$ the [assembled proof](docs/connected-thirds.md) gives exactly $q-1$ complete components in **every** maximizer. The remainder is the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Thus
+For $q\ge2$ and $0<r/d\le8/11$ the [assembled proof](docs/eight-elevenths-range.md) gives exactly $q-1$ complete components in **every** maximizer. The remainder is the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Thus
 $$
  \mathcal M(qd+r,d)=qd^4-r^4+\mathcal M(d+r,r)
 $$
 for the maximum ordinary fourth trace. At $r=0$ all $q$ components are complete. This gives a cut with zero crossings at sizes $(q-1)d,d+r$. A further recursive step still requires checking its own ratio.
 
-The [step from $5/8$ to $2/3$](docs/connected-thirds.md) combines [two repair inequalities](docs/repair-thirds.md) to rule out positive crossing mass. It works directly on any maximizer. At $d=3m,r=2m$ the ordinary trace maximum is $(81q+18)m^4$ with a unique optimizer up to relabeling. Together with the [paired theorem](docs/paired-transfer.md) and [near-one theorem](docs/twenty-two.md), the two ranges still lacking uniform coverage are $(2/3,5/7)$ and $(8/11,21/22)$.
+The [step from $5/8$ to $2/3$](docs/connected-thirds.md) combines [two repair inequalities](docs/repair-thirds.md) to rule out positive crossing mass. It works directly on any maximizer. At $d=3m,r=2m$ the ordinary trace maximum is $(81q+18)m^4$ with a unique optimizer up to relabeling.
+
+The [extension across $[2/3,5/7]$](docs/eight-elevenths-range.md) retains both savings on one repair and uses an earlier deletion to control a narrow deficiency range. At $d=10m,r=7m$ it gives the unique construction with trace $(10000q+2566)m^4$. The [paired theorem](docs/paired-transfer.md) takes the interval to $8/11$. Together with the [near-one theorem](docs/twenty-two.md) this leaves $(8/11,21/22)$ for uniform coverage. At degrees through 29 every ratio in that interval is already covered by shortfalls one through seven.
 
 The [argument from $3/5$ to $5/8$](docs/five-eighths.md) crosses the sign change of $1-x-x^2$ by bounding the two orientations of crossing edges together. It uses [strict growth for every increment in the upper half](docs/upper-growth.md) and [eight exact comparisons](intervals/five-eighths/).
 
@@ -182,7 +185,7 @@ For every degree and remainder the [two-block argument](docs/uniform-components.
 
 For an integer shortfall $s=d-r$ with $0<r<d$, the [fixed-shortfall bound](docs/near-multiples.md) gives $b\le(4s-1)d-s$. For example, at $r=d-2$ this reduces the problem to residual quotients at most six in every degree. The argument uses the signed removal lemma together with the two-block argument. At $r=d-2$ a [two-deletion comparison](docs/two-below.md) excludes quotient six. The [terminal estimate](docs/shortfall-two.md) completes this family.
 
-In a maximizer [at most two components](docs/component-pairs.md) lie outside copies of $K_{d,d}$. At most one has side below $2d$ and at most one has side at least $2d$. The latter would have side [strictly greater than $8d/3$](docs/connected-thirds.md#5-equality-and-consequences) and be optimal at its own order. Its [only possible companion](docs/mixed-pair.md) has side strictly between $d$ and $1.045d$. Thus to prove full disconnection it suffices to exclude a connected optimizer on side at least $2d$. A single large component or a mixed pair could still violate $b<3d$. Such a violation would require $b>11d/3$.
+In a maximizer [at most two components](docs/component-pairs.md) lie outside copies of $K_{d,d}$. At most one has side below $2d$ and at most one has side at least $2d$. The latter would have side [strictly greater than $30d/11$](docs/eight-elevenths-range.md#5-equality-and-consequences) and be optimal at its own order. Its [only possible companion](docs/mixed-pair.md) has side strictly between $d$ and $1.045d$. Thus to prove full disconnection it suffices to exclude a connected optimizer on side at least $2d$. A single large component or a mixed pair could still violate $b<3d$. Such a violation would require $b>41d/11$.
 
 The [common-neighbor argument](docs/component-deficit.md) shows that every maximizing graph of degree $d\ge2$ has fewer than $9d^5/[80(d-1)^2]$ vertices per shore outside complete components. It forces a complete component at sufficiently large side, with an explicit threshold for every degree. It leaves smaller orders to be resolved.
 
