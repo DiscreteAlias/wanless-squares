@@ -2,7 +2,7 @@
 
 [Signed removal](hole-slope.md) · [Sampling law](half-cut.md#4-the-exact-comparisons) · [Exact witnesses](../intervals/coupled/)
 
-**Computer-assisted theorem for review.** Let $n=qd+r$ with $qge2$, $d>0$ and $0<r/dle51/100$. Every simple $d$-regular bipartite graph maximizing the number of four-cycles among graphs with $n$ vertices per shore consists of exactly $q-1$ complete components $K_{d,d}$ and the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Every such choice works. At $r=0$ there are $q$ complete components.
+**Computer-assisted theorem for review.** Let $n=qd+r$ with $q\ge2$, $d>0$ and $0<r/d\le51/100$. Every simple $d$-regular bipartite graph maximizing the number of four-cycles among graphs with $n$ vertices per shore consists of exactly $q-1$ complete components $K_{d,d}$ and the bipartite complement of any degree-$r$ maximizer on $d+r$ vertices per shore. Every such choice works. At $r=0$ there are $q$ complete components.
 
 The new arguments cover $[1/3,3/8]$ and $[2/5,9/20]$. The [assembly](#8-assembly-and-limits) lists the other inputs. The key is to use the same squared line shortages in both the trace comparison and the choice of a cheaper cut. A second use of this statistic at smaller degree pays for changing the size of the cut. This is a mathematical argument with exact numerical certificates. External review and a general Lean formalization remain open.
 
