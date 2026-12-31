@@ -149,3 +149,15 @@ $$
  \Delta/v^4\ge (2-Y_0-Y_0^2-.90-13t)t .
 $$
 At both $.003$ and $.016$ the right side exceeds $\sigma\eta/l^4$ in each row. Concavity forces $t<.003$, giving $\Delta/v^4\ge\mu t$. Sections 1, 2 and 4 now apply with the listed parameters. The [cut checks](../intervals/joint-seven/cut.py) verify these bounds and run the same marking test for all six rows.
+
+## 6. Finite tests for the change of strategy
+
+Run `python3 -I -B intervals/joint-seven/switches.py`. The [three examples](../intervals/joint-seven/switches.py) start at $v=.7$ and use ordinary vertex counts. The Gram credit is the exact restricted tangent remainder in quarter-trace units. The last column compares the final repair with the explicit degree-$7d/10$ construction on side $17d/10$, whose ordinary trace is $4967(d/10)^4$.
+
+| Case | $d$ | Direct, restricted, unrestricted edits | Gram credit | Quarter shortfall |
+|---|---:|---|---:|---:|
+| Exhaustion | 60 | 0, 2, 1 | $259/2$ | 27,244 |
+| Marked | 100 | 9, 1, 0 | $839/4$ | 8,322 |
+| Within | 100 | 0, 1, 0 | $359/4$ | 0 |
+
+In the first example a cyclic square supplies two intermediates on each shore. After two restricted switches the remaining excessive pair has 41 light neighbors on each shore. Their rectangle is full. The program checks that no restricted choice remains and then checks the unrestricted step. This exercises (2) with positive residual square sum. In the second example all ten units of excess on one shore start on one row. The final cut has two crossing edges, one marked. In the third, an insertion inside a block recovers the reference construction exactly. These are checks of selected edit paths. The proof of (1) is uniform in the grid.

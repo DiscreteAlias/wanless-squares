@@ -243,6 +243,7 @@ joint-seven: joint-comparisons
 	$(PYTHON) -I -B checks/joint_seven_tenths.py
 	$(PYTHON) -I -B intervals/joint-seven/cut.py
 	$(PYTHON) -I -B intervals/joint-seven/endpoint.py
+	$(PYTHON) -I -B intervals/joint-seven/switches.py
 
 joint-comparisons: coverage
 	$(PYTHON) -I -B intervals/joint-seven/prefix.py
