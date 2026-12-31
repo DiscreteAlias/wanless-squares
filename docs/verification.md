@@ -30,6 +30,8 @@ Run `make half-cut` for the [interval around one half](half-cut.md). This uses o
 
 Use `make packing` with the replay dependencies to verify the [Hall obstruction](quotient-growth.md#6-a-heaviest-square-whose-exterior-cannot-take-a-perfect-matching) and 2,272 one-line growth trials. The constructive test checks every assignment with integer arithmetic. It runs under `make replay`.
 
+Run `make connected-thirds` for the [proof through two thirds](connected-thirds.md). It runs both targets below and the [cut arithmetic](../intervals/connected-thirds/cut.py). The latter checks the deficit tangent, repair blend, both movement endpoints in each band, 50 stationary endpoints and eight example constructions. Expect minimum stationary margins times $10^6$ rounded down of 15,875, 8,082, 2,486, 9,131 and 2,112. Each of the five bands includes both endpoints.
+
 Run `make thirds-repair` for the [two complement repair estimates](repair-thirds.md). Expect 6,482,341 matrices, 2,888,672 switches, and 29,439 local states for the interpolated calculation. This runs under `make intervals`.
 
 Run `make thirds-comparisons` for the [two-thirds sampling comparisons](../intervals/connected-thirds/). Three exact checks cover 579,840 positive coefficients on 144 segments, followed by 24 damaged-input rejections. This target runs under `make intervals`.

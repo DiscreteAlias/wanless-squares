@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths component-pairs mixed-pair thirds-comparisons thirds-repair
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths component-pairs mixed-pair thirds-comparisons thirds-repair connected-thirds
 
 check:
 	$(PYTHON) -B verify.py
@@ -233,11 +233,13 @@ interval-checks: coverage
 	$(MAKE) quotient-two
 	$(MAKE) review-three-fifths
 	$(MAKE) five-eighths
-	$(MAKE) thirds-comparisons
-	$(MAKE) thirds-repair
+	$(MAKE) connected-thirds
 	$(MAKE) mixed-pair
 	$(MAKE) connected-small
 	$(PYTHON) -B verify.py --coverage
+
+connected-thirds: thirds-comparisons thirds-repair
+	$(PYTHON) -I -B intervals/connected-thirds/cut.py
 
 thirds-repair: coverage
 	mkdir -p build

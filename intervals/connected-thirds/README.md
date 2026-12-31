@@ -39,4 +39,4 @@ Read each case's JSON files in filename order, with each row `[knot,[[index,nume
 
 Replace a quadratic cost by its affine chord on the given deficiency interval. This increases the cost and decreases $B$, so the resulting comparison suffices. Interpolate the weights separately in $e,z$. A price multiplying an $e$-dependent test is independent of $e$, and likewise for $z$. Hence the residual is separately affine. At each corner interpolate prices linearly between knots in $x$. After clearing denominators by $N^4$ the degree is at most nine. Strict positivity of all ten Bernstein coefficients proves the comparison throughout the segment. No tolerance or numerical solver enters verification.
 
-These comparisons control the trace and a moment of the shortages. Converting that information to a zero cut also requires an analytic argument.
+These comparisons control the trace and a moment of the shortages. The [analytic proof](../../docs/connected-thirds.md) uses them to force a zero cut. Run `make connected-thirds` for the comparisons, repair and [scalar checks](cut.py) together.
