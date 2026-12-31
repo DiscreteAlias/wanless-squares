@@ -159,3 +159,13 @@ For $d=3m,r=2m$ this is $(81q+18)m^4$. The optimizer is unique up to relabeling.
 Any connected optimizer on side at least $2d$ must now have side **strictly above $8d/3$**, since it is optimal at its own order. In the [possible mixed pair](mixed-pair.md), the large component has normalized side $k-p=(k-1)+(1-p)$ with $k-1\ge2$. Thus $1-p>2/3$ and $p<1/3$. More generally the union of the noncomplete components of any optimizer is itself optimal by replacement. If its side $b$ is at least $3d$, it must exceed $11d/3$. These are necessary conditions. The unrestricted bounds $b<3d$ and $b<2d$ and a general sharp loss under connectedness remain open.
 
 Run `make connected-thirds`. The three comparison implementations share the witnesses. Separate internal reviews challenged the repair estimates, coefficient reconstruction and cut constants. The proof uses the cited earlier results and analytic inequalities in addition to exact finite computations. External mathematical review is pending. Only degree six has a Lean formalization here.
+
+## 6. A direct test at the smallest endpoint
+
+The [independent enumeration](../checks/thirds_endpoint.cpp) uses no bounds on the objective. At $d=3,q=2,r=2$ the side is eight. Fix the first row by column symmetry and sort the remaining seven masks with repetitions. Require every column needing all remaining rows and forbid saturated columns. Each valid representative has weight $56\cdot7!/\prod m_i!$ where the multiplicities refer to the last seven rows only. Sum the binomial coefficients of the row overlaps taken two at a time to count four-cycles. Start from the columns of the first row and repeatedly include every row meeting a reached column and all its neighbors to test connectedness.
+
+The 127 disconnected and 96,240 connected representatives have maxima of 15 and 11 four-cycles respectively. Among labeled matrices, 1,881,600 attain 15 and 101,606,400 connected ones attain 11. The predicted construction accounts for all unrestricted winners, since choosing the complete three by three block, the two by two block of the complement and the remaining matching gives
+$$
+ \binom83^2\binom52^2 3! = 1{,}881{,}600.
+$$
+A second count of all labeled matrices keeps the number of columns needing each possible amount. For the next row choose three columns among the positive demands and decrement their demands. Weight each choice of counts by the product of its binomial coefficients. Both counts give 24,046,189,440. This test checks one instance of the all-order result.
