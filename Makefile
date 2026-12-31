@@ -222,6 +222,7 @@ seven-details: coverage
 	$(PYTHON) -I -B checks/seven_walks.py build/seven-below-detail.txt
 
 interval-checks: coverage
+	$(PYTHON) -I -B checks/joint_seven_tenths.py
 	$(PYTHON) -I -B intervals/replay.py
 	$(MAKE) three-eighths
 	$(MAKE) eight-elevenths

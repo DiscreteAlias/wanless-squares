@@ -21,6 +21,10 @@ $$
 
 The equality statement matters. Finding a construction with that score does not rule out other optimizers. At each subsequent step the new remainder must be checked anew.
 
+## Joint repair at seven tenths
+
+The [partial repair estimate](joint-seven-tenths.md) retains a linear saving and a squared-shortage saving together. It uses the dense, crop and deep comparisons from the two historical papers. Run `python3 -I -B checks/joint_seven_tenths.py` for the scalar inequalities.
+
 ## A continuous interval from zero through two thirds
 
 The [combined proof](connected-thirds.md) covers $q\ge2$, $0\le x\le2/3$. At positive remainder it gives $b=d+r$ and the full equality statement above. At zero all $q$ components are complete. The [dependency table](coupled-cuts.md#8-assembly-and-limits) gives the inputs through $51/100$. The [extension to three fifths](three-fifths.md) uses [growth at quotient two](quotient-growth.md), a [signed deletion bound through one eighth](hole-slope.md#extension-through-one-eighth) and [ten exact comparisons](../intervals/quotient-two/). Use `make quotient-two hole-slope`. The next step uses [growth across the upper half](upper-growth.md) and [eight comparisons](../intervals/five-eighths/) to control movement and concentration across the sign change of $1-x-x^2$. Use `make five-eighths`. The [last step](connected-thirds.md) combines [two estimates for complement repair](repair-thirds.md) with [nine sampling comparisons](../intervals/connected-thirds/) and five bands for the final cut. Run `make connected-thirds`. The union does not require the missing Bridge or Path computations. The historical table below describes the separate route proposed in the earlier drafts.
