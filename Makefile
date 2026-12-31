@@ -3,7 +3,7 @@ PDFLATEX ?= pdflatex
 TEX := docs/Wanless-Third.tex
 TEXFLAGS := -interaction=nonstopmode -halt-on-error -no-shell-escape -output-directory=build
 
-.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths component-pairs mixed-pair
+.PHONY: check replay coverage pdf six six-python standalone intervals interval-law interval-pdfs three-eighths eight-elevenths around-three-eighths paired-transfer component-deficit connected-period connected-small uniform-components remainder-budgets one-below two-below outer shortfall-two variable-shortfall shortfall-three joint-deficiency shortfall-four four-audit shortfall-five shortfall-six shortfall-six-audit five-six-review deficiency-growth shortfall-seven seven-details interval-checks indirect-repair shortfall-seven-audit supplier-loss half-cut cut-audit hole-slope coupled coupled-controls quotient-two quotient-repair packing review-three-fifths eighth-comparisons upper-growth five-eighths component-pairs mixed-pair thirds-comparisons thirds-repair connected-thirds
 
 check:
 	$(PYTHON) -B verify.py
@@ -160,6 +160,7 @@ one-below: coverage
 
 component-pairs: coverage
 	$(PYTHON) -I -B checks/component_pairs.py
+	$(PYTHON) -I -B checks/component_triangle.py
 
 remainder-budgets: coverage
 	$(PYTHON) -I -B checks/remainder_budgets.py
@@ -232,9 +233,26 @@ interval-checks: coverage
 	$(MAKE) quotient-two
 	$(MAKE) review-three-fifths
 	$(MAKE) five-eighths
+	$(MAKE) connected-thirds
 	$(MAKE) mixed-pair
 	$(MAKE) connected-small
 	$(PYTHON) -B verify.py --coverage
+
+connected-thirds: thirds-comparisons thirds-repair
+	$(PYTHON) -I -B intervals/connected-thirds/cut.py
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/thirds_endpoint.cpp -o build/thirds-endpoint
+	build/thirds-endpoint
+
+thirds-repair: coverage
+	mkdir -p build
+	$(CXX) -std=c++17 -O3 -Wall -Wextra -UNDEBUG checks/thirds_repair.cpp -o build/thirds-repair
+	build/thirds-repair
+
+thirds-comparisons: coverage
+	$(PYTHON) -I -B intervals/connected-thirds/expand.py
+	$(PYTHON) -I -B intervals/connected-thirds/interpolate.py
+	$(PYTHON) -I -B intervals/connected-thirds/newton.py
+	$(PYTHON) -I -B intervals/connected-thirds/negative.py
 
 mixed-pair: coverage
 	$(PYTHON) -I -B checks/mixed_pair.py

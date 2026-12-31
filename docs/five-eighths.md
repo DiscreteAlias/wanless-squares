@@ -12,7 +12,7 @@ Use the [notation of the preceding interval](three-fifths.md#1-finding-a-cut-wit
 $$
  \ell=x^4+(1-x)^4+(2x-1)^4+(2-3x)^4+(5x-3)^4,\qquad D=x-\ell.
 $$
-A maximizer has $T\ge q+G(x)\ge q+\ell$ by taking $k$ complete components and the [subtraction construction](coupled-cuts.md#1-forcing-a-nearly-complete-unit-on-side-2x). Its successive shorter lengths from $1,x$ are exactly the five bases displayed above, stopping at zero. In particular $0\le5x-3\le2-3x\le2x-1$. Since $\ell'$ increases to $29/32$,
+A maximizer has $T\ge q+G(x)\ge q+\ell$ by taking $k$ complete components and the [subtraction construction](coupled-cuts.md#1-forcing-a-nearly-complete-unit-on-side-2x). Use the first five shorter lengths from $1,x$ displayed above, stopping at zero. In particular $0\le5x-3\le2-3x\le2x-1$. Since $\ell'$ increases to $29/32$,
 $$
  D\le459/1024<.45,\qquad D/(3+x)<1/8.
 $$

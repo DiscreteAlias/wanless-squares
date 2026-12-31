@@ -8,7 +8,7 @@ Run `make uniform-components` for the [quadratic bound](uniform-components.md). 
 
 Use `make mixed-pair` to check [the mixed-pair proof](mixed-pair.md). It runs in `make intervals`. Expect 7,462 nonedge trims, a final gap of $57123/800000000$ and three matching checks of 322,560 positive coefficients. These are additional to the eight cases for the five-eighths result.
 
-Use `make component-pairs` for the [two-component theorem](component-pairs.md). It checks scalar bounds for the two deletion prices and a rational covering of the triangle by 293 accepted rectangles, skipping seven outside the domain. It runs in `make replay`. The theorem also relies on the five-eighths argument whose comparisons run in `make intervals`.
+Use `make component-pairs` for the [two-component theorem](component-pairs.md). It checks scalar bounds for the two deletion prices and a rational covering of the triangle by 293 accepted rectangles, skipping seven outside the domain. A [second internal review](five-eighths-review.md) gives an independent verification in 25 triangular regions. It runs in `make replay`. The theorem also relies on the five-eighths argument whose comparisons run in `make intervals`.
 
 Run `make remainder-budgets` for the [component comparisons](remainder-budgets.md). This is also part of `make replay`.
 
@@ -29,6 +29,12 @@ The optional `make shortfall-seven-audit` uses four processes and C++17. It can 
 Run `make half-cut` for the [interval around one half](half-cut.md). This uses only the Python standard library. Expect 2,700 nonnegative scalar coefficients, 131 of them zero, then 268,800 strictly positive coefficients on 64 segments. The second program for the interval must reproduce all five scaled minimum values in the proof by interpolation. Both programs read the same [integer witnesses](../intervals/half-cut/). This target runs as part of `make intervals`. The accompanying small-cut checks run under `make supplier-loss`. The grouping, order comparison, repair, removal and graph interpretation require mathematical review.
 
 Use `make packing` with the replay dependencies to verify the [Hall obstruction](quotient-growth.md#6-a-heaviest-square-whose-exterior-cannot-take-a-perfect-matching) and 2,272 one-line growth trials. The constructive test checks every assignment with integer arithmetic. It runs under `make replay`.
+
+Run `make connected-thirds` for the [proof through two thirds](connected-thirds.md). It runs both targets below and the [cut arithmetic](../intervals/connected-thirds/cut.py). The latter checks the deficit tangent, repair blend, both movement endpoints in each band, 50 stationary endpoints and eight example constructions. Expect minimum stationary margins times $10^6$ rounded down of 15,875, 8,082, 2,486, 9,131 and 2,112. Each of the five bands includes both endpoints. The [direct degree-three enumeration](../checks/thirds_endpoint.cpp) gives 15 four-cycles at the unrestricted maximum and 11 at the connected maximum on side eight. The two counts of labeled matrices both give 24,046,189,440.
+
+Run `make thirds-repair` for the [two complement repair estimates](repair-thirds.md). Expect 6,482,341 matrices, 2,888,672 switches, and 29,439 local states for the interpolated calculation. This runs under `make intervals`.
+
+Run `make thirds-comparisons` for the [two-thirds sampling comparisons](../intervals/connected-thirds/). Three exact checks cover 579,840 positive coefficients on 144 segments, followed by 24 damaged-input rejections. This target runs under `make intervals`.
 
 Run `make five-eighths` for the [proof through five eighths](five-eighths.md). It includes `make eighth-comparisons`, three exact verifications of 618,240 coefficients on 171 segments and eighteen damaged-input rejections. The [layout and minima](../intervals/five-eighths/) specify the witnesses. The target also runs `make upper-growth` for the [general growth argument](upper-growth.md) and checks the cut estimates with rational arithmetic. The signed changes are separately tested by `make coupled-controls`. All run under `make intervals`.
 
